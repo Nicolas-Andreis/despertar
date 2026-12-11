@@ -120,6 +120,10 @@ Mismo fondo aurora. Un paso por pantalla, con transición deslizante suave:
 6. Mi plan para cada momento (opcional).
 7. Preparar el entorno (opcional).
 
+Los pasos 5 a 7 siguen solos después de "Empezar", con "Saltar" en cada uno y "Listo por ahora" arriba
+(guarda lo cargado). Si alguien ya tenía la app o los cerró sin cargar nada, Inicio muestra la tarjeta
+"🧭 Armá tu plan" hasta que los vea (`preparacionVista`).
+
 ### 7.2 Inicio
 - Arriba: eyebrow "LIBRE DESDE" + la fecha ("1 mar · 08:00") a la izquierda; avatar a la derecha (abre Ajustes).
 - **Contador**: número gigante (Poppins 300) con su unidad debajo, y chips de vidrio con el resto. Nunca muestra un "0" en grande:

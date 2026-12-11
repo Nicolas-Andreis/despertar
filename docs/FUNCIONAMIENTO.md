@@ -250,6 +250,7 @@ Todo en **un solo key de `localStorage`**: `despertar:v1`, JSON con versión de 
   },
   "nombre": "",
   "onboardingHecho": true,
+  "preparacionVista": true,
   "razones": [{ "id": "r1", "emoji": "🎯", "texto": "..." }],
   "intentoActual": { "inicio": "2026-03-01T08:00:00-03:00" },
   "intentos": [

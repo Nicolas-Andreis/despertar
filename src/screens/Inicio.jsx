@@ -14,9 +14,10 @@ const MENSAJE_MS = 3500;
  *   datos: import('../lib/storage.js').Datos,
  *   mensaje: string | null,         // "Una menos." al volver de una gana superada
  *   onTengoGanas: () => void,
+ *   onPreparar: () => void,        // abre razones, plan y entorno si todavía no se vieron
  * }} props
  */
-export default function Inicio({ datos, mensaje, onTengoGanas }) {
+export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar }) {
   const ahora = useAhora(1000);
   const inicio = datos.intentoActual.inicio;
   const [verMensaje, setVerMensaje] = useState(Boolean(mensaje));
@@ -47,6 +48,17 @@ export default function Inicio({ datos, mensaje, onTengoGanas }) {
         <p className={`inicio__mensaje${verMensaje && mensaje ? ' inicio__mensaje--ver' : ''}`} aria-live="polite">
           {verMensaje ? mensaje : ''}
         </p>
+
+        {!datos.preparacionVista && (
+          <button type="button" className="glass inicio__preparar" onClick={onPreparar}>
+            <span className="inicio__preparar-emoji" aria-hidden="true">🧭</span>
+            <span>
+              <b>Armá tu plan</b>
+              <span className="chico">Tus razones, qué hacer cuando aparezcan las ganas y cómo preparar tu casa.</span>
+            </span>
+            <span className="inicio__preparar-flecha" aria-hidden="true">›</span>
+          </button>
+        )}
       </main>
 
       <div className="inicio__cta">

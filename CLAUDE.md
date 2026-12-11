@@ -73,7 +73,7 @@ Después se completa el resto.
    - Barras segmentadas por razón (ejemplo): concentración **21,7 %**, ansiedad **9,3 %**, circulación **35,9 %**, plata **12,4 %**, olfato **56,1 %**, cansancio **21,7 %**, presente **6,0 %**. La lógica va en `src/lib/razones.js`.
    - Números de por vida (FUNCIONAMIENTO.md §3b): días, plata y ganas superadas sumando todos los intentos.
    - Eventos (FUNCIONAMIENTO.md §13): cuándo se muestra la tarjeta de un evento. La lógica va en `src/lib/eventos.js`.
-8. **Onboarding completo**: razones sugeridas para elegir (CONTENIDO.md §5) y propias, **mi plan para cada momento** (§6c) y el **checklist para preparar el entorno** (§14).
+8. ✅ **Onboarding completo**: razones sugeridas para elegir (CONTENIDO.md §5) y propias, **mi plan para cada momento** (§6c) y el **checklist para preparar el entorno** (§14).
 9. **Inicio completo** (barra de etapa, 4 indicadores en grilla: plata, no fumados, tiempo recuperado, ganas superadas, próximo beneficio, tarjeta de evento cercano, tarjeta del checklist del entorno en la etapa 1, enlace "Fumé").
 10. **Recaída** (mantener presionado 2 s → disparador → apoyo con los números de por vida → reiniciar ahora o elegir hora).
 11. **Cuerpo** (beneficios en línea de tiempo, scroll al próximo, filtro por tema: CONTENIDO.md §1b).

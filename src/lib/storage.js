@@ -28,6 +28,7 @@ export const DIAS_DETALLE_GANAS = 60;
  *   eventos: { id: string, nombre: string, fecha: string }[],
  *   eventosChecks: Record<string, string[]>,
  *   onboardingHecho: boolean,
+ *   preparacionVista: boolean,   // ya pasó (o salteó) razones, plan y entorno
  * }} Datos
  */
 
@@ -58,6 +59,7 @@ export function datosIniciales() {
     eventos: [],
     eventosChecks: {},
     onboardingHecho: false,
+    preparacionVista: false,
   };
 }
 
