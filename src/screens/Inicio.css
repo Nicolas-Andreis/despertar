@@ -84,3 +84,71 @@
 .inicio__preparar .chico { display: block; margin-top: 2px; }
 .inicio__preparar-emoji { font-size: 24px; }
 .inicio__preparar-flecha { margin-left: auto; font-size: 22px; color: var(--sage-deep); }
+
+/* Grilla 2×2 de indicadores */
+.inicio__grilla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+/* Checklist (evento cercano o preparar el entorno) */
+.inicio__check { margin-top: 10px; padding: 14px 16px; }
+.inicio__check-arriba { display: flex; gap: 12px; align-items: flex-start; }
+.inicio__check-arriba b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.inicio__check-emoji { font-size: 22px; }
+.inicio__check ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.inicio__check li + li { border-top: 1px solid rgba(47, 85, 67, .08); }
+.inicio__check li button {
+  width: 100%;
+  min-height: 44px;
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0;
+  text-align: left;
+  font: inherit; font-size: 13px; line-height: 1.35;
+  color: var(--ink);
+}
+.inicio__check li button.on > span:last-child { color: var(--ink-soft); }
+.inicio__caja {
+  width: 20px; height: 20px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 7px;
+  border: 1.5px solid var(--sage);
+  font-size: 12px; font-weight: 700; color: #fff;
+}
+.inicio__check li button.on .inicio__caja { background: var(--sage); }
+.inicio__check-cerrar { min-height: 40px; font-size: 12px; font-weight: 600; color: var(--sage-deep); }
+
+/* Tu razón de hoy */
+.inicio__razon { margin-top: 10px; padding: 14px 16px; }
+.inicio__razon-fila { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.inicio__razon-fila b { flex: 1; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.inicio__razon-fila em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--sage-deep); }
+.inicio__razon-emoji {
+  width: 34px; height: 34px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; font-size: 17px;
+  background: rgba(255, 255, 255, .7);
+}
+.inicio__razon-ahora { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
+.inicio__razon-ahora strong { font-weight: 600; color: var(--ink); }
+
+/* Próximo beneficio: tarjeta celeste con nodo que late */
+.inicio__beneficio {
+  margin-top: 10px;
+  padding: 14px 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+  background: linear-gradient(135deg, rgba(207, 227, 236, .9), rgba(255, 255, 255, .7));
+  border-color: #fff;
+}
+:root[data-tema="oscuro"] .inicio__beneficio { background: linear-gradient(135deg, rgba(134, 180, 201, .22), rgba(255, 255, 255, .06)); border-color: var(--glass-line); }
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] .inicio__beneficio { background: linear-gradient(135deg, rgba(134, 180, 201, .22), rgba(255, 255, 255, .06)); border-color: var(--glass-line); }
+}
+.inicio__beneficio b { display: block; margin-top: 2px; font-size: 15px; font-weight: 600; color: var(--ink); }
+.inicio__beneficio-texto { margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
+.inicio__fuente { margin-top: 4px; font-size: 10px; color: var(--ink-faint); }
+.inicio__nodo {
+  width: 12px; height: 12px; flex: none; margin-top: 4px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 0 6px rgba(134, 180, 201, .25);
+  animation: inicio-nodo 3s ease-in-out infinite;
+}
+@keyframes inicio-nodo { 50% { box-shadow: 0 0 0 10px rgba(134, 180, 201, .08); } }

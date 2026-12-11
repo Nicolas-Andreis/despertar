@@ -81,7 +81,7 @@ export default function App() {
     <div className="app">
       <Aurora />
       {pestana === 'inicio' ? (
-        <Inicio datos={datos} mensaje={mensaje} onTengoGanas={() => setPantalla('ganas')} onPreparar={() => setPantalla('preparacion')} />
+        <Inicio datos={datos} mensaje={mensaje} onTengoGanas={() => setPantalla('ganas')} onPreparar={() => setPantalla('preparacion')} actualizar={actualizar} />
       ) : (
         <main className="contenido">
           <h1 className="titulo">

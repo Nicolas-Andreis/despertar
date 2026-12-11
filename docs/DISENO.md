@@ -131,8 +131,11 @@ Los pasos 5 a 7 siguen solos después de "Empezar", con "Saltar" en cada uno y "
   - el primer día: horas en grande ("15" / "horas sin fumar") + chips `53 m` `08 s`;
   - desde las 24 h: días en grande ("1" / "día sin fumar") + chips `14 h` `32 m` `08 s`.
 - **Tarjeta de etapa**: eyebrow "ETAPA 1 DE 7", nombre (600) + % a la derecha,
-  barra gruesa con degradé celeste→salvia y punta luminosa, y debajo las marcas `3d 1s 2s 1m 3m 6m 1a`
-  (las completas en `--sage-deep`) y el enlace "¿Qué es normal sentir ahora? ›" que despliega el texto de la etapa.
+  barra gruesa con degradé celeste→salvia y punta luminosa, "Faltan … para completar esta etapa"
+  y el enlace "¿Qué es normal sentir ahora? ›" que despliega el texto de la etapa.
+  Arriba a la derecha, puntitos con todas las etapas (completas rellenas, la actual con borde). No van marcas
+  debajo de la barra: la barra es el avance dentro de la etapa, y las marcas parecían otra escala.
+  Pasado el primer año: eyebrow "AÑOS LIBRE" y puntitos de 2, 5, 10 y 15 años.
 - **Grilla 2×2 (bento)** de tiles de vidrio, cada una con ícono en chip de color:
   💰 Plata ahorrada · ⏳ Vida recuperada · 🚭 No fumados · 🌊 Ganas superadas.
 - Debajo (con scroll): **"Tu razón de hoy"** (una razón al azar con su estado) y **Próximo beneficio**.
