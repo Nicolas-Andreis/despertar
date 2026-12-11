@@ -30,7 +30,7 @@ Hasta que el onboarding mínimo esté completo (`onboardingHecho: true`) la app 
 ## 2. Contador
 
 - Cuenta el tiempo desde `fechaInicio` del intento actual.
-- Se muestra como **días** grande y debajo `hh:mm:ss`. Se actualiza cada segundo.
+- Lo grande es la unidad mayor que no es cero: minutos (primera hora), horas (primer día), días (después). Debajo, el resto en chips (DISENO.md §7.2). Se actualiza cada segundo.
 - Se calcula siempre como `Date.now() - fechaInicio`. **Nunca** se guarda un contador
   que se incremente (así no se desincroniza si la app estuvo cerrada).
 - Las fechas se guardan en ISO con zona (`2026-03-01T08:00:00-03:00`).

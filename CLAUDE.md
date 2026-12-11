@@ -29,8 +29,8 @@ Objetivo de peso: build total **< 300 KB** (con la fuente). Verificalo al final 
 src/
   main.jsx, App.jsx
   styles/tokens.css, base.css
-  data/beneficios.js, consejos.js, etapas.js, momentos.js, frasesAncla.js, textos.js   ← generados desde CONTENIDO.md
-  data/eventos.js, entorno.js                                                         ← también desde CONTENIDO.md
+  data/beneficios.js, consejos.js, etapas.js, momentos.js, frasesAncla.js, razones.js, textos.js   ← generados desde CONTENIDO.md
+  data/listas.js  ← checklist del entorno, eventos fijos y checklist de eventos (también desde CONTENIDO.md)
   lib/
     storage.js      ← leer/guardar `despertar:v1`, migraciones, compactación de ganas
     tiempo.js       ← duración, formato "2 días 14:32:08", "en 9 h 27 min"
@@ -61,8 +61,9 @@ Después se completa el resto.
 6. ✅ **PWA**: manifest (nombre "Despertar", colores `#F5F2EC` / `#2F5543`, íconos en `public/`: 192, 512, maskable 512 y apple-touch-icon 180), offline con service worker (solo guarda archivos de la app), instalable. Deploy en **GitHub Pages** con GitHub Actions (`.github/workflows/deploy.yml`): corre los tests y, si pasan, publica. La URL base sale del nombre del repo (`BASE=/<repo>/`).
 
 ### Versión completa
-7. **Lógica completa + tests**:
-   - Etapas: 0–3 d, 3–7 d, 7–14 d, 14–30 d, 30–90 d, 90–180 d, 180–365 d, luego 1→2, 2→5, 5→10, 10→15 años.
+7. ✅ **Lógica completa + tests**:
+   - Etapas: 0–3 d, 3–7 d, 7–14 d, 14–30 d, 30–90 d, 90–180 d, 180–365 d, luego 1→2, 2→5, 5→10, 10→15 años. Pasados los 15 años queda la última completa.
+   - Unidades: 1 mes = 30 días, 1 año = 365 días.
    - Caso de ejemplo para los tests: 20 cigs/día, $2.000 por atado de 20, 5 min por cigarrillo, **2 días 14:32:08** sin fumar.
    - Plata ahorrada con historial de precios. Ejemplo → **$5.211** (redondear siempre hacia abajo).
    - No fumados: ejemplo → **52**.

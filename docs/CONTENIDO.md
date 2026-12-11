@@ -22,8 +22,8 @@ Nunca culpa, nunca miedo. Los beneficios se cuentan en positivo.
 | b-72h | 3 días | 4320 | Respirás mejor | Los bronquios se relajan, respirar cuesta menos y tenés más energía. | NHS |
 | b-2s | 2 semanas | 20160 | Mejor circulación | Entre las 2 y 12 semanas mejora la circulación y aumenta la función pulmonar. | OMS |
 | b-3s | 3 semanas | 30240 | Vuelve la concentración | La mayoría de los síntomas de abstinencia (irritabilidad, inquietud, costar concentrarse) se van entre la 2ª y 4ª semana. | Lung Canada, Quit (Australia) |
-| b-6s | 6 semanas | 60480 | Menos ansiedad | Quienes dejan de fumar al menos 6 semanas tienen menos ansiedad, estrés y depresión que si hubieran seguido fumando. | Cochrane 2021, BMJ 2014 |
 | b-1m | 1 mes | 43200 | Menos tos | Entre el mes y los 9 meses disminuyen la tos y la falta de aire. Los cilios de los pulmones se regeneran. | OMS, American Cancer Society |
+| b-6s | 6 semanas | 60480 | Menos ansiedad | Quienes dejan de fumar al menos 6 semanas tienen menos ansiedad, estrés y depresión que si hubieran seguido fumando. | Cochrane 2021, BMJ 2014 |
 | b-3m | 3 meses | 129600 | Pulmones más fuertes | La función pulmonar sigue mejorando; caminar y hacer ejercicio cuesta menos. | OMS (EMRO), NHS |
 | b-6m | 6 meses | 259200 | Mejor vida sexual | En hombres de 30 a 60 años, la función eréctil mejora de forma clara a los 6 meses de dejar. | Sahin et al. 2020 |
 | b-1a | 1 año | 525600 | Corazón protegido | El riesgo de enfermedad coronaria es más o menos la mitad que el de alguien que fuma. | OMS |
@@ -374,12 +374,12 @@ Opcional: el usuario puede escribir una meta ("Para qué lo estoy juntando") que
 | ✓ | 9 meses | Tus pulmones y tu energía se recuperaron mucho. | |
 
 ### r7 · 🍃 Estar más en el presente
-Barra según **vida recuperada** (minutos por cigarrillo × cigarrillos por día). Los días de la tabla son con el ejemplo de 5 min × 20 = 1 h 40 min por día.
+Barra según **vida recuperada** (minutos por cigarrillo × cigarrillos por día). Los días de la tabla son con el ejemplo de 5 min × 20 = 1 h 40 min por día. Un mes = 30 días.
 | Fase | Meta | Se alcanza a los | Texto |
 |---|---|---|---|
 | 1 | 1 día entero recuperado | 14,4 días | "Ya recuperaste {tiempo}. Son momentos que vivís en vez de fumar." |
 | 2 | 1 semana entera | 100,8 días | "Una semana completa de vida que volvió a ser tuya." |
-| 3 | 1 mes entero | 438 días | "Un mes entero de vida que volvió a ser tuya." |
+| 3 | 1 mes entero | 432 días | "Un mes entero de vida que volvió a ser tuya." |
 
 ### r8 · ⏳ Recuperar el tiempo que se iba en fumar
 El texto en pantalla se arma con los datos de cada uno: "{min} min × {cigs} = {tiempoPorDia} por día" (ej.: "5 min × 20 = 1 hora 40 min por día").

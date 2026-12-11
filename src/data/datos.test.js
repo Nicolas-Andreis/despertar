@@ -54,3 +54,40 @@ describe('datos de CONTENIDO.md', () => {
     expect(TEXTOS.alVolver).toHaveLength(4);
   });
 });
+
+describe('datos del paso 7', async () => {
+  const { BENEFICIOS, BENEFICIOS_TEMA, TEMAS } = await import('./beneficios.js');
+  const { ETAPAS, FESTEJOS_ETAPA } = await import('./etapas.js');
+  const { RAZONES_SUGERIDAS } = await import('./razones.js');
+  const { ENTORNO, CHECK_EVENTO } = await import('./listas.js');
+
+  it('beneficios ordenados, con fuente, e ids únicos', () => {
+    const min = BENEFICIOS.map((b) => b.minutos);
+    expect(min).toEqual([...min].sort((a, b) => a - b));
+    const ids = [...BENEFICIOS, ...BENEFICIOS_TEMA].map((b) => b.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const b of [...BENEFICIOS, ...BENEFICIOS_TEMA]) expect(b.fuente, b.id).not.toBe('');
+  });
+  it('cada tema tiene algo para mostrar', () => {
+    for (const t of TEMAS) {
+      const propios = BENEFICIOS_TEMA.filter((b) => b.tema === t.id);
+      expect(t.hitos.length + propios.length, t.id).toBeGreaterThan(0);
+    }
+    for (const b of BENEFICIOS_TEMA) expect(TEMAS.map((t) => t.id)).toContain(b.tema);
+  });
+  it('etapas seguidas, sin huecos, y un festejo por etapa del primer año', () => {
+    ETAPAS.forEach((e, i) => i > 0 && expect(e.desde).toBe(ETAPAS[i - 1].hasta));
+    expect(ETAPAS[0].desde).toBe(0);
+    expect(FESTEJOS_ETAPA).toHaveLength(7);
+  });
+  it('fases de cada razón seguidas, desde 0', () => {
+    for (const r of RAZONES_SUGERIDAS) {
+      r.fases.forEach((f, i) => expect(f.desde, r.id).toBe(i === 0 ? 0 : r.fases[i - 1].hasta));
+    }
+    expect(RAZONES_SUGERIDAS).toHaveLength(8);
+  });
+  it('checklists', () => {
+    expect(ENTORNO).toHaveLength(6);
+    expect(CHECK_EVENTO).toHaveLength(6);
+  });
+});
