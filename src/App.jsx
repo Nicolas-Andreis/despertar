@@ -6,9 +6,11 @@ import { useDatos } from './hooks/useDatos.js';
 import { registrarGana } from './lib/ganas.js';
 import { completarOnboarding } from './lib/onboarding.js';
 import { guardarPreparacion } from './lib/preparacion.js';
+import { registrarRecaida } from './lib/recaida.js';
 import Inicio from './screens/Inicio.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import Preparacion from './screens/Preparacion.jsx';
+import Recaida from './screens/Recaida.jsx';
 import TengoGanas from './screens/TengoGanas.jsx';
 
 /**
@@ -26,7 +28,7 @@ const alAzar = (lista) => lista[Math.floor(Math.random() * lista.length)];
 export default function App() {
   const { datos, actualizar } = useDatos();
   const [pestana, setPestana] = useState('inicio');
-  const [pantalla, setPantalla] = useState(/** @type {null | 'ganas' | 'preparacion'} */ (null));
+  const [pantalla, setPantalla] = useState(/** @type {null | 'ganas' | 'preparacion' | 'recaida'} */ (null));
   const [mensaje, setMensaje] = useState(/** @type {string | null} */ (null));
   useTema(datos.config.tema);
 
@@ -62,6 +64,20 @@ export default function App() {
     );
   }
 
+  if (pantalla === 'recaida') {
+    return (
+      <Recaida
+        datos={datos}
+        onCancelar={() => setPantalla(null)}
+        onEmpezar={({ cuando, disparador }) => {
+          actualizar((d) => registrarRecaida(d, { cuando, disparador }));
+          setPestana('inicio');
+          setPantalla(null);
+        }}
+      />
+    );
+  }
+
   if (pantalla === 'ganas') {
     return (
       <TengoGanas
@@ -81,7 +97,7 @@ export default function App() {
     <div className="app">
       <Aurora />
       {pestana === 'inicio' ? (
-        <Inicio datos={datos} mensaje={mensaje} onTengoGanas={() => setPantalla('ganas')} onPreparar={() => setPantalla('preparacion')} actualizar={actualizar} />
+        <Inicio datos={datos} mensaje={mensaje} onTengoGanas={() => setPantalla('ganas')} onPreparar={() => setPantalla('preparacion')} onFume={() => setPantalla('recaida')} actualizar={actualizar} />
       ) : (
         <main className="contenido">
           <h1 className="titulo">

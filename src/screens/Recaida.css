@@ -1,0 +1,114 @@
+/* Recaída: atardecer cálido, siempre claro (DISENO.md §2 "Atardecer"). Nunca rojo. */
+.recaida {
+  --ink: #22302B;
+  --ink-soft: #6E5E55;
+  --ink-faint: #A08F84;
+  --glass: rgba(255, 255, 255, .55);
+  --glass-line: rgba(255, 255, 255, .85);
+  --glass-fallback: rgba(255, 255, 255, .85);
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  overflow-y: auto;
+  color: var(--ink);
+  color-scheme: light;
+}
+.recaida__contenido {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: calc(18px + env(safe-area-inset-top)) var(--gutter) calc(22px + env(safe-area-inset-bottom));
+}
+.recaida__barra { display: flex; }
+.recaida__x {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .5);
+  color: var(--dusk-title);
+  font-size: 15px;
+}
+
+.recaida__paso { display: flex; flex-direction: column; flex: 1; animation: recaida-entrar .6s ease both; }
+@keyframes recaida-entrar { from { opacity: 0; } }
+
+.recaida__titulo { margin-top: 18px; font-size: 26px; font-weight: 600; line-height: 1.2; color: var(--dusk-title); }
+.recaida__titulo span { display: block; font-weight: 300; }
+.recaida__sub { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+
+/* Mantener presionado */
+.recaida__confirmar { justify-content: center; padding-bottom: 12vh; }
+.recaida__mantener {
+  position: relative;
+  overflow: hidden;
+  margin-top: 34px;
+  min-height: 60px;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--clay);
+  color: #9C5F4A;
+  font-size: 16px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, .4);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.recaida__mantener-relleno {
+  position: absolute; inset: 0 auto 0 0;
+  width: 0;
+  background: linear-gradient(90deg, rgba(195, 130, 107, .35), rgba(195, 130, 107, .55));
+  transition: width .25s ease;
+}
+.recaida__mantener--on .recaida__mantener-relleno { width: 100%; transition: width var(--mantener) linear; }
+.recaida__mantener-texto { position: relative; }
+.recaida__ayuda { margin-top: 10px; text-align: center; font-size: 12px; color: var(--ink-soft); }
+
+/* ¿Dónde te agarró? */
+.recaida__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.recaida__chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba(255, 255, 255, .6);
+  border: 1px solid rgba(255, 255, 255, .9);
+}
+
+/* Apoyo */
+.recaida__logrado { margin-top: 18px; padding: 16px 18px; font-size: 14px; line-height: 1.5; }
+.recaida__grande { font-size: 40px; font-weight: 300; line-height: 1.1; color: var(--dusk-title); }
+.recaida__chico { font-size: 12px; color: var(--ink-soft); }
+.recaida__logrado .recaida__chico:last-child { margin-top: 6px; }
+.recaida__card { margin-top: 10px; padding: 14px 16px; font-size: 13.5px; line-height: 1.5; }
+.recaida__card--dorada { border-color: rgba(214, 163, 92, .55); }
+.recaida__eyebrow { color: #B9765F; margin-bottom: 4px; }
+.recaida__lista { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.recaida__consejos li { padding-left: 14px; position: relative; }
+.recaida__consejos li::before { content: '·'; position: absolute; left: 2px; font-weight: 700; color: var(--clay); }
+.recaida__nota { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); text-align: center; }
+
+.recaida__pie { margin-top: auto; padding-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.recaida__boton {
+  min-height: 56px;
+  border-radius: var(--r-pill);
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #B9765F, #9C5F4A);
+  box-shadow: 0 14px 28px -12px rgba(156, 95, 74, .6);
+}
+.recaida__boton:disabled { opacity: .45; }
+.recaida__enlace { min-height: 44px; font-size: 13px; color: var(--ink-soft); }
+.recaida__hora { padding: 10px 14px; border-radius: var(--r-tile); }
+.recaida__hora label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.recaida__hora input { width: 100%; min-height: 40px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--ink); outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .recaida__mantener--on .recaida__mantener-relleno { transition: none; width: 100%; opacity: .6; }
+}

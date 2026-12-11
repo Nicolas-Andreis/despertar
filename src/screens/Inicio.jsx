@@ -25,10 +25,11 @@ const entero = new Intl.NumberFormat('es-AR');
  *   mensaje: string | null,         // "Una menos." al volver de una gana superada
  *   onTengoGanas: () => void,
  *   onPreparar: () => void,        // abre razones, plan y entorno si todavía no se vieron
+ *   onFume: () => void,            // abre la recaída
  *   actualizar: (fn: (d: any) => any) => void,
  * }} props
  */
-export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, actualizar }) {
+export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFume, actualizar }) {
   const ahora = useAhora(1000);
   const inicio = datos.intentoActual.inicio;
   const [verMensaje, setVerMensaje] = useState(Boolean(mensaje));
@@ -130,6 +131,9 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, actua
       <div className="inicio__cta">
         <button type="button" className="inicio__boton" onClick={onTengoGanas}>
           Tengo ganas
+        </button>
+        <button type="button" className="inicio__fume" onClick={onFume}>
+          Fumé un cigarrillo
         </button>
       </div>
     </>
