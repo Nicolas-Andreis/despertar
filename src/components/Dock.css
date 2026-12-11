@@ -1,0 +1,41 @@
+/* Contenedor fijo abajo, del mismo ancho que la app */
+.dock-lugar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 14px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.dock {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px;
+  border-radius: 24px;
+  pointer-events: auto;
+}
+
+.dock__item {
+  min-width: 64px;
+  min-height: 48px; /* área táctil ≥ 44px */
+  padding: 5px 9px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  transition: background-color .3s ease, color .3s ease;
+}
+
+.dock__item--activa {
+  color: var(--sage-deep);
+  background: rgba(94, 140, 115, .14);
+}

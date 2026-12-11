@@ -1,0 +1,29 @@
+.glass {
+  background: var(--glass-fallback);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--r-card);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Solo si el navegador soporta el blur usamos el vidrio translúcido */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+}
+
+.glass--noche {
+  background: var(--night-glass);
+  border-color: var(--night-glass-line);
+  color: var(--night-ink);
+  box-shadow: none;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass--noche {
+    background: var(--night-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}

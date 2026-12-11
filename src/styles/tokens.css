@@ -1,0 +1,85 @@
+/* Tokens de DISENO.md §2. Cambiá colores acá, no en los componentes. */
+
+:root {
+  /* Base (tema claro, "amanecer") */
+  --bg: #F5F2EC;
+  --ink: #22302B;
+  --ink-soft: #66756D;
+  --ink-faint: #9AA79F;
+  --sage: #5E8C73;
+  --sage-deep: #2F5543;
+  --sage-light: #A9CBB6;
+  --sky: #86B4C9;
+  --sky-light: #CFE3EC;
+  --peach: #F1CDB3;
+  --gold: #D6A35C;
+  --clay: #C3826B;
+  --glass: rgba(255, 255, 255, .58);
+  --glass-line: rgba(255, 255, 255, .85);
+  --glass-shadow: 0 10px 30px -12px rgba(34, 48, 43, .18);
+  --glass-fallback: rgba(255, 255, 255, .85);
+
+  /* Manchas de la aurora */
+  --aurora-1: var(--sage-light);
+  --aurora-2: var(--sky-light);
+  --aurora-3: var(--peach);
+
+  /* Noche (crisis "Tengo ganas" y base del tema oscuro) */
+  --night: #0E1C1E;
+  --night-top: #1D3A3B;
+  --aqua: #7FD1C7;
+  --night-ink: #E3EFEC;
+  --night-ink-soft: #93AEA9;
+  --night-glass: rgba(255, 255, 255, .06);
+  --night-glass-line: rgba(255, 255, 255, .1);
+
+  /* Atardecer (recaída) */
+  --dusk-bg: linear-gradient(180deg, #F7EEE6, #EAD6C8);
+  --dusk-title: #5B3A2E;
+
+  /* Forma */
+  --r-card: 26px;
+  --r-tile: 20px;
+  --r-pill: 999px;
+  --gutter: 18px;
+  --max-w: 480px;
+
+  --font: "Poppins", system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+/* Tema oscuro: se aplica con data-tema="oscuro", o con "auto" si el sistema está en oscuro. */
+:root[data-tema="oscuro"] {
+  --bg: var(--night);
+  --ink: var(--night-ink);
+  --ink-soft: var(--night-ink-soft);
+  --ink-faint: #6F8A85;
+  --sage-deep: #A9CBB6;
+  --glass: var(--night-glass);
+  --glass-line: var(--night-glass-line);
+  --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
+  --glass-fallback: rgba(30, 50, 52, .92);
+  --aurora-1: #1F4A44;
+  --aurora-2: #1C3A4A;
+  --aurora-3: #3A2E2A;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] {
+    --bg: var(--night);
+    --ink: var(--night-ink);
+    --ink-soft: var(--night-ink-soft);
+    --ink-faint: #6F8A85;
+    --sage-deep: #A9CBB6;
+    --glass: var(--night-glass);
+    --glass-line: var(--night-glass-line);
+    --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
+    --glass-fallback: rgba(30, 50, 52, .92);
+    --aurora-1: #1F4A44;
+    --aurora-2: #1C3A4A;
+    --aurora-3: #3A2E2A;
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despertar — Mockup v3</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/700.css">
+<style>
+:root{
+  --bg:#F5F2EC; --ink:#22302B; --ink-soft:#66756D; --ink-faint:#9AA79F;
+  --sage:#5E8C73; --sage-deep:#2F5543; --sage-light:#A9CBB6;
+  --sky:#86B4C9; --sky-light:#CFE3EC; --peach:#F1CDB3; --gold:#D6A35C; --clay:#C3826B;
+  --glass:rgba(255,255,255,.58); --glass-line:rgba(255,255,255,.85);
+  --night:#0E1C1E; --night-2:#16292B; --aqua:#7FD1C7;
+  --serif:"Poppins",system-ui,sans-serif; --sans:"Poppins",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#E9E5DC;color:var(--ink);padding:44px 24px 64px}
+.page{max-width:1700px;margin:0 auto 34px}
+.page h1{font-family:var(--serif);font-weight:600;font-size:34px;color:var(--sage-deep);letter-spacing:-.01em}
+.page p{color:var(--ink-soft);margin-top:6px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;max-width:2200px;margin:0 auto}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+.phone{width:300px;height:640px;border-radius:44px;position:relative;overflow:hidden;background:var(--bg);
+  box-shadow:0 40px 70px -20px rgba(34,48,43,.35),0 0 0 9px #1E2925,0 0 0 10px #3A4842;display:flex;flex-direction:column}
+.content{position:relative;z-index:2;flex:1;padding:22px 18px 0;overflow:hidden}
+
+.aurora{position:absolute;inset:-20%;z-index:0;filter:blur(38px);opacity:.9}
+.aurora i{position:absolute;border-radius:50%;animation:float 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:260px;height:260px;background:var(--sage-light);top:2%;left:-6%}
+.aurora i:nth-child(2){width:240px;height:240px;background:var(--sky-light);top:12%;right:-10%;animation-duration:22s}
+.aurora i:nth-child(3){width:220px;height:220px;background:var(--peach);bottom:8%;left:18%;opacity:.7;animation-duration:26s}
+@keyframes float{to{transform:translate(30px,40px) scale(1.12)}}
+.grain{position:absolute;inset:0;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--glass-line);border-radius:26px;box-shadow:0 10px 30px -12px rgba(34,48,43,.18)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.small{font-size:11px;color:var(--ink-soft)}
+
+.top{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--sky));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px}
+.hero{text-align:center;margin-top:2px}
+.hero .num{font-family:var(--serif);font-weight:300;font-size:60px;line-height:1;color:var(--sage-deep);letter-spacing:-.03em}
+.dg{display:inline-block;width:.62em;text-align:center}
+.hero .unit{font-size:14px;color:var(--sage);margin-top:0}
+.hero .clock{margin-top:4px;display:inline-flex;gap:4px}
+.hero .clock span{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;background:rgba(255,255,255,.6);border:1px solid var(--glass-line);border-radius:10px;padding:4px 7px;color:var(--ink)}
+.stage{padding:11px 14px;margin-top:10px}
+.stage .t{display:flex;justify-content:space-between;align-items:baseline;margin-top:3px}
+.stage .t b{font-weight:600;font-size:15px}
+.stage .t em{font-style:normal;font-weight:800;font-size:13px;color:var(--sage-deep)}
+.track{position:relative;height:12px;border-radius:12px;background:rgba(47,85,67,.1);margin-top:9px}
+.fill{position:absolute;inset:0 auto 0 0;width:87%;border-radius:14px;background:linear-gradient(90deg,var(--sky),var(--sage));animation:grow 1.4s cubic-bezier(.4,0,.2,1)}
+.fill::after{content:"";position:absolute;right:-3px;top:50%;width:20px;height:20px;transform:translateY(-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(94,140,115,.25),0 0 18px rgba(94,140,115,.6)}
+@keyframes grow{from{width:0}}
+.milestones{display:flex;justify-content:space-between;margin-top:7px}
+.milestones span{font-size:9px;font-weight:700;color:var(--ink-faint)}
+.milestones span.on{color:var(--sage-deep)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tile{padding:7px 10px;border-radius:18px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+.tile .ic{grid-row:span 2}
+.tile .ic{width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.tile .v{font-weight:800;font-size:14px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .k{font-size:10px;color:var(--ink-soft);margin-top:1px}
+.reason-strip{margin-top:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;border-radius:20px}
+.reason-strip .e{width:30px;height:30px;border-radius:10px;background:rgba(214,163,92,.18);display:flex;align-items:center;justify-content:center}
+.reason-strip b{font-size:12px;display:block}
+.cta{position:relative;z-index:3;padding:8px 18px 0}
+.btn{position:relative;display:block;width:100%;border:0;border-radius:999px;padding:16px;font:inherit;font-weight:800;font-size:16px;color:#fff;
+  background:linear-gradient(135deg,#3C6B55,var(--sage-deep));box-shadow:0 14px 28px -10px rgba(47,85,67,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.breathe::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(94,140,115,.35);animation:halo 4s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:0;transform:scale(.96)}50%{opacity:1;transform:scale(1.02)}}
+.link{display:block;text-align:center;font-size:11px;color:var(--ink-faint);margin:9px 0 0}
+.dock{position:relative;z-index:3;margin:10px 14px 14px;display:flex;justify-content:space-around;padding:8px;border-radius:24px}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--ink-faint);font-weight:700;padding:5px 9px;border-radius:14px}
+.dock a.on{color:var(--sage-deep);background:rgba(94,140,115,.14)}
+.dock svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.night{background:radial-gradient(120% 80% at 50% 30%,#1D3A3B 0%,var(--night) 70%);color:#E3EFEC}
+.night .content{padding-top:22px}
+.night .x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#B8CCC8}
+.stars{position:absolute;inset:0;z-index:0;background-image:radial-gradient(1px 1px at 20% 15%,#fff8,transparent),radial-gradient(1px 1px at 70% 8%,#fff6,transparent),radial-gradient(1px 1px at 85% 30%,#fff5,transparent),radial-gradient(1px 1px at 35% 40%,#fff4,transparent),radial-gradient(1.5px 1.5px at 55% 22%,#fff7,transparent)}
+.orbwrap{position:relative;width:166px;height:166px;margin:2px auto 0}
+.orbwrap svg{position:absolute;inset:0}
+.halo{position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(127,209,199,.35);animation:ripple 10s ease-out infinite}
+.halo.h2{animation-delay:5s}
+@keyframes ripple{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.orb{position:absolute;inset:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8FFF8 0%,var(--aqua) 40%,#3E9C97 100%);
+  box-shadow:0 0 40px rgba(127,209,199,.55),0 0 90px rgba(127,209,199,.25);display:flex;align-items:center;justify-content:center;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(.68)}40%{transform:scale(1)}100%{transform:scale(.68)}}
+.orb span{font-weight:500;font-size:16px;color:#0E3A38}
+.orb span::after{content:"Inhalá";animation:word 10s steps(1) infinite}
+@keyframes word{0%{content:"Inhalá"}40%{content:"Exhalá"}}
+.timer{text-align:center;font-weight:300;font-size:26px;color:#CFE9E4;font-variant-numeric:tabular-nums}
+.night .calm{text-align:center;font-size:12px;color:#93AEA9;margin:2px 14px 0;line-height:1.45}
+.chips{display:flex;gap:6px;overflow:hidden;margin-top:9px}
+.chip{white-space:nowrap;font-size:11px;font-weight:600;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#C9DCD8}
+.chip.on{background:var(--aqua);color:#0E2A2A;border-color:var(--aqua)}
+.nglass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:9px 13px;margin-top:8px;backdrop-filter:blur(12px)}
+.nglass .eyebrow{color:#7FA7A1}
+.nglass p{font-size:12.5px;line-height:1.45;margin-top:4px;color:#E3EFEC}
+.nglass .more{font-size:11px;font-weight:700;color:var(--aqua);margin-top:6px}
+.nglass.gold{border-color:rgba(214,163,92,.45)}
+.pill{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:18px}
+.two .btn{font-size:14px;padding:14px 6px}
+.btn.aqua{background:linear-gradient(135deg,#9BE3D9,var(--aqua));color:#0E2A2A;box-shadow:0 0 30px -6px rgba(127,209,199,.6)}
+.btn.out{background:transparent;border:1px solid rgba(255,255,255,.2);color:#D7E8E4;box-shadow:none}
+
+h2{font-weight:600;font-size:23px;line-height:1.15;letter-spacing:-.01em;color:var(--sage-deep)}
+h2 em{font-style:normal;font-weight:300;color:var(--sage)}
+.ring-stat{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:14px}
+.ring-stat b{font-weight:600;font-size:20px}
+.tl{position:relative;margin-top:14px;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:-40px;width:2px;background:linear-gradient(var(--sage) 0 52%,rgba(47,85,67,.12) 52%)}
+.it{position:relative;margin-bottom:9px}
+.it .n{position:absolute;left:-26px;top:12px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;background:var(--sage);border:3px solid var(--bg)}
+.it.fu .n{background:#E2DED5}
+.it.nx .n{background:var(--sky);box-shadow:0 0 0 6px rgba(134,180,201,.25)}
+.it .c{padding:9px 12px;border-radius:18px}
+.it .w{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.it b{display:block;font-size:13px;margin-top:1px}
+.it p{font-size:11px;color:var(--ink-soft);margin-top:1px;line-height:1.35}
+.it.ok .c{background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6)}
+.it.nx .c{background:linear-gradient(135deg,rgba(207,227,236,.9),rgba(255,255,255,.7));border:1px solid #fff;box-shadow:0 10px 24px -12px rgba(134,180,201,.7)}
+.it.fu b,.it.fu p,.it.fu .w{opacity:.5}
+.src{font-size:9px;color:var(--ink-faint);margin-top:3px}
+
+.rz{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:20px;margin-top:7px}
+.rz .e{flex:none;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.7)}
+.rz b{display:block;font-size:12.5px;line-height:1.25}
+.feel{font-size:11px;font-weight:600;color:#3F7088;margin-top:6px}
+.rb{padding:10px 12px;border-radius:20px;margin-top:7px}
+.rb .h{display:flex;align-items:center;gap:9px}
+.rb .e{flex:none;width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;background:rgba(255,255,255,.75)}
+.rb .h b{flex:1;font-size:12px;font-weight:600;line-height:1.25}
+.rb .h i{font-style:normal;font-size:12px;font-weight:700;color:var(--sage-deep)}
+.seg{display:flex;gap:3px;margin-top:8px}
+.seg span{flex:1;height:6px;border-radius:6px;background:rgba(47,85,67,.1);overflow:hidden}
+.seg span b{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--sage));border-radius:6px}
+.seg.gold span b{background:linear-gradient(90deg,#EBC78F,var(--gold))}
+.rb .now{font-size:10.5px;color:var(--ink-soft);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb .now strong{color:var(--ink);font-weight:600}
+.det .seg span{height:10px;border-radius:10px}
+.det .marks{display:flex;margin-top:6px}.det .marks span{flex:1;text-align:right;font-size:9px;font-weight:600;color:var(--ink-faint)}
+.det .marks span.on{color:var(--sage-deep)}
+.ph{display:flex;gap:10px;margin-top:9px}
+.ph .d{flex:none;width:18px;height:18px;border-radius:50%;background:var(--sage);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.ph.fu .d{background:#E2DED5}.ph.fu div:last-child{opacity:.5}
+.ph .w{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.ph p{font-size:11.5px;line-height:1.4}
+.ok-p{background:rgba(94,140,115,.16);color:var(--sage-deep)}
+.wait-p{background:rgba(134,180,201,.2);color:#3F7088}
+.live-p{background:rgba(214,163,92,.2);color:#94672A}
+
+.warm{background:linear-gradient(170deg,#F7EEE6 0%,#F1E2D6 55%,#EAD6C8 100%)}
+.warm .aurora i:nth-child(1){background:#F4C9B4}.warm .aurora i:nth-child(2){background:#F7E3C4}.warm .aurora i:nth-child(3){background:#E9D3EC;opacity:.5}
+.warm h2{color:#5B3A2E}.warm h2 em{color:var(--clay)}
+.big{font-weight:300;font-size:50px;line-height:1;color:var(--clay);letter-spacing:-.03em}
+.btn.clay{background:linear-gradient(135deg,#B9765F,#9C5F4A);box-shadow:0 14px 28px -10px rgba(156,95,74,.55)}
+.hold{width:300px;position:relative;overflow:hidden;border-radius:999px;padding:16px;text-align:center;font-weight:800;color:#9C5F4A;background:#FBF4EE;border:1.5px solid #E2C2B3}
+.hold::before{content:"";position:absolute;inset:0;width:62%;background:linear-gradient(90deg,rgba(195,130,107,.12),rgba(195,130,107,.3))}
+.hold span{position:relative}
+
+.nh{color:#E3EFEC;margin-top:18px}.nh em{color:var(--aqua)}
+.moments{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.mcard{position:relative;height:84px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:12px;font-size:12.5px;font-weight:500;color:#E3EFEC;display:flex;flex-direction:column;justify-content:space-between}
+.mcard span{font-size:22px}
+.mcard.last::after{content:"";position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+.mcard.dash{border:1px dashed rgba(255,255,255,.22);color:#93AEA9}
+.mcard.dash span{font-size:18px;color:#93AEA9}
+.wave{min-height:18px;transition:opacity .6s}
+.carousel{transition:opacity .5s}
+.carousel p{font-size:13px}
+.carousel.anchorcard p{font-size:15px;font-weight:500}
+.cprog{height:2px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:10px;overflow:hidden}
+.cprog i{display:block;height:100%;width:35%;background:var(--aqua)}
+.cdots{display:flex;gap:4px;justify-content:center;margin-top:7px}
+.cdots b{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2)}.cdots b.on{background:var(--aqua);width:14px;border-radius:5px}
+.brainbtn{text-align:center;font-size:12px;font-weight:600;color:#B9B4E8;margin-top:10px}
+.deep{background:radial-gradient(120% 70% at 50% 0%,#2A2846 0%,#0E1C1E 60%)}
+.steps{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.steps>div{display:flex;gap:12px;align-items:flex-start}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(185,180,232,.5);color:#B9B4E8;font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{display:block;font-size:14px;font-weight:600;color:#E3EFEC}
+.steps span{font-size:12px;color:#93AEA9}
+.anchor{margin-top:34px;text-align:center;font-size:19px;font-weight:300;line-height:1.4;color:#E3EFEC;transition:opacity .8s}
+.notes{max-width:1200px;margin:46px auto 0;padding:22px 26px;font-size:14px;line-height:1.65;color:var(--ink-soft);background:#FBFAF7;border-radius:24px}
+.notes b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1 style="display:flex;align-items:center;gap:14px"><img src="icono.svg" width="48" height="48" alt="">Despertar · <span style="font-weight:300;color:#5E8C73">mockup v3</span></h1>
+  <p>Estilo "aurora calma" con Poppins: fondo de luces suaves en movimiento, tarjetas de vidrio esmerilado, barras de progreso por razón. La crisis pasa a modo noche. Datos de ejemplo: día 2, 20 cigarrillos/día, $2.000 el atado, 5 min por cigarrillo.</p>
+</header>
+
+<div class="row">
+
+<div class="col"><div class="label">1 · Inicio</div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <div class="top"><div><div class="eyebrow">Libre desde</div><div style="font-weight:700;font-size:13px">1 mar · 08:00</div></div><div class="avatar">A</div></div>
+    <div class="hero">
+      <div class="num"><span class="dg">2</span></div>
+      <div class="unit">días sin fumar</div>
+      <div class="clock"><span>14 h</span><span>32 m</span><span>08 s</span></div>
+    </div>
+    <div class="glass stage">
+      <div class="eyebrow">Etapa 1 de 7</div>
+      <div class="t"><b>Las primeras 72 horas</b><em>87%</em></div>
+      <div class="track"><div class="fill"></div></div>
+      <div class="milestones"><span class="on">3d</span><span>1s</span><span>2s</span><span>1m</span><span>3m</span><span>6m</span><span>1a</span></div>
+      <div class="feel">¿Qué es normal sentir ahora? ›</div>
+    </div>
+    <div class="bento">
+      <div class="glass tile"><div class="ic" style="background:rgba(214,163,92,.2)">💰</div><div class="v">$5.211</div><div class="k">ahorrados</div></div>
+      <div class="glass tile"><div class="ic" style="background:rgba(134,180,201,.25)">⏳</div><div class="v">4 h 20 min</div><div class="k">de vida recuperada</div></div>
+      <div class="glass tile"><div class="ic" style="background:rgba(94,140,115,.18)">🚭</div><div class="v">52</div><div class="k">no fumados</div></div>
+      <div class="glass tile"><div class="ic" style="background:rgba(127,209,199,.25)">🌊</div><div class="v">11</div><div class="k">ganas superadas</div></div>
+    </div>
+  </div>
+  <div class="cta"><button class="btn breathe">Tengo ganas</button><a class="link">Fumé un cigarrillo</a></div>
+  <nav class="glass dock">
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>Cuerpo</a>
+    <a><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg>Razones</a>
+    <a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</a>
+  </nav>
+</div></div>
+
+<div class="col"><div class="label">2a · Tengo ganas · elegir momento</div>
+<div class="phone night">
+  <div class="stars"></div>
+  <div class="content">
+    <div class="x">✕</div>
+    <h2 class="nh">¿Dónde te <em>agarró</em>?</h2>
+    <p class="calm" style="text-align:left;margin:4px 0 0">Tocá y empezamos a respirar.</p>
+    <div class="moments">
+      <div class="mcard"><span>😐</span>Estoy aburrido</div>
+      <div class="mcard last"><span>🍽️</span>Terminé de comer</div>
+      <div class="mcard"><span>🌅</span>A la mañana</div>
+      <div class="mcard"><span>💼</span>En el trabajo</div>
+      <div class="mcard"><span>😤</span>Estoy irritado</div>
+      <div class="mcard dash"><span>＋</span>Otro momento</div>
+    </div>
+    <div class="chips" style="margin-top:12px"><span class="chip">☕ Café o mate</span><span class="chip">🍷 Alcohol</span><span class="chip">👥 Gente que fuma</span></div>
+  </div>
+  <div class="cta" style="padding-bottom:22px"><a class="link" style="color:#7FA7A1">Saltar</a></div>
+</div></div>
+
+<div class="col"><div class="label">2b · Respirar + consejos que pasan solos</div>
+<div class="phone night">
+  <div class="stars"></div>
+  <div class="content">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="x">✕</div><span class="chip on" style="font-size:10px">😐 Aburrido</span></div>
+    <div class="orbwrap">
+      <svg viewBox="0 0 190 190" width="166" height="166"><circle cx="95" cy="95" r="90" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/><circle cx="95" cy="95" r="90" fill="none" stroke="#7FD1C7" stroke-width="3" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="53" transform="rotate(-90 95 95)"/></svg>
+      <div class="halo"></div><div class="halo h2"></div>
+      <div class="orb"><span></span></div>
+    </div>
+    <div class="timer">4:32</div>
+    <p class="calm wave" id="wave">Notá dónde sentís las ganas en el cuerpo.</p>
+    <div class="nglass carousel" id="car">
+      <div class="eyebrow" id="carT">Probá esto</div>
+      <p id="carX">Movete 2 minutos: 15 sentadillas o subí y bajá una escalera. Un rato corto de movimiento baja las ganas.</p>
+      <div class="cprog"><i id="carP"></i></div>
+      <div class="cdots" id="carD"><b class="on"></b><b></b><b></b><b></b><b></b><b></b></div>
+    </div>
+    <div class="brainbtn">🧠 Mi cabeza me está convenciendo</div>
+  </div>
+  <div class="cta"><div class="two"><button class="btn aqua">Ya pasó</button><button class="btn out">Sigue fuerte</button></div></div>
+</div></div>
+
+<div class="col"><div class="label">2c · No le contestes</div>
+<div class="phone night deep">
+  <div class="stars"></div>
+  <div class="content">
+    <div class="x">‹</div>
+    <p class="calm" style="text-align:left;margin:18px 0 0;font-size:13px">Tu cabeza está trayendo argumentos.</p>
+    <h2 class="nh" style="margin-top:2px">Es la adicción <em style="color:#B9B4E8">hablando.</em></h2>
+    <div class="steps">
+      <div><b>1</b><div><strong>Notar</strong><span>"Estoy teniendo el pensamiento de que…"</span></div></div>
+      <div><b>2</b><div><strong>Nombrar</strong><span>"Esto es la adicción."</span></div></div>
+      <div><b>3</b><div><strong>Dejar pasar</strong><span>No le contestes. Mirá cómo baja la ola.</span></div></div>
+    </div>
+    <p class="anchor" id="anc">La decisión ya está tomada.<br>No se vuelve a votar.</p>
+  </div>
+  <div class="cta" style="padding-bottom:20px"><button class="btn out" style="border-color:rgba(185,180,232,.45)">Volver a respirar</button></div>
+</div></div>
+
+<div class="col"><div class="label">3 · Tu cuerpo</div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <h2>Tu cuerpo,<br><em>recuperándose</em></h2>
+    <div class="glass ring-stat">
+      <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="rgba(47,85,67,.12)" stroke-width="5"/><circle cx="23" cy="23" r="19" fill="none" stroke="#5E8C73" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="82" transform="rotate(-90 23 23)"/></svg>
+      <div><b>5 de 16</b><div class="small">beneficios ya logrados</div></div>
+    </div>
+    <div class="tl">
+      <div class="it ok"><span class="n">✓</span><div class="c"><span class="w">8 horas</span><b>Más oxígeno</b></div></div>
+      <div class="it ok"><span class="n">✓</span><div class="c"><span class="w">1 día</span><b>Los pulmones arrancan a limpiar</b></div></div>
+      <div class="it ok"><span class="n">✓</span><div class="c"><span class="w">2 días</span><b>Volvés a sentir olores y sabores</b><p>Ya no queda nicotina en el cuerpo.</p></div></div>
+      <div class="it nx"><span class="n"></span><div class="c"><span class="w" style="color:#3F7088">3 días · en 9 h 27 min</span><b>Respirás mejor, más energía</b><p>Los bronquios se relajan y respirar cuesta menos.</p><div class="src">Fuente: NHS</div></div></div>
+      <div class="it fu"><span class="n"></span><div class="c"><span class="w">3 semanas</span><b>Vuelve la concentración</b></div></div>
+      <div class="it fu"><span class="n"></span><div class="c"><span class="w">6 semanas</span><b>Menos ansiedad</b></div></div>
+    </div>
+  </div>
+  <nav class="glass dock">
+    <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>Cuerpo</a>
+    <a><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg>Razones</a>
+    <a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</a>
+  </nav>
+</div></div>
+
+<div class="col"><div class="label">4 · Mis razones</div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <h2>Por qué <em>lo hago</em></h2>
+    <div class="glass rb"><div class="h"><div class="e">❤️</div><b>Mejorar mi circulación y salud cardiovascular</b><i>36%</i></div><div class="seg"><span><b style="width:100%"></b></span><span><b style="width:100%"></b></span><span><b style="width:16%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span></div><div class="now"><strong>Ahora:</strong> tu circulación arranca a recuperarse</div></div>
+    <div class="glass rb"><div class="h"><div class="e">🌸</div><b>Oler mejor</b><i>56%</i></div><div class="seg"><span><b style="width:100%"></b></span><span><b style="width:12%"></b></span></div><div class="now"><strong>Ahora:</strong> vas a notar olores que tenías olvidados</div></div>
+    <div class="glass rb"><div class="h"><div class="e">🎯</div><b>Recuperar mi concentración</b><i>22%</i></div><div class="seg"><span><b style="width:87%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span></div><div class="now"><strong>Ahora:</strong> cuesta concentrarse: es la abstinencia, no vos</div></div>
+    <div class="glass rb"><div class="h"><div class="e">⚡</div><b>Menos cansancio</b><i>22%</i></div><div class="seg"><span><b style="width:87%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span></div><div class="now"><strong>Ahora:</strong> tu cuerpo se acomoda sin nicotina</div></div>
+    <div class="glass rb"><div class="h"><div class="e">🌊</div><b>Mejorar mi ansiedad</b><i>9%</i></div><div class="seg"><span><b style="width:37%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span></div><div class="now"><strong>Ahora:</strong> la ansiedad puede subir: es abstinencia y se va</div></div>
+    <div class="glass rb"><div class="h"><div class="e">💰</div><b>Ahorrar la plata que gastaba</b><i>12%</i></div><div class="seg gold"><span><b style="width:37%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span></div><div class="now"><strong>Ahora:</strong> $5.211 · tu primera semana vale $14.000</div></div>
+    <div class="glass rb"><div class="h"><div class="e">🍃</div><b>Estar más en el presente</b><i>6%</i></div><div class="seg gold"><span><b style="width:18%"></b></span><span><b style="width:0%"></b></span><span><b style="width:0%"></b></span></div><div class="now"><strong>Ahora:</strong> 4 h 20 min vividas en vez de fumadas</div></div>
+  </div>
+  <nav class="glass dock">
+    <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>Cuerpo</a>
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg>Razones</a>
+    <a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</a>
+  </nav>
+</div></div>
+
+<div class="col"><div class="label">5 · Detalle de una razón</div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content det">
+    <div class="small" style="font-weight:600">‹ Mis razones</div>
+    <div style="font-size:30px;margin-top:10px">❤️</div>
+    <h2 style="margin-top:4px">Mi circulación <em>y salud cardiovascular</em></h2>
+    <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px"><span style="font-size:40px;font-weight:300;color:var(--sage-deep);line-height:1">36%</span><span class="small">fase 3 de 6</span></div>
+    <div class="seg"><span><b style="width:100%"></b></span><span><b style="width:100%"></b></span><span><b style="width:16%"></b></span><span></span><span></span><span></span></div>
+    <div class="marks"><span class="on">20m</span><span class="on">12h</span><span>2s</span><span>12s</span><span>6m</span><span>1a</span></div>
+    <div class="glass" style="padding:11px 13px;margin-top:12px;background:linear-gradient(135deg,rgba(207,227,236,.9),rgba(255,255,255,.7))">
+      <div class="eyebrow" style="color:#3F7088">Ahora · próxima fase en 11 días</div>
+      <p style="font-size:12px;line-height:1.45;margin-top:3px">El monóxido ya está en niveles normales. Tu circulación arranca a recuperarse.</p>
+    </div>
+    <div class="ph"><div class="d">✓</div><div><span class="w">20 minutos</span><p>Tu pulso y tu presión empiezan a bajar.</p></div></div>
+    <div class="ph"><div class="d">✓</div><div><span class="w">12 horas</span><p>Baja el monóxido y la sangre lleva más oxígeno.</p></div></div>
+    <div class="ph fu"><div class="d"></div><div><span class="w">2 a 12 semanas</span><p>La circulación mejora de forma notable. Moverte cuesta menos.</p></div></div>
+    <div class="ph fu"><div class="d"></div><div><span class="w">12 semanas a 6 meses</span><p>La mejora se consolida, también en los vasos más chicos.</p></div></div>
+    <div class="ph fu"><div class="d"></div><div><span class="w">1 año</span><p>El riesgo de enfermedad coronaria baja a la mitad.</p></div></div>
+  </div>
+</div></div>
+
+<div class="col"><div class="label">6 · Recaída</div>
+<div class="phone warm">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <div class="eyebrow" style="color:#B9765F">Paso 3 de 3</div>
+    <h2 style="margin-top:10px">Está bien.<br><em>Volvamos a empezar.</em></h2>
+    <div class="glass" style="padding:16px;margin-top:16px">
+      <div class="small">Llegaste a</div>
+      <div class="big">5 días</div>
+      <p style="font-size:13px;margin-top:6px">Eso no se borra: tu cuerpo ya ganó <b>6 beneficios</b>.</p>
+      <p class="small" style="margin-top:4px">Mejor racha · 5 días</p>
+    </div>
+    <div class="glass" style="padding:12px 14px;margin-top:10px">
+      <div class="eyebrow" style="color:#B9765F">Esto ya lo estabas recuperando</div>
+      <p style="font-size:12.5px;margin-top:4px">🌸 Oler mejor · ⚡ Menos cansancio</p>
+    </div>
+    <div class="glass" style="padding:12px 14px;margin-top:10px">
+      <div class="eyebrow" style="color:#B9765F">Para la próxima con alcohol</div>
+      <p style="font-size:12.5px;margin-top:4px;line-height:1.4">Las primeras semanas, si podés, evitá el alcohol: baja las defensas contra las ganas.</p>
+    </div>
+  </div>
+  <div class="cta" style="padding-bottom:16px"><button class="btn clay">Empezar de nuevo ahora</button><a class="link" style="color:#A88878">Fue a otra hora</a></div>
+</div>
+<div class="label" style="margin-top:6px">Paso 1 · confirmación</div>
+<div class="hold"><span>Mantené presionado</span></div>
+</div>
+
+</div>
+
+<div class="notes">
+  <b>Notas para el desarrollo.</b> Las luces del fondo ("aurora") son 3 círculos de color desenfocados que flotan lento: hacerlos con CSS, no con imágenes.
+  Las tarjetas usan <b>backdrop-filter: blur</b> (vidrio esmerilado). La crisis (2a, 2b, 2c) es siempre de noche, aunque la app esté en tema claro. En 2b el carrusel de consejos ya pasa solo cada 12 s (tocá la tarjeta para pausar), la guía de la ola cambia cada 10 s y en 2c la frase ancla cada 8 s.
+  Las barras de las razones son segmentadas (un segmento por fase, todos iguales). El orbe respira 4 s / 6 s y emite ondas suaves. El botón "Tengo ganas" tiene un halo que late lento.
+  Ver <b>DISENO.md</b> para los tokens, el tema oscuro y las pantallas que no están acá (Progreso, Ajustes, Onboarding).
+</div>
+<script>
+(function(){
+  var items=[["Probá esto","Movete 2 minutos: 15 sentadillas o subí y bajá una escalera. Un rato corto de movimiento baja las ganas.",0],
+  ["Probá esto","Ocupá las manos: una lapicera, una pelotita, ordenar el escritorio, lavar algo.",0],
+  ["No le contestes","Es la adicción hablando. No le contesto.",1],
+  ["Probá esto","Mandale un audio a alguien. Mientras charlás, la ola pasa sola.",0],
+  ["Tu razón","🍃 Estar más en el presente · 4 h 20 min vividas en vez de fumadas",2],
+  ["No le contestes","Puedo tener ganas y no fumar. Las dos cosas a la vez.",1]];
+  var col={0:"#7FD1C7",1:"#B9B4E8",2:"#D6A35C"};
+  var car=document.getElementById('car'),T=document.getElementById('carT'),X=document.getElementById('carX'),P=document.getElementById('carP'),D=document.getElementById('carD').children;
+  var k=0,t0=Date.now(),paused=false,DUR=12000;
+  function show(){var it=items[k];car.style.opacity=0;setTimeout(function(){T.textContent=it[0];T.style.color=col[it[2]];X.textContent=it[1];car.classList.toggle('anchorcard',it[2]==1);for(var i=0;i<D.length;i++)D[i].className=i==k?'on':'';car.style.opacity=1;},500);t0=Date.now();}
+  car.addEventListener('click',function(){paused=!paused;if(!paused)t0=Date.now()-parseFloat(P.style.width||0)/100*DUR;});
+  setInterval(function(){if(paused)return;var f=(Date.now()-t0)/DUR;if(f>=1){k=(k+1)%items.length;show();f=0;}P.style.width=(f*100)+'%';},100);
+  var waves=["Notá dónde sentís las ganas en el cuerpo.","No las cambies. Solo miralas.","Fijate cómo suben…","…llegan arriba…","…y empiezan a bajar."],w=0,W=document.getElementById('wave');
+  setInterval(function(){w=(w+1)%waves.length;W.style.opacity=0;setTimeout(function(){W.textContent=waves[w];W.style.opacity=1;},600);},10000);
+  var anc=["La decisión ya está tomada.<br>No se vuelve a votar.","Es un pensamiento,<br>no una orden.","No tengo que ganar la discusión.<br>Solo dejar pasar la ola.","Ahí está el pensamiento del “uno solo”.<br>Lo veo pasar y lo dejo ir.","Las ganas suben, llegan arriba y bajan.<br>Siempre bajan."],a=0,A=document.getElementById('anc');
+  setInterval(function(){a=(a+1)%anc.length;A.style.opacity=0;setTimeout(function(){A.innerHTML=anc[a];A.style.opacity=1;},800);},8000);
+})();
+</script>
+</body>
+</html>

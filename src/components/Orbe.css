@@ -1,0 +1,48 @@
+.orbe {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  margin: 4px auto 0;
+}
+.orbe svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbe__anillo { transition: stroke-dashoffset 1s linear; }
+
+.orbe__onda {
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(127, 209, 199, .35);
+  animation: orbe-onda 10s ease-out infinite;
+}
+.orbe__onda--2 { animation-delay: 5s; }
+@keyframes orbe-onda {
+  0% { transform: scale(.7); opacity: .9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.orbe__bola {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #D8FFF8 0%, var(--aqua) 40%, #3E9C97 100%);
+  box-shadow: 0 0 40px rgba(127, 209, 199, .55), 0 0 90px rgba(127, 209, 199, .25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 4 s inhalar (0 → 40 %) + 6 s exhalar (40 → 100 %) */
+  animation: orbe-respirar 10s ease-in-out infinite;
+}
+.orbe__bola span { font-weight: 500; font-size: 16px; color: #0E3A38; text-align: center; padding: 0 10px; }
+@keyframes orbe-respirar {
+  0% { transform: scale(.68); }
+  40% { transform: scale(1); }
+  100% { transform: scale(.68); }
+}
+
+.orbe--quieto .orbe__bola { animation: none; transform: scale(.85); }
+
+/* Menos movimiento: el orbe no cambia de tamaño; quedan el texto y el anillo. */
+@media (prefers-reduced-motion: reduce) {
+  .orbe__bola { animation: none; transform: scale(.85); }
+  .orbe__onda { display: none; }
+}

@@ -1,0 +1,24 @@
+.contador { text-align: center; margin-top: 18px; }
+
+.contador__grande {
+  font-size: 80px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--sage-deep);
+}
+.digito { display: inline-block; width: .62em; text-align: center; }
+
+.contador__unidad { margin-top: 2px; font-size: 15px; color: var(--sage); }
+
+.contador__reloj { display: inline-flex; gap: 6px; margin-top: 10px; }
+.contador__reloj span {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  color: var(--ink);
+}

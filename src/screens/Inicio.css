@@ -1,0 +1,68 @@
+.inicio { padding-bottom: 200px; } /* lugar para el botón y el dock */
+
+.inicio__arriba { display: flex; justify-content: space-between; align-items: center; }
+.inicio__fecha { font-size: 13px; font-weight: 600; color: var(--ink); }
+.inicio__avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sage), var(--sky));
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.inicio__mensaje {
+  min-height: 24px;
+  margin-top: 22px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--sage);
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.inicio__mensaje--ver { opacity: 1; }
+
+/* Botón fijo abajo, arriba del dock */
+.inicio__cta {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  z-index: 9;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.inicio__boton {
+  position: relative;
+  width: 100%;
+  min-height: 58px;
+  border-radius: var(--r-pill);
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #3C6B55, var(--sage-deep));
+  box-shadow: 0 14px 28px -10px rgba(47, 85, 67, .6), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+:root[data-tema="oscuro"] .inicio__boton { color: #0E1C1E; background: linear-gradient(135deg, #C4DECD, #A9CBB6); }
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] .inicio__boton { color: #0E1C1E; background: linear-gradient(135deg, #C4DECD, #A9CBB6); }
+}
+
+/* Halo que late cada 4 s, como una respiración tranquila */
+.inicio__boton::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: var(--r-pill);
+  border: 2px solid rgba(94, 140, 115, .35);
+  animation: inicio-halo 4s ease-in-out infinite;
+}
+@keyframes inicio-halo {
+  0%, 100% { opacity: 0; transform: scale(.96); }
+  50% { opacity: 1; transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .inicio__boton::before { animation: none; opacity: 0; }
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Despertar — Mockup v4 (cambios)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins/700.css">
+<style>
+:root{
+  --bg:#F5F2EC; --ink:#22302B; --ink-soft:#66756D; --ink-faint:#9AA79F;
+  --sage:#5E8C73; --sage-deep:#2F5543; --sage-light:#A9CBB6;
+  --sky:#86B4C9; --sky-light:#CFE3EC; --peach:#F1CDB3; --gold:#D6A35C; --clay:#C3826B;
+  --glass:rgba(255,255,255,.58); --glass-line:rgba(255,255,255,.85);
+  --night:#0E1C1E; --night-2:#16292B; --aqua:#7FD1C7;
+  --serif:"Poppins",system-ui,sans-serif; --sans:"Poppins",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:#E9E5DC;color:var(--ink);padding:44px 24px 64px}
+.page{max-width:1700px;margin:0 auto 34px}
+.page h1{font-family:var(--serif);font-weight:600;font-size:34px;color:var(--sage-deep);letter-spacing:-.01em}
+.page p{color:var(--ink-soft);margin-top:6px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;max-width:2200px;margin:0 auto}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+
+.phone{width:300px;height:640px;border-radius:44px;position:relative;overflow:hidden;background:var(--bg);
+  box-shadow:0 40px 70px -20px rgba(34,48,43,.35),0 0 0 9px #1E2925,0 0 0 10px #3A4842;display:flex;flex-direction:column}
+.content{position:relative;z-index:2;flex:1;padding:22px 18px 0;overflow:hidden}
+
+.aurora{position:absolute;inset:-20%;z-index:0;filter:blur(38px);opacity:.9}
+.aurora i{position:absolute;border-radius:50%;animation:float 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:260px;height:260px;background:var(--sage-light);top:2%;left:-6%}
+.aurora i:nth-child(2){width:240px;height:240px;background:var(--sky-light);top:12%;right:-10%;animation-duration:22s}
+.aurora i:nth-child(3){width:220px;height:220px;background:var(--peach);bottom:8%;left:18%;opacity:.7;animation-duration:26s}
+@keyframes float{to{transform:translate(30px,40px) scale(1.12)}}
+.grain{position:absolute;inset:0;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid var(--glass-line);border-radius:26px;box-shadow:0 10px 30px -12px rgba(34,48,43,.18)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.small{font-size:11px;color:var(--ink-soft)}
+
+.top{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--sky));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px}
+.hero{text-align:center;margin-top:2px}
+.hero .num{font-family:var(--serif);font-weight:300;font-size:60px;line-height:1;color:var(--sage-deep);letter-spacing:-.03em}
+.dg{display:inline-block;width:.62em;text-align:center}
+.hero .unit{font-size:14px;color:var(--sage);margin-top:0}
+.hero .clock{margin-top:4px;display:inline-flex;gap:4px}
+.hero .clock span{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;background:rgba(255,255,255,.6);border:1px solid var(--glass-line);border-radius:10px;padding:4px 7px;color:var(--ink)}
+.stage{padding:11px 14px;margin-top:10px}
+.stage .t{display:flex;justify-content:space-between;align-items:baseline;margin-top:3px}
+.stage .t b{font-weight:600;font-size:15px}
+.stage .t em{font-style:normal;font-weight:800;font-size:13px;color:var(--sage-deep)}
+.track{position:relative;height:12px;border-radius:12px;background:rgba(47,85,67,.1);margin-top:9px}
+.fill{position:absolute;inset:0 auto 0 0;width:87%;border-radius:14px;background:linear-gradient(90deg,var(--sky),var(--sage));animation:grow 1.4s cubic-bezier(.4,0,.2,1)}
+.fill::after{content:"";position:absolute;right:-3px;top:50%;width:20px;height:20px;transform:translateY(-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(94,140,115,.25),0 0 18px rgba(94,140,115,.6)}
+@keyframes grow{from{width:0}}
+.milestones{display:flex;justify-content:space-between;margin-top:7px}
+.milestones span{font-size:9px;font-weight:700;color:var(--ink-faint)}
+.milestones span.on{color:var(--sage-deep)}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.tile{padding:7px 10px;border-radius:18px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+.tile .ic{grid-row:span 2}
+.tile .ic{width:26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.tile .v{font-weight:800;font-size:14px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .k{font-size:10px;color:var(--ink-soft);margin-top:1px}
+.reason-strip{margin-top:8px;padding:10px 12px;display:flex;align-items:center;gap:10px;border-radius:20px}
+.reason-strip .e{width:30px;height:30px;border-radius:10px;background:rgba(214,163,92,.18);display:flex;align-items:center;justify-content:center}
+.reason-strip b{font-size:12px;display:block}
+.cta{position:relative;z-index:3;padding:8px 18px 0}
+.btn{position:relative;display:block;width:100%;border:0;border-radius:999px;padding:16px;font:inherit;font-weight:800;font-size:16px;color:#fff;
+  background:linear-gradient(135deg,#3C6B55,var(--sage-deep));box-shadow:0 14px 28px -10px rgba(47,85,67,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.breathe::before{content:"";position:absolute;inset:-6px;border-radius:999px;border:2px solid rgba(94,140,115,.35);animation:halo 4s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:0;transform:scale(.96)}50%{opacity:1;transform:scale(1.02)}}
+.link{display:block;text-align:center;font-size:11px;color:var(--ink-faint);margin:9px 0 0}
+.dock{position:relative;z-index:3;margin:10px 14px 14px;display:flex;justify-content:space-around;padding:8px;border-radius:24px}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9px;color:var(--ink-faint);font-weight:700;padding:5px 9px;border-radius:14px}
+.dock a.on{color:var(--sage-deep);background:rgba(94,140,115,.14)}
+.dock svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.night{background:radial-gradient(120% 80% at 50% 30%,#1D3A3B 0%,var(--night) 70%);color:#E3EFEC}
+.night .content{padding-top:22px}
+.night .x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#B8CCC8}
+.stars{position:absolute;inset:0;z-index:0;background-image:radial-gradient(1px 1px at 20% 15%,#fff8,transparent),radial-gradient(1px 1px at 70% 8%,#fff6,transparent),radial-gradient(1px 1px at 85% 30%,#fff5,transparent),radial-gradient(1px 1px at 35% 40%,#fff4,transparent),radial-gradient(1.5px 1.5px at 55% 22%,#fff7,transparent)}
+.orbwrap{position:relative;width:166px;height:166px;margin:2px auto 0}
+.orbwrap svg{position:absolute;inset:0}
+.halo{position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(127,209,199,.35);animation:ripple 10s ease-out infinite}
+.halo.h2{animation-delay:5s}
+@keyframes ripple{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.orb{position:absolute;inset:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D8FFF8 0%,var(--aqua) 40%,#3E9C97 100%);
+  box-shadow:0 0 40px rgba(127,209,199,.55),0 0 90px rgba(127,209,199,.25);display:flex;align-items:center;justify-content:center;animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%{transform:scale(.68)}40%{transform:scale(1)}100%{transform:scale(.68)}}
+.orb span{font-weight:500;font-size:16px;color:#0E3A38}
+.orb span::after{content:"Inhalá";animation:word 10s steps(1) infinite}
+@keyframes word{0%{content:"Inhalá"}40%{content:"Exhalá"}}
+.timer{text-align:center;font-weight:300;font-size:26px;color:#CFE9E4;font-variant-numeric:tabular-nums}
+.night .calm{text-align:center;font-size:12px;color:#93AEA9;margin:2px 14px 0;line-height:1.45}
+.chips{display:flex;gap:6px;overflow:hidden;margin-top:9px}
+.chip{white-space:nowrap;font-size:11px;font-weight:600;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#C9DCD8}
+.chip.on{background:var(--aqua);color:#0E2A2A;border-color:var(--aqua)}
+.nglass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:9px 13px;margin-top:8px;backdrop-filter:blur(12px)}
+.nglass .eyebrow{color:#7FA7A1}
+.nglass p{font-size:12.5px;line-height:1.45;margin-top:4px;color:#E3EFEC}
+.nglass .more{font-size:11px;font-weight:700;color:var(--aqua);margin-top:6px}
+.nglass.gold{border-color:rgba(214,163,92,.45)}
+.pill{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:18px}
+.two .btn{font-size:14px;padding:14px 6px}
+.btn.aqua{background:linear-gradient(135deg,#9BE3D9,var(--aqua));color:#0E2A2A;box-shadow:0 0 30px -6px rgba(127,209,199,.6)}
+.btn.out{background:transparent;border:1px solid rgba(255,255,255,.2);color:#D7E8E4;box-shadow:none}
+
+h2{font-weight:600;font-size:23px;line-height:1.15;letter-spacing:-.01em;color:var(--sage-deep)}
+h2 em{font-style:normal;font-weight:300;color:var(--sage)}
+.ring-stat{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:14px}
+.ring-stat b{font-weight:600;font-size:20px}
+.tl{position:relative;margin-top:14px;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:-40px;width:2px;background:linear-gradient(var(--sage) 0 52%,rgba(47,85,67,.12) 52%)}
+.it{position:relative;margin-bottom:9px}
+.it .n{position:absolute;left:-26px;top:12px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;background:var(--sage);border:3px solid var(--bg)}
+.it.fu .n{background:#E2DED5}
+.it.nx .n{background:var(--sky);box-shadow:0 0 0 6px rgba(134,180,201,.25)}
+.it .c{padding:9px 12px;border-radius:18px}
+.it .w{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.it b{display:block;font-size:13px;margin-top:1px}
+.it p{font-size:11px;color:var(--ink-soft);margin-top:1px;line-height:1.35}
+.it.ok .c{background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6)}
+.it.nx .c{background:linear-gradient(135deg,rgba(207,227,236,.9),rgba(255,255,255,.7));border:1px solid #fff;box-shadow:0 10px 24px -12px rgba(134,180,201,.7)}
+.it.fu b,.it.fu p,.it.fu .w{opacity:.5}
+.src{font-size:9px;color:var(--ink-faint);margin-top:3px}
+
+.rz{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:20px;margin-top:7px}
+.rz .e{flex:none;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.7)}
+.rz b{display:block;font-size:12.5px;line-height:1.25}
+.feel{font-size:11px;font-weight:600;color:#3F7088;margin-top:6px}
+.rb{padding:10px 12px;border-radius:20px;margin-top:7px}
+.rb .h{display:flex;align-items:center;gap:9px}
+.rb .e{flex:none;width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;background:rgba(255,255,255,.75)}
+.rb .h b{flex:1;font-size:12px;font-weight:600;line-height:1.25}
+.rb .h i{font-style:normal;font-size:12px;font-weight:700;color:var(--sage-deep)}
+.seg{display:flex;gap:3px;margin-top:8px}
+.seg span{flex:1;height:6px;border-radius:6px;background:rgba(47,85,67,.1);overflow:hidden}
+.seg span b{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--sage));border-radius:6px}
+.seg.gold span b{background:linear-gradient(90deg,#EBC78F,var(--gold))}
+.rb .now{font-size:10.5px;color:var(--ink-soft);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb .now strong{color:var(--ink);font-weight:600}
+.det .seg span{height:10px;border-radius:10px}
+.det .marks{display:flex;margin-top:6px}.det .marks span{flex:1;text-align:right;font-size:9px;font-weight:600;color:var(--ink-faint)}
+.det .marks span.on{color:var(--sage-deep)}
+.ph{display:flex;gap:10px;margin-top:9px}
+.ph .d{flex:none;width:18px;height:18px;border-radius:50%;background:var(--sage);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.ph.fu .d{background:#E2DED5}.ph.fu div:last-child{opacity:.5}
+.ph .w{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.ph p{font-size:11.5px;line-height:1.4}
+.ok-p{background:rgba(94,140,115,.16);color:var(--sage-deep)}
+.wait-p{background:rgba(134,180,201,.2);color:#3F7088}
+.live-p{background:rgba(214,163,92,.2);color:#94672A}
+
+.warm{background:linear-gradient(170deg,#F7EEE6 0%,#F1E2D6 55%,#EAD6C8 100%)}
+.warm .aurora i:nth-child(1){background:#F4C9B4}.warm .aurora i:nth-child(2){background:#F7E3C4}.warm .aurora i:nth-child(3){background:#E9D3EC;opacity:.5}
+.warm h2{color:#5B3A2E}.warm h2 em{color:var(--clay)}
+.big{font-weight:300;font-size:50px;line-height:1;color:var(--clay);letter-spacing:-.03em}
+.btn.clay{background:linear-gradient(135deg,#B9765F,#9C5F4A);box-shadow:0 14px 28px -10px rgba(156,95,74,.55)}
+.hold{width:300px;position:relative;overflow:hidden;border-radius:999px;padding:16px;text-align:center;font-weight:800;color:#9C5F4A;background:#FBF4EE;border:1.5px solid #E2C2B3}
+.hold::before{content:"";position:absolute;inset:0;width:62%;background:linear-gradient(90deg,rgba(195,130,107,.12),rgba(195,130,107,.3))}
+.hold span{position:relative}
+
+.nh{color:#E3EFEC;margin-top:18px}.nh em{color:var(--aqua)}
+.moments{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.mcard{position:relative;height:84px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:12px;font-size:12.5px;font-weight:500;color:#E3EFEC;display:flex;flex-direction:column;justify-content:space-between}
+.mcard span{font-size:22px}
+.mcard.last::after{content:"";position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+.mcard.dash{border:1px dashed rgba(255,255,255,.22);color:#93AEA9}
+.mcard.dash span{font-size:18px;color:#93AEA9}
+.wave{min-height:18px;transition:opacity .6s}
+.carousel{transition:opacity .5s}
+.carousel p{font-size:13px}
+.carousel.anchorcard p{font-size:15px;font-weight:500}
+.cprog{height:2px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:10px;overflow:hidden}
+.cprog i{display:block;height:100%;width:35%;background:var(--aqua)}
+.cdots{display:flex;gap:4px;justify-content:center;margin-top:7px}
+.cdots b{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2)}.cdots b.on{background:var(--aqua);width:14px;border-radius:5px}
+.brainbtn{text-align:center;font-size:12px;font-weight:600;color:#B9B4E8;margin-top:10px}
+.deep{background:radial-gradient(120% 70% at 50% 0%,#2A2846 0%,#0E1C1E 60%)}
+.steps{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.steps>div{display:flex;gap:12px;align-items:flex-start}
+.steps b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(185,180,232,.5);color:#B9B4E8;font-size:12px;display:flex;align-items:center;justify-content:center}
+.steps strong{display:block;font-size:14px;font-weight:600;color:#E3EFEC}
+.steps span{font-size:12px;color:#93AEA9}
+.anchor{margin-top:34px;text-align:center;font-size:19px;font-weight:300;line-height:1.4;color:#E3EFEC;transition:opacity .8s}
+.notes{max-width:1200px;margin:46px auto 0;padding:22px 26px;font-size:14px;line-height:1.65;color:var(--ink-soft);background:#FBFAF7;border-radius:24px}
+.notes b{color:var(--ink)}
+
+/* ===== v4: piezas nuevas ===== */
+.new{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--gold);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.int{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.int small{font-size:11px;color:#93AEA9;font-weight:500}
+.dots{display:flex;gap:7px}
+.dots b{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(127,209,199,.45)}
+.dots b.on{background:var(--aqua);border-color:var(--aqua)}
+.dots.big b{width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#93AEA9}
+.dots.big b.on{color:#0E2A2A}
+.nglass.plan{border-color:rgba(169,203,182,.5);background:rgba(169,203,182,.1)}
+.nglass.plan .eyebrow{color:#A9CBB6}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:12px;line-height:1.35;border-top:1px solid rgba(47,85,67,.08)}
+.ck:first-of-type{border-top:0}
+.ck i{flex:none;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--sage-light);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#fff;margin-top:1px}
+.ck.on i{background:var(--sage);border-color:var(--sage)}
+.ck.on span{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(102,117,109,.4)}
+.planrow{padding:9px 12px;border-radius:18px;margin-top:7px}
+.planrow .h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.planrow .f{margin-top:6px;font-size:12px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.75);border:1px solid rgba(47,85,67,.12);color:var(--ink)}
+.planrow .f.ph{color:var(--ink-faint);font-style:italic}
+.sug{display:flex;gap:5px;margin-top:6px;overflow:hidden}
+.sug span{white-space:nowrap;font-size:10.5px;font-weight:500;padding:4px 9px;border-radius:999px;background:rgba(94,140,115,.12);color:var(--sage-deep)}
+.prog-step{display:flex;gap:4px;margin-bottom:14px}.prog-step b{flex:1;height:3px;border-radius:3px;background:rgba(47,85,67,.12)}.prog-step b.on{background:var(--sage)}
+.ev{padding:12px 14px;margin-top:8px;background:linear-gradient(135deg,rgba(246,217,160,.45),rgba(255,255,255,.6))}
+.ev .eyebrow{color:#94672A}
+.mini{font-size:11px;color:var(--ink-soft)}
+.life{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.life div{text-align:center;padding:9px 4px;border-radius:16px}
+.life b{display:block;font-size:16px;font-weight:700;color:var(--sage-deep)}
+.life span{font-size:10px;color:var(--ink-soft)}
+.weeks{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:10px;padding:0 4px}
+.weeks div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.weeks i{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,var(--sky),var(--sage))}
+.weeks em{font-style:normal;font-size:9px;font-weight:600;color:var(--ink-faint)}
+.weeks small{font-size:9px;color:var(--ink-soft)}
+.burst{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 40% at 50% 35%,rgba(246,217,160,.55),transparent 70%)}
+.bub{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(214,163,92,.45);z-index:1}
+.btn.ghost{background:rgba(255,255,255,.6);color:var(--sage-deep);border:1px solid var(--glass-line);box-shadow:none;font-weight:600;font-size:14px;padding:13px}
+</style>
+</head>
+
+<body>
+<header class="page">
+  <h1 style="display:flex;align-items:center;gap:14px"><img src="icono.svg" width="48" height="48" alt="">Despertar · <span style="font-weight:300;color:#5E8C73">mockup v4 · cambios</span></h1>
+  <p>Solo las pantallas nuevas o que cambian con las sugerencias aceptadas. Lo que no aparece acá queda igual que en el mockup v3. Las etiquetas doradas marcan lo nuevo.</p>
+</header>
+
+<div class="row">
+
+<div class="col"><div class="label">A · Onboarding · Mi plan <span class="new">nuevo</span></div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <div class="prog-step"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b></div>
+    <h2>¿Qué vas a hacer<br><em>cuando aparezcan?</em></h2>
+    <p class="mini" style="margin-top:6px;line-height:1.45">Un plan corto para cada momento. Lo vas a ver primero cuando toques Tengo ganas.</p>
+    <div class="glass planrow"><div class="h">🍽️ Terminé de comer</div><div class="f">Me levanto y me lavo los dientes.</div></div>
+    <div class="glass planrow"><div class="h">🌅 A la mañana</div><div class="f">Ducha primero, después el mate.</div></div>
+    <div class="glass planrow"><div class="h">😐 Estoy aburrido</div><div class="f ph">Escribí tu plan o elegí uno…</div>
+      <div class="sug"><span>Moverme 2 min</span><span>Mandar un audio</span><span>Agua fría</span></div></div>
+    <div class="glass planrow" style="opacity:.75"><div class="h">💼 En el trabajo · 😤 Irritado</div></div>
+  </div>
+  <div class="cta" style="padding-bottom:22px"><button class="btn">Seguir</button><a class="link">Lo completo después</a></div>
+</div></div>
+
+<div class="col"><div class="label">B · Onboarding · Preparar el entorno <span class="new">nuevo</span></div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <div class="prog-step"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
+    <h2>Sacá las tentaciones<br><em>del camino.</em></h2>
+    <p class="mini" style="margin-top:6px;line-height:1.45">Una sola vez, y te ahorra muchas ganas.</p>
+    <div class="glass" style="padding:8px 14px;margin-top:14px">
+      <div class="ck on"><i>✓</i><span>Tiré los cigarrillos que quedaban (casa, auto, trabajo).</span></div>
+      <div class="ck on"><i>✓</i><span>Tiré encendedores y fósforos.</span></div>
+      <div class="ck"><i></i><span>Saqué los ceniceros.</span></div>
+      <div class="ck"><i></i><span>Mi casa y mi auto son lugares sin humo.</span></div>
+      <div class="ck"><i></i><span>Les avisé a dos personas que dejé, y que no me den aunque les pida.</span></div>
+      <div class="ck"><i></i><span>Decidí tomar menos alcohol las primeras semanas.</span></div>
+    </div>
+    <p class="src" style="margin-top:6px">Fuente: NSW Health</p>
+  </div>
+  <div class="cta" style="padding-bottom:22px"><button class="btn">Empezar</button><a class="link">Lo hago después (queda en Inicio)</a></div>
+</div></div>
+
+<div class="col"><div class="label">C · Inicio, más abajo · tarjetas nuevas</div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <div class="bento" style="margin-top:0">
+      <div class="glass tile"><div class="ic" style="background:rgba(94,140,115,.18)">🚭</div><div class="v">52</div><div class="k">no fumados</div></div>
+      <div class="glass tile"><div class="ic" style="background:rgba(127,209,199,.25)">🌊</div><div class="v">11</div><div class="k">ganas superadas</div></div>
+    </div>
+    <div class="glass ev">
+      <div class="eyebrow">Plan para el evento <span class="new">nuevo</span></div>
+      <div style="font-weight:600;font-size:15px;margin-top:3px">Nochebuena es en 3 días</div>
+      <p class="mini">Juntá un par de cosas a tu favor. · 2 de 6</p>
+      <div style="margin-top:6px">
+        <div class="ck on"><i>✓</i><span>Avisé que dejé a la gente que va a estar.</span></div>
+        <div class="ck on"><i>✓</i><span>Tengo mi plan para la sobremesa.</span></div>
+        <div class="ck"><i></i><span>Voy a intercalar un vaso sin alcohol entre cada trago.</span></div>
+      </div>
+      <div class="feel" style="color:#94672A">Ver los 6 ›</div>
+    </div>
+    <div class="glass" style="padding:11px 14px;margin-top:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="eyebrow">Sacá las tentaciones <span class="new">nuevo</span></div><span class="mini" style="white-space:nowrap">2 de 6</span></div>
+      <div class="seg" style="margin-top:7px"><span><b style="width:100%"></b></span><span><b style="width:100%"></b></span><span></span><span></span><span></span><span></span></div>
+      <div class="feel">Seguir con la lista ›</div>
+    </div>
+  </div>
+  <div class="cta"><button class="btn breathe">Tengo ganas</button><a class="link">Fumé un cigarrillo</a></div>
+  <nav class="glass dock">
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>Cuerpo</a>
+    <a><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg>Razones</a>
+    <a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</a>
+  </nav>
+</div></div>
+
+<div class="col"><div class="label">D · Tengo ganas · respirar <span class="new">tu plan + intensidad</span></div>
+<div class="phone night">
+  <div class="stars"></div>
+  <div class="content">
+    <div style="display:flex;justify-content:space-between;align-items:center"><div class="x">✕</div><span class="chip on" style="font-size:10px">🍽️ Terminé de comer</span></div>
+    <div class="int"><small>¿Qué tan fuerte?</small><div class="dots"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b></div></div>
+    <div class="orbwrap" style="width:150px;height:150px">
+      <svg viewBox="0 0 190 190" width="150" height="150"><circle cx="95" cy="95" r="90" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3"/><circle cx="95" cy="95" r="90" fill="none" stroke="#7FD1C7" stroke-width="3" stroke-linecap="round" stroke-dasharray="565.5" stroke-dashoffset="53" transform="rotate(-90 95 95)"/></svg>
+      <div class="halo"></div><div class="halo h2"></div>
+      <div class="orb"><span></span></div>
+    </div>
+    <div class="timer">4:32</div>
+    <p class="calm wave">Notá dónde sentís las ganas en el cuerpo.</p>
+    <div class="nglass carousel plan">
+      <div class="eyebrow">Tu plan</div>
+      <p style="font-size:14px;font-weight:500">Me levanto y me lavo los dientes.</p>
+      <div class="cprog"><i style="background:#A9CBB6"></i></div>
+      <div class="cdots"><b class="on" style="background:#A9CBB6"></b><b></b><b></b><b></b><b></b><b></b></div>
+    </div>
+    <div class="brainbtn">🧠 Mi cabeza me está convenciendo</div>
+  </div>
+  <div class="cta"><div class="two"><button class="btn aqua">Ya pasó</button><button class="btn out">Sigue fuerte</button></div></div>
+</div></div>
+
+<div class="col"><div class="label">E · Después de "Ya pasó" <span class="new">nuevo</span></div>
+<div class="phone night">
+  <div class="stars"></div>
+  <div class="content" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding-bottom:40px">
+    <div style="font-size:30px">🌊</div>
+    <h2 class="nh" style="margin-top:6px">¿Y <em>ahora?</em></h2>
+    <div class="dots big" style="justify-content:center;margin-top:16px"><b class="on">1</b><b class="on">2</b><b>3</b><b>4</b><b>5</b></div>
+    <div class="nglass" style="margin-top:28px;padding:14px 16px">
+      <p style="font-size:18px;font-weight:300;margin:0">Entraste en <b style="font-weight:600;color:var(--aqua)">4</b>, salís en <b style="font-weight:600;color:var(--aqua)">2</b>.</p>
+      <p style="color:#93AEA9;margin-top:4px">La ola bajó.</p>
+    </div>
+  </div>
+  <div class="cta" style="padding-bottom:22px"><button class="btn aqua">Listo</button><a class="link" style="color:#7FA7A1">Saltar</a></div>
+</div></div>
+
+<div class="col"><div class="label">F · Recaída · apoyo <span class="new">números de por vida</span></div>
+<div class="phone warm">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <h2 style="margin-top:6px">Está bien.<br><em>Volvamos a empezar.</em></h2>
+    <div class="glass" style="padding:14px 16px;margin-top:14px">
+      <div class="small">Llegaste a</div>
+      <div class="big">5 días</div>
+      <p style="font-size:12.5px;margin-top:6px">Eso no se borra: tu cuerpo ya ganó <b>6 beneficios</b>.</p>
+      <p class="small" style="margin-top:4px">Mejor racha · 5 días</p>
+    </div>
+    <div class="glass" style="padding:12px 14px;margin-top:10px;border-color:rgba(214,163,92,.5)">
+      <div class="eyebrow" style="color:#B9765F">En total, de por vida <span class="new">nuevo</span></div>
+      <p style="font-size:13px;margin-top:5px;line-height:1.45">Ya llevás <b>23 días</b> sin fumar y superaste <b>61 ganas</b>. Eso también es tuyo.</p>
+    </div>
+    <div class="glass" style="padding:12px 14px;margin-top:10px">
+      <div class="eyebrow" style="color:#B9765F">Para la próxima con alcohol</div>
+      <p style="font-size:12.5px;margin-top:4px;line-height:1.4">Si tomás, intercalá: un vaso con alcohol, un vaso sin.</p>
+    </div>
+  </div>
+  <div class="cta" style="padding-bottom:16px"><button class="btn clay">Empezar de nuevo ahora</button><a class="link" style="color:#A88878">Fue a otra hora</a></div>
+</div></div>
+
+<div class="col"><div class="label">G · Progreso <span class="new">por vida + intensidad</span></div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+  <div class="content">
+    <h2>Tu <em>progreso</em></h2>
+    <div class="eyebrow" style="margin-top:14px">De por vida <span class="new">nuevo</span></div>
+    <div class="life">
+      <div class="glass"><b>23 d</b><span>sin fumar</span></div>
+      <div class="glass"><b>$46.000</b><span>ahorrados</span></div>
+      <div class="glass"><b>61</b><span>ganas superadas</span></div>
+    </div>
+    <div class="glass" style="padding:12px 14px;margin-top:10px">
+      <div class="eyebrow">Ganas por semana <span class="new">nuevo</span></div>
+      <p class="mini" style="margin-top:2px">Cada vez menos, y más suaves.</p>
+      <div class="weeks">
+        <div><small>3,8</small><i style="height:88%"></i><em>S1</em></div>
+        <div><small>3,1</small><i style="height:62%"></i><em>S2</em></div>
+        <div><small>2,6</small><i style="height:40%"></i><em>S3</em></div>
+        <div><small>2,0</small><i style="height:22%;opacity:.7"></i><em>S4</em></div>
+      </div>
+      <p class="src" style="margin-top:6px">Barra = cantidad de ganas · número = intensidad promedio (1 a 5)</p>
+    </div>
+    <div class="glass" style="padding:10px 14px;margin-top:8px"><div class="eyebrow">Mejor racha · Intentos · Disparadores</div><p class="mini" style="margin-top:3px">(igual que en el diseño actual)</p></div>
+  </div>
+  <nav class="glass dock">
+    <a><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 16-9 0 12-4 16-9 16z"/><path d="M4 20c4-4 7-6 11-8"/></svg>Cuerpo</a>
+    <a><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg>Razones</a>
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progreso</a>
+  </nav>
+</div></div>
+
+<div class="col"><div class="label">H · Festejo de etapa <span class="new">compartir</span></div>
+<div class="phone">
+  <div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div><div class="burst"></div>
+  <span class="bub" style="left:22%;top:58%"></span><span class="bub" style="left:70%;top:48%;width:7px;height:7px"></span><span class="bub" style="left:46%;top:66%;width:12px;height:12px"></span><span class="bub" style="left:80%;top:70%"></span>
+  <div class="content" style="display:flex;flex-direction:column;justify-content:center;text-align:center;padding-bottom:30px">
+    <div class="eyebrow" style="color:#94672A">Etapa 2 completa</div>
+    <h2 style="margin-top:8px">Una semana entera.<br><em>Tu cuerpo ya lo nota.</em></h2>
+    <div class="track" style="margin:22px 10px 0"><div class="fill" style="width:100%;background:linear-gradient(90deg,#EBC78F,var(--gold))"></div></div>
+  </div>
+  <div class="cta" style="padding-bottom:22px"><button class="btn">Seguir</button><div style="height:8px"></div><button class="btn ghost">↗ Contale a alguien</button></div>
+</div></div>
+
+</div>
+
+<div class="notes">
+<b>Qué cambia respecto del v3.</b> A y B se suman al final del onboarding (los dos se pueden saltear y completar después).
+C: la tarjeta del evento aparece 5 días antes de Nochebuena, Año Nuevo o un evento propio; la del entorno solo durante la etapa 1.
+D: el carrusel arranca con <b>TU PLAN</b> para el momento elegido y la intensidad es opcional (no frena la respiración).
+E: solo aparece si se tocó "Ya pasó". F y G suman los <b>números de por vida</b>, que no se reinician con una recaída.
+H: "Contale a alguien" abre el menú de compartir del celular con un texto tipo "Llevo 1 semana sin fumar. 🌅".
+Los consejos nuevos (café y mate, hambre, alcohol intercalado) entran al carrusel como el resto, sin cambiar el diseño.
+</div>
+</body>
+</html>

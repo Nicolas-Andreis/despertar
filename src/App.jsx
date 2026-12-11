@@ -1,0 +1,74 @@
+import { useEffect, useState } from 'react';
+import Aurora from './components/Aurora.jsx';
+import Dock, { PESTANAS } from './components/Dock.jsx';
+import { TEXTOS } from './data/textos.js';
+import { useDatos } from './hooks/useDatos.js';
+import { registrarGana } from './lib/ganas.js';
+import { completarOnboarding } from './lib/onboarding.js';
+import Inicio from './screens/Inicio.jsx';
+import Onboarding from './screens/Onboarding.jsx';
+import TengoGanas from './screens/TengoGanas.jsx';
+
+/**
+ * Aplica el tema en <html data-tema="..."> (los colores salen de tokens.css).
+ * @param {'claro' | 'oscuro' | 'auto'} tema
+ */
+function useTema(tema) {
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema;
+  }, [tema]);
+}
+
+const alAzar = (lista) => lista[Math.floor(Math.random() * lista.length)];
+
+export default function App() {
+  const { datos, actualizar } = useDatos();
+  const [pestana, setPestana] = useState('inicio');
+  const [pantalla, setPantalla] = useState(/** @type {null | 'ganas'} */ (null));
+  const [mensaje, setMensaje] = useState(/** @type {string | null} */ (null));
+  useTema(datos.config.tema);
+
+  // El mensaje de "Una menos." se muestra una sola vez.
+  useEffect(() => {
+    if (!mensaje) return;
+    const id = setTimeout(() => setMensaje(null), 4000);
+    return () => clearTimeout(id);
+  }, [mensaje]);
+
+  // La app arranca vacía: hasta completar el onboarding no se muestra nada más.
+  if (!datos.onboardingHecho || !datos.intentoActual) {
+    return <Onboarding onTerminar={(r) => actualizar((d) => completarOnboarding(d, r))} />;
+  }
+
+  if (pantalla === 'ganas') {
+    return (
+      <TengoGanas
+        datos={datos}
+        onCerrar={() => setPantalla(null)}
+        onYaPaso={(gana) => {
+          actualizar((d) => registrarGana(d, gana));
+          setMensaje(alAzar(TEXTOS.alVolver));
+          setPestana('inicio');
+          setPantalla(null);
+        }}
+      />
+    );
+  }
+
+  return (
+    <div className="app">
+      <Aurora />
+      {pestana === 'inicio' ? (
+        <Inicio datos={datos} mensaje={mensaje} onTengoGanas={() => setPantalla('ganas')} />
+      ) : (
+        <main className="contenido">
+          <h1 className="titulo">
+            {PESTANAS.find((p) => p.id === pestana)?.texto}
+            <span>Llega pronto.</span>
+          </h1>
+        </main>
+      )}
+      <Dock activa={pestana} onCambiar={setPestana} />
+    </div>
+  );
+}

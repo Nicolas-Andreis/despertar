@@ -1,0 +1,59 @@
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* Layout: columna centrada de 480px máx. */
+.app {
+  position: relative;
+  max-width: var(--max-w);
+  min-height: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenido {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  padding: 22px var(--gutter) 110px; /* abajo: lugar para el dock flotante */
+}
+
+/* Tipografía (DISENO.md §3) */
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.titulo { font-size: 24px; font-weight: 600; color: var(--sage-deep); line-height: 1.2; }
+.titulo span { display: block; font-weight: 300; color: var(--sage); }
+.chico { font-size: 12px; color: var(--ink-soft); }
+
+/* Accesibilidad: foco visible solo con teclado */
+:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
