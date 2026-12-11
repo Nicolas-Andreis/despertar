@@ -7,6 +7,7 @@ import { registrarGana } from './lib/ganas.js';
 import { completarOnboarding } from './lib/onboarding.js';
 import { guardarPreparacion } from './lib/preparacion.js';
 import { registrarRecaida } from './lib/recaida.js';
+import Cuerpo from './screens/Cuerpo.jsx';
 import Inicio from './screens/Inicio.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import Preparacion from './screens/Preparacion.jsx';
@@ -96,7 +97,9 @@ export default function App() {
   return (
     <div className="app">
       <Aurora />
-      {pestana === 'inicio' ? (
+      {pestana === 'cuerpo' ? (
+        <Cuerpo datos={datos} />
+      ) : pestana === 'inicio' ? (
         <Inicio datos={datos} mensaje={mensaje} onTengoGanas={() => setPantalla('ganas')} onPreparar={() => setPantalla('preparacion')} onFume={() => setPantalla('recaida')} actualizar={actualizar} />
       ) : (
         <main className="contenido">

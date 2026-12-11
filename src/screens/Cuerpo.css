@@ -1,0 +1,79 @@
+.cuerpo { padding-bottom: 140px; }
+.cuerpo__dato { margin-bottom: 14px; font-style: italic; line-height: 1.45; }
+.cuerpo__dato span { font-style: normal; color: var(--ink-faint); }
+
+.cuerpo__anillo { margin-top: 14px; padding: 12px 16px; display: flex; align-items: center; gap: 14px; }
+.cuerpo__anillo circle { transition: stroke-dashoffset 1s ease; }
+.cuerpo__anillo b { font-size: 20px; font-weight: 600; color: var(--ink); }
+
+/* Chips de tema con scroll horizontal */
+.cuerpo__chips {
+  display: flex; gap: 8px;
+  margin: 14px calc(-1 * var(--gutter)) 0;
+  padding: 2px var(--gutter) 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cuerpo__chips::-webkit-scrollbar { display: none; }
+.cuerpo__chip {
+  flex: none;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-soft);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  white-space: nowrap;
+}
+.cuerpo__chip--on { color: #fff; background: var(--sage); border-color: var(--sage); }
+
+.cuerpo__nota { margin-top: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+
+/* Línea de tiempo: el hilo se pinta salvia hasta el presente */
+.cuerpo__linea { position: relative; list-style: none; margin: 16px 0 0; padding: 0 0 0 28px; }
+.cuerpo__linea::before {
+  content: "";
+  position: absolute; left: 8px; top: 10px; bottom: 10px; width: 2px;
+  background: linear-gradient(var(--sage) 0 var(--hilo), rgba(47, 85, 67, .14) var(--hilo));
+}
+.cuerpo__item { position: relative; margin-bottom: 10px; }
+.cuerpo__nodo {
+  position: absolute; left: -28px; top: 14px;
+  width: 18px; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  font-size: 9px; font-weight: 700; color: #fff;
+  background: var(--sage);
+  border: 3px solid var(--bg);
+}
+.cuerpo__item--futuro .cuerpo__nodo { background: #E2DED5; }
+:root[data-tema="oscuro"] .cuerpo__item--futuro .cuerpo__nodo { background: #2B3D3E; }
+@media (prefers-color-scheme: dark) { :root[data-tema="auto"] .cuerpo__item--futuro .cuerpo__nodo { background: #2B3D3E; } }
+.cuerpo__item--prox .cuerpo__nodo { background: var(--sky); box-shadow: 0 0 0 6px rgba(134, 180, 201, .25); animation: cuerpo-pulso 3s ease-in-out infinite; }
+@keyframes cuerpo-pulso { 50% { box-shadow: 0 0 0 10px rgba(134, 180, 201, .08); } }
+
+.cuerpo__tarjeta { padding: 10px 14px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); }
+.cuerpo__item--prox .cuerpo__tarjeta {
+  background: linear-gradient(135deg, rgba(207, 227, 236, .9), rgba(255, 255, 255, .7));
+  border-color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(134, 180, 201, .7);
+}
+:root[data-tema="oscuro"] .cuerpo__item--prox .cuerpo__tarjeta { background: linear-gradient(135deg, rgba(134, 180, 201, .22), rgba(255, 255, 255, .06)); border-color: var(--glass-line); }
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] .cuerpo__item--prox .cuerpo__tarjeta { background: linear-gradient(135deg, rgba(134, 180, 201, .22), rgba(255, 255, 255, .06)); border-color: var(--glass-line); }
+}
+.cuerpo__cuando { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.cuerpo__item--prox .cuerpo__cuando { color: #3F7088; }
+:root[data-tema="oscuro"] .cuerpo__item--prox .cuerpo__cuando { color: var(--sky); }
+@media (prefers-color-scheme: dark) { :root[data-tema="auto"] .cuerpo__item--prox .cuerpo__cuando { color: var(--sky); } }
+.cuerpo__tarjeta b, .cuerpo__tiempo-item b { display: block; margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.cuerpo__tarjeta p, .cuerpo__tiempo-item p { margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); }
+.cuerpo__item--futuro .cuerpo__tarjeta > * { opacity: .55; }
+.cuerpo__fuente { font-size: 10px !important; color: var(--ink-faint) !important; }
+
+.cuerpo__tiempo { margin-top: 18px; }
+.cuerpo__tiempo-item { margin-top: 8px; padding: 10px 14px; border-radius: 18px; }
+.cuerpo__pie { margin-top: 12px; text-align: center; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

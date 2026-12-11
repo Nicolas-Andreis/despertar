@@ -183,3 +183,15 @@ export function ganasDelIntento(datos) {
     .reduce((s, [, m]) => s + (m.total ?? 0), 0);
   return detalle + resumidas;
 }
+
+/**
+ * "Cuándo" de un beneficio que no trae texto propio (los de §1b): "1 año", "3 meses"…
+ * @param {number} minutos
+ */
+export function cuandoDesdeMinutos(minutos) {
+  const dias = minutos / 1440;
+  if (dias >= 365) return dias / 365 === 1 ? '1 año' : `${Math.floor(dias / 365)} años`;
+  if (dias >= 30) return dias / 30 === 1 ? '1 mes' : `${Math.floor(dias / 30)} meses`;
+  if (dias >= 1) return dias === 1 ? '1 día' : `${Math.floor(dias)} días`;
+  return `${Math.floor(minutos / 60)} horas`;
+}

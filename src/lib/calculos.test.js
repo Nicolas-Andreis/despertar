@@ -135,3 +135,12 @@ describe('razones (ejemplo 2 días 14:32:08)', () => {
     expect(r.texto).toMatch(/olfato ya volvió/);
   });
 });
+
+describe('cuandoDesdeMinutos', () => {
+  it('formatos', async () => {
+    const { cuandoDesdeMinutos } = await import('./calculos.js');
+    expect(cuandoDesdeMinutos(525600)).toBe('1 año');
+    expect(cuandoDesdeMinutos(129600)).toBe('3 meses');
+    expect(cuandoDesdeMinutos(4320)).toBe('3 días');
+  });
+});
