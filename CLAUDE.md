@@ -29,7 +29,7 @@ Objetivo de peso: build total **< 300 KB** (con la fuente). Verificalo al final 
 src/
   main.jsx, App.jsx
   styles/tokens.css, base.css
-  data/beneficios.js, consejos.js, etapas.js, momentos.js, frasesAncla.js, razones.js, textos.js   ← generados desde CONTENIDO.md
+  data/beneficios.js, consejos.js, etapas.js, momentos.js, frasesAncla.js, razones.js, textos.js, fuentes.js   ← generados desde CONTENIDO.md
   data/listas.js  ← checklist del entorno, eventos fijos y checklist de eventos (también desde CONTENIDO.md)
   lib/
     storage.js      ← leer/guardar `despertar:v1`, migraciones, compactación de ganas
@@ -79,7 +79,7 @@ Después se completa el resto.
 11. ✅ **Cuerpo** (beneficios en línea de tiempo, scroll al próximo, filtro por tema: CONTENIDO.md §1b).
 11b. ✅ **Mis razones** (lista con barra segmentada y "Ahora: …" por razón + pantalla de detalle con todas las fases).
 12. ✅ **Progreso** (mejor racha, intentos, etapas completadas, ganas por disparador, ganas por semana con su intensidad, números de por vida, botón "Contale a alguien").
-13. **Ajustes** (se abre desde el avatar de Inicio; datos, actualizar precio con historial, razones, mis planes, eventos, tema, exportar/importar/borrar, acerca de con fuentes y aviso).
+13. ✅ **Ajustes** (se abre desde el avatar de Inicio; datos, actualizar precio con historial, razones, mis planes, eventos, tema, exportar/importar/borrar, acerca de con fuentes y aviso).
 14. **Festejos** de etapa al abrir la app (usar `hitosVistos` para no repetir), con el botón "Contale a alguien" que comparte una **imagen** del logro (FUNCIONAMIENTO.md §15, DISENO.md §7.9).
 15. **Pulido**: `prefers-reduced-motion`, accesibilidad (contraste AA, áreas táctiles 44px), probar en 360px de ancho.
 

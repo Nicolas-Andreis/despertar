@@ -218,7 +218,18 @@ Los pasos 5 a 7 siguen solos después de "Empezar", con "Saltar" en cada uno y "
   consejos para el disparador, botón "Empezar de nuevo ahora" y enlace "Fue a otra hora".
 
 ### 7.8 Ajustes
-Lista agrupada en tarjetas de vidrio: Mis datos · Precio (con historial) · Apariencia · Respaldo · Acerca de.
+Pantalla completa sin dock, se abre tocando el avatar de Inicio ("‹ Volver" arriba).
+Tarjetas de vidrio con título en eyebrow:
+- **Mis datos**: nombre, cigarrillos por día, por atado, minutos por cigarrillo. Botón "Guardar" (activo solo si cambió algo).
+- **Último cigarrillo**: fecha y hora del intento actual, para corregirla (no antes del último cigarrillo registrado).
+- **Precio del atado**: precio actual, campo "Precio nuevo" + "Actualizar" y el historial (el más nuevo arriba).
+- **Lo que te ayuda**: Mis razones (abre la pestaña), Mis planes (un campo por momento, se guarda al salir del campo),
+  Fiestas y salidas (lista con × para borrar y "Tengo un evento": nombre + fecha).
+- **Apariencia**: control segmentado Claro · Oscuro · Automático.
+- **Respaldo**: Exportar (.json), Importar (muestra de cuándo es y pide "Reemplazar"), y "Borrar todo" en contorno terracota
+  que pide dos toques más antes de borrar.
+- **Acerca de**: qué es la app y que los datos no salen del teléfono, el aviso médico en tarjeta dorada suave,
+  y "Fuentes de la información" desplegable (sin enlaces: solo el nombre del sitio).
 
 ### 7.9 Imagen para compartir (1080 × 1080)
 - Fondo: degradé de amanecer `#CFE3EC` (arriba) → `#F5F2EC` → `#F1CDB3` (abajo), con 3 manchas de aurora desenfocadas.

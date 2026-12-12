@@ -7,6 +7,7 @@ import { registrarGana } from './lib/ganas.js';
 import { completarOnboarding } from './lib/onboarding.js';
 import { guardarPreparacion } from './lib/preparacion.js';
 import { registrarRecaida } from './lib/recaida.js';
+import Ajustes from './screens/Ajustes.jsx';
 import Cuerpo from './screens/Cuerpo.jsx';
 import Inicio from './screens/Inicio.jsx';
 import Onboarding from './screens/Onboarding.jsx';
@@ -31,7 +32,7 @@ const alAzar = (lista) => lista[Math.floor(Math.random() * lista.length)];
 export default function App() {
   const { datos, actualizar } = useDatos();
   const [pestana, setPestana] = useState('inicio');
-  const [pantalla, setPantalla] = useState(/** @type {null | 'ganas' | 'preparacion' | 'recaida'} */ (null));
+  const [pantalla, setPantalla] = useState(/** @type {null | 'ganas' | 'preparacion' | 'recaida' | 'ajustes'} */ (null));
   const [razonAbierta, setRazonAbierta] = useState(/** @type {string | null} */ (null));
   const [mensaje, setMensaje] = useState(/** @type {string | null} */ (null));
   useTema(datos.config.tema);
@@ -62,6 +63,21 @@ export default function App() {
         datos={datos}
         onTerminar={(r) => {
           actualizar((d) => guardarPreparacion(d, r));
+          setPantalla(null);
+        }}
+      />
+    );
+  }
+
+  if (pantalla === 'ajustes') {
+    return (
+      <Ajustes
+        datos={datos}
+        actualizar={actualizar}
+        onVolver={() => setPantalla(null)}
+        onRazones={() => {
+          setRazonAbierta(null);
+          setPestana('razones');
           setPantalla(null);
         }}
       />
@@ -113,6 +129,7 @@ export default function App() {
           onTengoGanas={() => setPantalla('ganas')}
           onPreparar={() => setPantalla('preparacion')}
           onFume={() => setPantalla('recaida')}
+          onAjustes={() => setPantalla('ajustes')}
           onAbrirRazon={(id) => {
             setRazonAbierta(id);
             setPestana('razones');

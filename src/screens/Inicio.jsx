@@ -27,10 +27,11 @@ const entero = new Intl.NumberFormat('es-AR');
  *   onPreparar: () => void,        // abre razones, plan y entorno si todavía no se vieron
  *   onFume: () => void,            // abre la recaída
  *   onAbrirRazon: (id: string) => void, // abre el detalle de una razón
+ *   onAjustes: () => void,         // el avatar abre Ajustes
  *   actualizar: (fn: (d: any) => any) => void,
  * }} props
  */
-export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFume, onAbrirRazon, actualizar }) {
+export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFume, onAbrirRazon, onAjustes, actualizar }) {
   const ahora = useAhora(1000);
   const inicio = datos.intentoActual.inicio;
   const [verMensaje, setVerMensaje] = useState(Boolean(mensaje));
@@ -54,10 +55,9 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
             <p className="eyebrow">Libre desde</p>
             <p className="inicio__fecha">{formatoLibreDesde(inicio)}</p>
           </div>
-          {/* En el paso 13 el avatar abre Ajustes. */}
-          <div className="inicio__avatar" aria-hidden="true">
+          <button type="button" className="inicio__avatar" onClick={onAjustes} aria-label="Ajustes">
             {inicial(datos.nombre) || <IconoPersona />}
-          </div>
+          </button>
         </header>
 
         <Contador ms={r.msSinFumar} />
