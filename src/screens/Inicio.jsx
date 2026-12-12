@@ -26,10 +26,11 @@ const entero = new Intl.NumberFormat('es-AR');
  *   onTengoGanas: () => void,
  *   onPreparar: () => void,        // abre razones, plan y entorno si todavía no se vieron
  *   onFume: () => void,            // abre la recaída
+ *   onAbrirRazon: (id: string) => void, // abre el detalle de una razón
  *   actualizar: (fn: (d: any) => any) => void,
  * }} props
  */
-export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFume, actualizar }) {
+export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFume, onAbrirRazon, actualizar }) {
   const ahora = useAhora(1000);
   const inicio = datos.intentoActual.inicio;
   const [verMensaje, setVerMensaje] = useState(Boolean(mensaje));
@@ -113,7 +114,7 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
           />
         )}
 
-        {razon && <RazonDeHoy razon={razon} datos={datos} ahora={ahora} recuperado={r.recuperado} />}
+        {razon && <RazonDeHoy razon={razon} datos={datos} ahora={ahora} recuperado={r.recuperado} onAbrir={() => onAbrirRazon(razon.id)} />}
 
         {r.beneficios.proximo && (
           <Glass className="inicio__beneficio">
@@ -142,9 +143,9 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
 
 /**
  * "Tu razón de hoy": una de sus razones, con su barra si tiene fases.
- * @param {{ razon: { id: string, emoji: string, texto: string }, datos: any, ahora: number, recuperado: number }} props
+ * @param {{ razon: { id: string, emoji: string, texto: string }, datos: any, ahora: number, recuperado: number, onAbrir: () => void }} props
  */
-function RazonDeHoy({ razon, datos, ahora, recuperado }) {
+function RazonDeHoy({ razon, datos, ahora, recuperado, onAbrir }) {
   const estado = estadoRazon(razon.id, datos, ahora);
   const { cigsPorDia, minutosPorCigarrillo } = datos.config;
   let detalle = null;
@@ -170,8 +171,10 @@ function RazonDeHoy({ razon, datos, ahora, recuperado }) {
     );
   }
   return (
-    <Glass className="inicio__razon">
-      <p className="eyebrow">Tu razón de hoy</p>
+    <Glass as="button" type="button" className="inicio__razon" onClick={onAbrir}>
+      <span className="eyebrow inicio__razon-arriba">
+        Tu razón de hoy <span aria-hidden="true">Ver más ›</span>
+      </span>
       <div className="inicio__razon-fila">
         <span className="inicio__razon-emoji" aria-hidden="true">{razon.emoji}</span>
         <b>{razon.texto}</b>

@@ -77,3 +77,38 @@ export function guardarPreparacion(datos, r) {
     preparacionVista: true,
   };
 }
+
+/** Una razón propia es la que escribió el usuario (no tiene fases). */
+export const esPropia = (id) => id.startsWith('p-');
+
+/**
+ * Por qué no se puede guardar el texto editado de una razón propia (o null si se puede).
+ * @param {Razon[]} lista
+ * @param {string} id
+ * @param {string} texto
+ */
+export function errorEdicion(lista, id, texto) {
+  const t = texto.trim();
+  if (!t) return 'Escribí tu razón';
+  if (t.length > TEXTO_MAX) return `Máximo ${TEXTO_MAX} caracteres`;
+  if (lista.some((r) => r.id !== id && r.texto.toLocaleLowerCase('es') === t.toLocaleLowerCase('es'))) return 'Ya la tenés';
+  return null;
+}
+
+/**
+ * Cambia el texto de una razón propia. Las sugeridas no se editan (sus fases dependen del texto).
+ * @param {Razon[]} lista
+ * @param {string} id
+ * @param {string} texto
+ */
+export function editarRazonPropia(lista, id, texto) {
+  if (!esPropia(id) || errorEdicion(lista, id, texto)) return lista;
+  return lista.map((r) => (r.id === id ? { ...r, texto: texto.trim() } : r));
+}
+
+/**
+ * Saca una razón de la lista.
+ * @param {Razon[]} lista
+ * @param {string} id
+ */
+export const quitarRazon = (lista, id) => lista.filter((r) => r.id !== id);

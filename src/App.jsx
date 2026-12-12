@@ -11,6 +11,7 @@ import Cuerpo from './screens/Cuerpo.jsx';
 import Inicio from './screens/Inicio.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import Preparacion from './screens/Preparacion.jsx';
+import Razones from './screens/Razones.jsx';
 import Recaida from './screens/Recaida.jsx';
 import TengoGanas from './screens/TengoGanas.jsx';
 
@@ -30,6 +31,7 @@ export default function App() {
   const { datos, actualizar } = useDatos();
   const [pestana, setPestana] = useState('inicio');
   const [pantalla, setPantalla] = useState(/** @type {null | 'ganas' | 'preparacion' | 'recaida'} */ (null));
+  const [razonAbierta, setRazonAbierta] = useState(/** @type {string | null} */ (null));
   const [mensaje, setMensaje] = useState(/** @type {string | null} */ (null));
   useTema(datos.config.tema);
 
@@ -99,8 +101,21 @@ export default function App() {
       <Aurora />
       {pestana === 'cuerpo' ? (
         <Cuerpo datos={datos} />
+      ) : pestana === 'razones' ? (
+        <Razones datos={datos} actualizar={actualizar} abierta={razonAbierta} onAbrir={setRazonAbierta} />
       ) : pestana === 'inicio' ? (
-        <Inicio datos={datos} mensaje={mensaje} onTengoGanas={() => setPantalla('ganas')} onPreparar={() => setPantalla('preparacion')} onFume={() => setPantalla('recaida')} actualizar={actualizar} />
+        <Inicio
+          datos={datos}
+          mensaje={mensaje}
+          onTengoGanas={() => setPantalla('ganas')}
+          onPreparar={() => setPantalla('preparacion')}
+          onFume={() => setPantalla('recaida')}
+          onAbrirRazon={(id) => {
+            setRazonAbierta(id);
+            setPestana('razones');
+          }}
+          actualizar={actualizar}
+        />
       ) : (
         <main className="contenido">
           <h1 className="titulo">
@@ -109,7 +124,13 @@ export default function App() {
           </h1>
         </main>
       )}
-      <Dock activa={pestana} onCambiar={setPestana} />
+      <Dock
+        activa={pestana}
+        onCambiar={(id) => {
+          setRazonAbierta(null);
+          setPestana(id);
+        }}
+      />
     </div>
   );
 }

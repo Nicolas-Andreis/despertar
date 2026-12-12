@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  RAZONES_MAX, agregarRazonPropia, alternarItem, alternarRazon, errorRazonPropia, guardarPreparacion, limpiarPlanes,
+  RAZONES_MAX, agregarRazonPropia, alternarItem, alternarRazon, editarRazonPropia, errorEdicion, errorRazonPropia,
+  guardarPreparacion, limpiarPlanes, quitarRazon,
 } from './preparacion.js';
 import { RAZONES_SUGERIDAS } from '../data/razones.js';
 import { datosIniciales, migrar } from './storage.js';
@@ -56,5 +57,24 @@ describe('guardarPreparacion', () => {
     const viejos = { ...datosIniciales(), onboardingHecho: true };
     delete viejos.preparacionVista;
     expect(migrar(viejos).preparacionVista).toBe(false);
+  });
+});
+
+describe('editar y quitar razones', () => {
+  const lista = [{ id: 'r1', emoji: r1.emoji, texto: r1.texto }, { id: 'p-a', emoji: '✨', texto: 'Jugar con mis hijos' }];
+  it('edita el texto de una propia', () => {
+    expect(editarRazonPropia(lista, 'p-a', '  Correr con mis hijos ')[1].texto).toBe('Correr con mis hijos');
+  });
+  it('no edita las sugeridas', () => {
+    expect(editarRazonPropia(lista, 'r1', 'Otra cosa')).toBe(lista);
+  });
+  it('no deja textos vacíos ni repetidos', () => {
+    expect(errorEdicion(lista, 'p-a', '  ')).toBe('Escribí tu razón');
+    expect(errorEdicion(lista, 'p-a', r1.texto.toUpperCase())).toBe('Ya la tenés');
+    expect(errorEdicion(lista, 'p-a', 'Jugar con mis hijos')).toBeNull();
+    expect(editarRazonPropia(lista, 'p-a', '')).toBe(lista);
+  });
+  it('quita una razón', () => {
+    expect(quitarRazon(lista, 'r1').map((r) => r.id)).toEqual(['p-a']);
   });
 });

@@ -77,7 +77,7 @@ Después se completa el resto.
 9. ✅ **Inicio completo** (barra de etapa, 4 indicadores en grilla: plata, no fumados, tiempo recuperado, ganas superadas, próximo beneficio, tarjeta de evento cercano, tarjeta del checklist del entorno en la etapa 1, "Tu razón de hoy"). El enlace "Fumé" va con el paso 10.
 10. ✅ **Recaída** (enlace "Fumé un cigarrillo" debajo de "Tengo ganas", mantener presionado 2 s → disparador → apoyo con los números de por vida → reiniciar ahora o elegir hora).
 11. ✅ **Cuerpo** (beneficios en línea de tiempo, scroll al próximo, filtro por tema: CONTENIDO.md §1b).
-11b. **Mis razones** (lista con barra segmentada y "Ahora: …" por razón + pantalla de detalle con todas las fases).
+11b. ✅ **Mis razones** (lista con barra segmentada y "Ahora: …" por razón + pantalla de detalle con todas las fases).
 12. **Progreso** (mejor racha, intentos, etapas completadas, ganas por disparador, ganas por semana con su intensidad, números de por vida, botón "Contale a alguien").
 13. **Ajustes** (se abre desde el avatar de Inicio; datos, actualizar precio con historial, razones, mis planes, eventos, tema, exportar/importar/borrar, acerca de con fuentes y aviso).
 14. **Festejos** de etapa al abrir la app (usar `hitosVistos` para no repetir), con el botón "Contale a alguien" que comparte una **imagen** del logro (FUNCIONAMIENTO.md §15, DISENO.md §7.9).

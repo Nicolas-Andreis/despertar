@@ -3,7 +3,7 @@ import {
   estadoBeneficios, etapaActual, ganasDelIntento, ganasTotales, mejorRacha, noFumados,
   numerosDePorVida, plataEntre, plataEnDias, resumenActual, tiempoRecuperado,
 } from './calculos.js';
-import { estadoRazon } from './razones.js';
+import { detalleRazon, estadoRazon, etiquetaFase, listaRazones } from './razones.js';
 import { formatoPlata } from './formato.js';
 import { DIA, HORA, MINUTO, SEGUNDO, formatoDuracion } from './tiempo.js';
 
@@ -133,6 +133,40 @@ describe('razones (ejemplo 2 días 14:32:08)', () => {
     expect(r.terminada).toBe(true);
     expect(r.porcentaje).toBe(1);
     expect(r.texto).toMatch(/olfato ya volvió/);
+  });
+});
+
+describe('detalle de una razón', () => {
+  it('marcas de las fases de circulación', () => {
+    expect(detalleRazon('r3', datos, AHORA).fases.map((f) => f.marca)).toEqual(['20 min', '12 h', '2 sem', '12 sem', '6 meses', '1 año']);
+  });
+  it('etiquetas cortas', () => {
+    expect([4320, 10080, 43200, 60480, 129600, 388800, 1440].map(etiquetaFase)).toEqual(['3 d', '1 sem', '1 mes', '6 sem', '3 meses', '9 meses', '1 d']);
+  });
+  it('fases completas, actual y futuras', () => {
+    const d = detalleRazon('r3', datos, AHORA);
+    expect(d.fases.map((f) => f.situacion)).toEqual(['ok', 'ok', 'actual', 'futura', 'futura', 'futura']);
+    expect(d.fases[2].avance).toBeGreaterThan(0);
+  });
+  it('r4 pone la plata en todas las fases', () => {
+    expect(detalleRazon('r4', datos, AHORA).fases.map((f) => f.texto)).toEqual([
+      'Tu primera semana vale $14.000.', 'Un mes sin fumar son $60.000.', 'En un año juntás $730.000.',
+    ]);
+  });
+  it('r7: la fase actual muestra lo recuperado y una completa lo que se juntó', () => {
+    expect(detalleRazon('r7', datos, AHORA).fases[0].texto).toContain('4 h 20 min');
+    expect(detalleRazon('r7', datos, T0 + 20 * DIA).fases[0]).toMatchObject({ situacion: 'ok', texto: expect.stringContaining('1 día') });
+  });
+  it('r8 y las propias no tienen detalle de fases', () => {
+    expect(detalleRazon('r8', datos, AHORA)).toBeNull();
+    expect(detalleRazon('p-abc', datos, AHORA)).toBeNull();
+  });
+  it('lista en el orden elegido, con estado solo para las que tienen fases', () => {
+    const razones = [{ id: 'p-x', emoji: '✨', texto: 'Mía' }, { id: 'r5', emoji: '👃', texto: 'Oler mejor' }];
+    const l = listaRazones({ ...datos, razones }, AHORA);
+    expect(l.map((r) => r.id)).toEqual(['p-x', 'r5']);
+    expect(l[0].estado).toBeNull();
+    expect(Math.round(l[1].estado.porcentaje * 1000) / 10).toBe(56.1);
   });
 });
 

@@ -70,3 +70,53 @@ export function estadoRazon(id, datos, ahora = Date.now()) {
     recuperado: razon.tipo === 'vida' ? valor * MINUTO : null,
   };
 }
+
+/**
+ * Etiqueta corta del final de una fase, para las marcas debajo de la barra del detalle.
+ * Ej.: 20 → "20 min", 720 → "12 h", 4320 → "3 d", 20160 → "2 sem", 259200 → "6 meses", 525600 → "1 año".
+ * @param {number} minutos
+ */
+export function etiquetaFase(minutos) {
+  if (minutos < 60) return `${minutos} min`;
+  if (minutos < 1440) return `${Math.round(minutos / 60)} h`;
+  const dias = Math.round(minutos / 1440);
+  if (dias % 365 === 0) return dias === 365 ? '1 año' : `${dias / 365} años`;
+  if (dias < 7) return `${dias} d`;
+  if (dias % 7 === 0 && dias <= 84) return `${dias / 7} sem`;
+  if (dias % 30 === 0) return dias === 30 ? '1 mes' : `${dias / 30} meses`;
+  return `${dias} d`;
+}
+
+/**
+ * Todo lo que muestra el detalle de una razón con fases (DISENO.md §7.5b, FUNCIONAMIENTO.md §8).
+ * Devuelve null para las razones propias y para r8.
+ * @param {string} id
+ * @param {Parameters<typeof estadoRazon>[1]} datos
+ * @param {number} [ahora]
+ */
+export function detalleRazon(id, datos, ahora = Date.now()) {
+  const estado = estadoRazon(id, datos, ahora);
+  if (!estado) return null;
+  const { razon } = estado;
+  const fases = razon.fases.map((f, i) => {
+    let texto = f.texto;
+    if (razon.tipo === 'plata') texto = textoPlata(texto, datos.config);
+    if (razon.tipo === 'vida') {
+      // La fase actual muestra lo recuperado hasta ahora; una completa, lo que se juntó en ella.
+      const min = i === estado.faseActual ? estado.recuperado / MINUTO : f.hasta;
+      texto = texto.replace('{tiempo}', formatoDuracion(min * MINUTO));
+    }
+    const situacion = i < estado.completas ? 'ok' : i === estado.faseActual ? 'actual' : 'futura';
+    return { texto, fuente: f.fuente ?? '', marca: etiquetaFase(f.hasta), situacion, avance: estado.segmentos[i] };
+  });
+  return { ...estado, fases, final: razon.final };
+}
+
+/**
+ * Las razones del usuario con su estado (null si no tiene barra), en el orden en que las eligió.
+ * @param {{ razones: { id: string, emoji: string, texto: string }[] } & Parameters<typeof estadoRazon>[1]} datos
+ * @param {number} [ahora]
+ */
+export function listaRazones(datos, ahora = Date.now()) {
+  return datos.razones.map((r) => ({ ...r, estado: estadoRazon(r.id, datos, ahora) }));
+}

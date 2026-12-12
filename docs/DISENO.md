@@ -187,12 +187,18 @@ Los pasos 5 a 7 siguen solos después de "Empezar", con "Saltar" en cada uno y "
   - **barra segmentada**: segmentos de igual ancho separados por 3px; completos en degradé celeste→salvia, el actual lleno en parte, los futuros en `rgba(47,85,67,.1)`,
   - línea chica: "**Ahora:** {lo que podés notar}" (1 línea, con puntos suspensivos si no entra).
 - Plata y presente usan el degradé dorado en la barra.
-- Botón "+ Agregar razón" al final. Mantener presionado para editar o borrar.
+- Botón "+ Agregar razón" al final: abre una hoja desde abajo con las sugeridas que faltan y "Escribir la mía".
+- Mantener presionado una tarjeta abre una hoja: cambiar el texto (solo las propias) y "Quitar de mis razones" (pide un segundo toque).
+  Las sugeridas no se editan porque sus fases dependen del texto.
+- La tarjeta "Tu razón de hoy" de Inicio abre el detalle de esa razón.
 
 ### 7.5b Detalle de una razón
 - Arriba: emoji grande, título, % grande en Poppins 300 y la barra segmentada con las marcas de cada fase debajo (`20m 12h 2s 12s 6m 1a`).
 - Tarjeta destacada **"AHORA"** con el texto de la fase actual y "Próxima fase en 11 días".
 - Línea de tiempo de fases: completas con ✓ y texto normal, futuras atenuadas. Cada una con su fuente chica.
+  Al final, el texto de "después" (si la razón lo tiene). r4 muestra lo ahorrado y r7 la vida recuperada (sus fases se miden así).
+- r8 muestra solo la cuenta ("5 min × 20 = …"). Las propias, una tarjeta que explica que no tienen fases.
+- Abajo: enlace "Quitar de mis razones" (o "Editar o quitar" en las propias).
 
 ### 7.6 Progreso
 - Tiles: mejor racha, intentos, total de ganas superadas.
