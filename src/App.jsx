@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Aurora from './components/Aurora.jsx';
-import Dock, { PESTANAS } from './components/Dock.jsx';
+import Dock from './components/Dock.jsx';
 import { TEXTOS } from './data/textos.js';
 import { useDatos } from './hooks/useDatos.js';
 import { registrarGana } from './lib/ganas.js';
@@ -11,6 +11,7 @@ import Cuerpo from './screens/Cuerpo.jsx';
 import Inicio from './screens/Inicio.jsx';
 import Onboarding from './screens/Onboarding.jsx';
 import Preparacion from './screens/Preparacion.jsx';
+import Progreso from './screens/Progreso.jsx';
 import Razones from './screens/Razones.jsx';
 import Recaida from './screens/Recaida.jsx';
 import TengoGanas from './screens/TengoGanas.jsx';
@@ -101,9 +102,11 @@ export default function App() {
       <Aurora />
       {pestana === 'cuerpo' ? (
         <Cuerpo datos={datos} />
+      ) : pestana === 'progreso' ? (
+        <Progreso datos={datos} />
       ) : pestana === 'razones' ? (
         <Razones datos={datos} actualizar={actualizar} abierta={razonAbierta} onAbrir={setRazonAbierta} />
-      ) : pestana === 'inicio' ? (
+      ) : (
         <Inicio
           datos={datos}
           mensaje={mensaje}
@@ -116,13 +119,6 @@ export default function App() {
           }}
           actualizar={actualizar}
         />
-      ) : (
-        <main className="contenido">
-          <h1 className="titulo">
-            {PESTANAS.find((p) => p.id === pestana)?.texto}
-            <span>Llega pronto.</span>
-          </h1>
-        </main>
       )}
       <Dock
         activa={pestana}

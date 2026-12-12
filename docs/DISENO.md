@@ -201,10 +201,14 @@ Los pasos 5 a 7 siguen solos después de "Empezar", con "Saltar" en cada uno y "
 - Abajo: enlace "Quitar de mis razones" (o "Editar o quitar" en las propias).
 
 ### 7.6 Progreso
-- Tiles: mejor racha, intentos, total de ganas superadas.
-- Etapas completadas con fecha.
-- Barras horizontales de vidrio por disparador (qué te da más ganas).
-- Historial de intentos.
+- Arriba: tarjeta "Contale a alguien" (abre la hoja con la vista previa de la imagen, §7.9).
+- Tiles: mejor racha e intentos.
+- Tarjeta "De por vida · no se reinician": sin fumar en total, plata en total, ganas superadas en total.
+- Etapas de este intento: completadas con ✓ y fecha; la que sigue con un círculo y "en X días".
+- "¿Cuándo te dan más ganas?": barras horizontales salvia por momento, de mayor a menor, con el número a la derecha.
+- "Ganas por semana": 8 columnas celestes (ventanas de 7 días hasta hoy) con el número arriba,
+  y debajo una fila con la intensidad promedio al entrar (1 a 5). Es una tabla, así se lee también con lector de pantalla.
+- "Tus intentos": el actual primero (borde salvia), cada uno con duración, fechas, disparador y plata.
 
 ### 7.7 Recaída (atardecer)
 - Paso 1: botón de contorno terracota "Mantené presionado" que se llena en 2 s.

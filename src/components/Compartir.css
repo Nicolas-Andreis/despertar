@@ -1,0 +1,21 @@
+.compartir__vista {
+  width: min(100%, 300px); aspect-ratio: 1;
+  margin: 0 auto 12px;
+  display: grid; place-items: center;
+  border-radius: 22px; overflow: hidden;
+  background: var(--glass); border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-shadow);
+}
+.compartir__vista img { width: 100%; height: 100%; display: block; }
+.compartir__casilla { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14px; color: var(--ink); }
+.compartir__casilla input { width: 22px; height: 22px; accent-color: var(--sage); }
+.compartir__nota { margin-top: 4px; }
+.compartir__boton {
+  width: 100%; min-height: 52px; margin-top: 14px;
+  border-radius: var(--r-pill);
+  font-size: 16px; font-weight: 600; color: #fff;
+  background: linear-gradient(135deg, var(--sage), var(--sage-deep));
+  box-shadow: 0 10px 24px -10px rgba(47, 85, 67, .6);
+}
+.compartir__boton:disabled { opacity: .5; }
+.compartir__estado { margin-top: 10px; text-align: center; font-size: 14px; font-weight: 600; color: var(--sage-deep); }

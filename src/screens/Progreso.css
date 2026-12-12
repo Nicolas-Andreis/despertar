@@ -1,0 +1,69 @@
+.progreso { padding-bottom: 140px; }
+.progreso__subtitulo { margin: 22px 0 8px; }
+
+.progreso__contar {
+  width: 100%; margin-top: 14px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--r-card);
+  text-align: left; font: inherit; color: var(--ink);
+}
+.progreso__contar > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.progreso__contar b { font-size: 15px; font-weight: 600; }
+.progreso__contar > span:last-child { font-size: 22px; color: var(--sage-deep); }
+.progreso__contar-emoji {
+  width: 40px; height: 40px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 14px; font-size: 20px;
+  background: rgba(214, 163, 92, .22);
+}
+.progreso__grilla { margin-top: 10px; }
+
+.progreso__vida { margin-top: 10px; padding: 14px 16px; }
+.progreso__vida dl { margin: 6px 0 0; }
+.progreso__vida dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 6px 0; }
+.progreso__vida dl div + div { border-top: 1px solid rgba(47, 85, 67, .1); }
+.progreso__vida dt { font-size: 13px; color: var(--ink-soft); }
+.progreso__vida dd { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.progreso__etapas { padding: 6px 16px; }
+.progreso__etapas ol { list-style: none; margin: 0; padding: 0; }
+.progreso__etapa { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; color: var(--ink); }
+.progreso__etapa + .progreso__etapa { border-top: 1px solid rgba(47, 85, 67, .08); }
+.progreso__etapa > span:nth-child(2) { flex: 1; }
+.progreso__tilde {
+  width: 20px; height: 20px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 10px; font-weight: 700; color: #fff;
+  background: var(--sage);
+}
+.progreso__etapa--prox .progreso__tilde { background: none; border: 2px solid var(--sky); }
+.progreso__etapa--prox > span:nth-child(2) { color: var(--ink-soft); }
+
+.progreso__momentos, .progreso__semanas { padding: 14px 16px; }
+.progreso__momentos ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.progreso__momentos li { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 4px; align-items: center; }
+.progreso__momento { grid-column: 1; grid-row: 1; font-size: 13px; color: var(--ink); }
+.progreso__num { grid-column: 2; grid-row: 1 / span 2; font-size: 14px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.progreso__barra { grid-column: 1; grid-row: 2; height: 10px; border-radius: 6px; background: rgba(47, 85, 67, .08); overflow: hidden; }
+.progreso__barra b { display: block; height: 100%; min-width: 6px; border-radius: 6px; background: var(--sage); }
+
+.progreso__semanas table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.progreso__columnas td { padding: 0 3px; vertical-align: bottom; }
+.progreso__pila { height: 110px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.progreso__col { display: block; width: 100%; max-width: 26px; border-radius: 4px 4px 0 0; background: var(--sky); }
+.progreso__valor { font-size: 11px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+.progreso__fechas th { padding-top: 6px; font-size: 9.5px; font-weight: 600; color: var(--ink-soft); text-align: center; white-space: nowrap; border-top: 1px solid rgba(47, 85, 67, .14); }
+.progreso__intensidad td { padding-top: 4px; text-align: center; font-size: 11px; font-weight: 600; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.progreso__ayuda { margin-top: 8px; }
+
+.progreso__intentos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.progreso__intento { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--r-tile); }
+.progreso__intento div { display: flex; flex-direction: column; gap: 2px; }
+.progreso__intento b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.progreso__intento--actual { border-color: var(--sage); }
+.progreso__plata { font-size: 14px; font-weight: 700; color: var(--sage-deep); font-variant-numeric: tabular-nums; }
+
+:root[data-tema="oscuro"] .progreso__barra { background: rgba(255, 255, 255, .08); }
+@media (prefers-color-scheme: dark) { :root[data-tema="auto"] .progreso__barra { background: rgba(255, 255, 255, .08); } }
