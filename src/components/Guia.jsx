@@ -3,8 +3,7 @@ import Glass from './Glass.jsx';
 import Hoja from './Hoja.jsx';
 import { Simbolo } from '../icons/index.jsx';
 import { NI_UNA_PITADA } from '../data/guia.js';
-import { guiaDelDia, mapaDificultad, proximaMeta } from '../lib/guia.js';
-import { caminoNoFumador } from '../lib/logros.js';
+import { guiaDelDia, mapaDificultad } from '../lib/guia.js';
 import { DIA, HORA, formatoEn } from '../lib/tiempo.js';
 
 /** "9 h 28 min", "1 día y 6 h", "2 semanas". */
@@ -31,120 +30,42 @@ function Nivel({ nivel }) {
 }
 
 /**
- * "Tu próxima meta": barra fina debajo del contador (FUNCIONAMIENTO.md §16).
+ * Guía de la etapa (dentro del desplegable de la etapa en Inicio): qué podés sentir, que no es para siempre,
+ * qué hacer hoy, "ni una pitada" las primeras 2 semanas y el mapa de los días difíciles.
  * @param {{ ms: number }} props
  */
-export function ProximaMeta({ ms }) {
-  const m = proximaMeta(ms);
-  return (
-    <div className="meta">
-      <div className="meta__fila">
-        <span className="meta__texto">
-          <Simbolo nombre="flag" tamano={14} className="meta__icono" />
-          Próxima meta: <b>{m.texto}</b>
-        </span>
-        <span className="meta__falta">faltan {textoFalta(m.msFaltan)}</span>
-      </div>
-      <div className="meta__barra" role="progressbar" aria-label={`Hacia ${m.texto}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(m.progreso * 100)}>
-        <span style={{ width: `${Math.max(2, m.progreso * 100)}%` }} />
-      </div>
-      <CaminoNoFumador ms={ms} />
-      {m.cumplida && (
-        <p className="meta__cumplida" role="status">
-          <Simbolo nombre="check" tamano={14} /> Cumpliste {m.cumplida}. Vamos por la próxima.
-        </p>
-      )}
-    </div>
-  );
-}
-
-/**
- * "Te faltan 5 meses para ser ex fumador" (6 meses, criterio de Russell) y después "no fumador" (1 año).
- * @param {{ ms: number }} props
- */
-function CaminoNoFumador({ ms }) {
-  const c = caminoNoFumador(ms);
-  return (
-    <p className="meta__camino">
-      {c ? (
-        <>Te faltan <b>{textoFalta(c.msFaltan)}</b> para ser {c.titulo}</>
-      ) : (
-        <>Sos <b>no fumador</b>. Más de un año libre.</>
-      )}
-    </p>
-  );
-}
-
-/**
- * "Hoy no fumo": un toque por día.
- * @param {{ hecho: boolean, seguidos: number, onComprometer: () => void }} props
- */
-export function HoyNoFumo({ hecho, seguidos, onComprometer }) {
-  if (hecho) {
-    return (
-      <p className="hoynofumo__hecho">
-        <Simbolo nombre="shield-check" tamano={16} /> Hoy no fumo
-        {seguidos > 1 && <span> · {seguidos} días seguidos</span>}
-      </p>
-    );
-  }
-  return (
-    <Glass className="hoynofumo">
-      <div>
-        <b>¿Hoy?</b>
-        <p className="chico">Un día a la vez. Solo por hoy, ni una pitada.</p>
-      </div>
-      <button type="button" className="hoynofumo__boton" onClick={onComprometer}>
-        Hoy no fumo
-      </button>
-    </Glass>
-  );
-}
-
-/**
- * Guía "Hoy": en qué etapa estás, qué aguantar, que no es para siempre y qué hacer.
- * @param {{ ms: number }} props
- */
-export function GuiaHoy({ ms }) {
+export function GuiaEtapa({ ms }) {
   const [verMapa, setVerMapa] = useState(false);
   const g = guiaDelDia(ms);
   return (
-    <Glass className="guia">
+    <div className="guia">
       <div className="guia__arriba">
-        <p className="eyebrow">Hoy · día {g.dia}</p>
+        <b className="guia__titulo">Día {g.dia} · {g.tramo.nombre}</b>
         <Nivel nivel={g.tramo.nivel} />
       </div>
-      <b className="guia__titulo">{g.tramo.nombre} <span className="guia__dias">({g.tramo.dias})</span></b>
-
-      <p className="guia__seccion">Qué podés sentir</p>
       <p>{g.tramo.sentir}</p>
       <p className="guia__pasa">
         <Simbolo nombre="sunrise" tamano={16} /> <span>{g.tramo.pasa}</span>
       </p>
-
-      <p className="guia__seccion">Qué hacer hoy</p>
-      <p>{g.consejo}</p>
-
+      <p><b>Hoy:</b> {g.consejo}</p>
       {g.niUnaPitada && (
         <p className="guia__pitada">
           <Simbolo nombre="shield-check" tamano={16} />
           <span><b>{g.niUnaPitada.titulo}.</b> {g.niUnaPitada.texto}</span>
         </p>
       )}
-
       <div className="guia__pie">
         <span className="guia__fuente">Fuente: {g.tramo.fuente}</span>
         <button type="button" className="enlace" onClick={() => setVerMapa(true)}>
           Ver los días difíciles ›
         </button>
       </div>
-
       {verMapa && (
         <Hoja titulo="Los días más difíciles" onCerrar={() => setVerMapa(false)}>
           <MapaDificil ms={ms} />
         </Hoja>
       )}
-    </Glass>
+    </div>
   );
 }
 

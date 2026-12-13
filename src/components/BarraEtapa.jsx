@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import Glass from './Glass.jsx';
+import { GuiaEtapa } from './Guia.jsx';
 import { encabezadoEtapa } from '../lib/inicio.js';
 import { formatoDuracion } from '../lib/tiempo.js';
 import './BarraEtapa.css';
@@ -8,9 +9,10 @@ const pct = (x) => `${Math.floor(x * 100)}%`;
 
 /**
  * Tarjeta de la etapa actual (FUNCIONAMIENTO.md §4, DISENO.md §7.2).
- * @param {{ etapa: ReturnType<typeof import('../lib/calculos.js').etapaActual> }} props
+ * El desplegable muestra la guía de la etapa (qué sentir, que no es para siempre, qué hacer, días difíciles).
+ * @param {{ etapa: ReturnType<typeof import('../lib/calculos.js').etapaActual>, ms: number }} props
  */
-export default function BarraEtapa({ etapa }) {
+export default function BarraEtapa({ etapa, ms }) {
   const [abierta, setAbierta] = useState(false);
   const idTexto = useId();
   const { eyebrow, marcas } = encabezadoEtapa(etapa.indice);
@@ -43,11 +45,10 @@ export default function BarraEtapa({ etapa }) {
       </div>
       {!completa && <p className="chico etapa__falta">Faltan {formatoDuracion(etapa.msFaltan)} para completar esta etapa</p>}
       <button type="button" className="etapa__normal" aria-expanded={abierta} aria-controls={idTexto} onClick={() => setAbierta(!abierta)}>
-        ¿Qué es normal sentir ahora? <span aria-hidden="true">{abierta ? '⌃' : '›'}</span>
+        ¿Qué esperar y cómo aguantar? <span aria-hidden="true">{abierta ? '⌃' : '›'}</span>
       </button>
       <div id={idTexto} hidden={!abierta} className="etapa__texto">
-        <p>{etapa.etapa.normal}</p>
-        {etapa.etapa.fuente && <p className="etapa__fuente">Fuente: {etapa.etapa.fuente}</p>}
+        <GuiaEtapa ms={ms} />
       </div>
     </Glass>
   );

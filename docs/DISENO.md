@@ -260,4 +260,4 @@ En los indicadores, el ícono va en un chip de color suave con el trazo en el to
   Si el navegador no lo soporta (`@supports`), usar fondo blanco al 85 % sin blur.
 
 ### 7.10 Medallas
-Círculo con degradé de su categoría (tiempo: salvia; Ex/No fumador: oro; constancia: cielo; ahorro: durazno; primer paso: lila), brillo arriba a la izquierda, aro blanco fino e ícono de Lucide blanco. Bloqueada: gris con candado y aro punteado. Al ganarla entra girando (sin animación con movimiento reducido). La imagen para compartir (§7.9) pasó a 1080 × 1350 con la medalla arriba.
+Círculo con degradé de su categoría (tiempo: salvia; Ex/No fumador: oro; ahorro: durazno; primer paso: lila), brillo arriba a la izquierda, aro blanco fino e ícono de Lucide blanco. Bloqueada: gris con candado y aro punteado. Al ganarla entra girando (sin animación con movimiento reducido). La imagen para compartir (§7.9) pasó a 1080 × 1350 con la medalla arriba.

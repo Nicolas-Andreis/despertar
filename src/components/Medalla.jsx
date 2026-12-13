@@ -22,7 +22,6 @@ export default function Medalla({ logro, tamano = 60, className = '' }) {
  */
 export function textoFaltaLogro(logro) {
   if (logro.unidad === 'ms') return `faltan ${textoFalta(logro.falta)}`;
-  if (logro.unidad === 'dias') return `faltan ${logro.falta} ${logro.falta === 1 ? 'día' : 'días'}`;
   if (logro.unidad === 'atados') {
     const n = Math.ceil(logro.falta);
     return `faltan ${n} ${n === 1 ? 'atado' : 'atados'}`;

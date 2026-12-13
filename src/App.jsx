@@ -147,11 +147,6 @@ export default function App() {
           mensaje={mensaje}
           onPreparar={() => setPantalla('preparacion')}
           onAjustes={() => setPantalla('ajustes')}
-          onAbrirRazon={(id) => {
-            setRazonAbierta(id);
-            setPestana('razones');
-          }}
-          actualizar={actualizar}
         />
       )}
       <Dock

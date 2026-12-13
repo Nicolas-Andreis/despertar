@@ -1,33 +1,3 @@
-/* Próxima meta (debajo del contador) */
-.meta { margin: 10px 2px 4px; }
-.meta__fila { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; color: var(--ink-soft); }
-.meta__texto { display: inline-flex; align-items: center; gap: 6px; }
-.meta__texto b { color: var(--ink); }
-.meta__icono { color: var(--sage); }
-.meta__falta { font-size: 13px; font-variant-numeric: tabular-nums; }
-.meta__barra { height: 6px; margin-top: 7px; border-radius: 3px; background: rgba(94, 140, 115, .16); overflow: hidden; }
-.meta__barra span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--sage-light), var(--sage)); transition: width 1s ease; }
-.meta__camino { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
-.meta__camino b { color: var(--ink); font-weight: 600; }
-.meta__cumplida { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--gold); }
-
-/* Hoy no fumo */
-.hoynofumo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-top: 14px; }
-.hoynofumo .chico { margin-top: 2px; }
-.hoynofumo__boton {
-  flex: none;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 22px;
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--sage-deep);
-  background: rgba(94, 140, 115, .14);
-  border: 1px solid rgba(94, 140, 115, .28);
-}
-.hoynofumo__hecho { display: flex; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: 13px; font-weight: 600; color: var(--sage-deep); }
-.hoynofumo__hecho span { font-weight: 500; color: var(--ink-soft); }
-
 /* Dificultad 1 a 5 */
 .nivel { display: inline-flex; gap: 4px; }
 .nivel__punto { width: 8px; height: 8px; border-radius: 50%; background: rgba(94, 140, 115, .18); }
@@ -36,10 +6,10 @@
 .nivel__punto--on.nivel--5 { background: #C98A5E; }
 
 /* Guía "Hoy" */
-.guia { padding: 16px 18px; margin-top: 14px; display: grid; gap: 6px; }
+.guia { margin-top: 6px; display: grid; gap: 8px; }
 .guia p { margin: 0; font-size: 14px; line-height: 1.45; }
 .guia__arriba { display: flex; justify-content: space-between; align-items: center; }
-.guia__titulo { font-size: 18px; }
+.guia__titulo { font-size: 15px; }
 .guia__dias { font-weight: 500; font-size: 14px; color: var(--ink-soft); }
 .guia__seccion { margin-top: 6px !important; font-size: 12px !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
 .guia__pasa, .guia__pitada { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; }

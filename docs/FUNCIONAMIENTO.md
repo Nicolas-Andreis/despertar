@@ -336,14 +336,11 @@ Botón **"Contale a alguien"** en el festejo de etapa y en Progreso.
 - Si el navegador no puede compartir archivos: descarga la imagen (`despertar-logro.png`) y muestra "Guardada. Mandala desde WhatsApp."
 - No pasa nada por internet: la imagen se arma y se comparte desde el teléfono.
 
-## 16. Guía "Hoy", próxima meta y "Hoy no fumo"
+## 16. Inicio limpio y guía de la etapa (13/12/2026)
 
-Código: `src/lib/guia.js`, textos en `src/data/guia.js` (CONTENIDO.md §9), pantalla en `src/components/Guia.jsx`.
+Inicio muestra solo: "Libre desde" y el avatar (Ajustes), el contador, la etapa con su barra, los cuatro números (ahorrados, vida recuperada, no fumados, medallas ganadas) y el próximo beneficio **plegado** (se abre al tocarlo). "Armá tu plan" aparece solo si todavía no se vio la preparación. Se sacaron: próxima meta, "Hoy no fumo", razón de hoy, avisos de fases de razones, checklists de entorno y eventos.
 
-- **Próxima meta** (debajo del contador): 24 h, 48 h, 72 h, 5 días, 1 semana, 10 días, 2 y 3 semanas, 1, 2, 3 y 6 meses, 1 año y después año a año. Barra desde la meta anterior y "faltan …". Durante 6 h después de cumplir una meta se ve "Cumpliste …".
-- **Hoy no fumo**: un toque por día. Se guarda el día local en `compromisos` ("2026-12-13", hasta 400). La racha cuenta días seguidos desde el inicio del intento actual; si hoy todavía no se tocó, cuenta hasta ayer.
-- **Guía "Hoy"**: día N, tramo de dificultad (1 a 5 puntitos), qué podés sentir, "No es para siempre: …", un consejo que cambia cada día y, los primeros 14 días, "Ni una pitada". "Ver los días difíciles" abre una hoja con todos los tramos, marcando "Estás acá" y los superados.
-- **Ni una pitada** también aparece al final de la preparación (entorno) y en el apoyo después de un desliz.
+El desplegable de la etapa ("¿Qué esperar y cómo aguantar?") tiene la guía (`src/components/Guia.jsx`, textos en `src/data/guia.js`, CONTENIDO.md §9): día N y tramo de dificultad (1 a 5 puntitos), qué podés sentir, "No es para siempre: …", un consejo del día, "Ni una pitada" los primeros 14 días y "Ver los días difíciles" (hoja con todos los tramos, "Estás acá" y los superados).
 
 ### Calma (reemplaza el registro de "Tengo ganas", 13/12/2026)
 Calma es solo respirar: la X para salir, el orbe grande en el medio ("Tocá para respirar"; al terminar los 5 minutos, "Otra vez") y el contador. Sin consejos, carrusel ni otros textos, para no distraer. **No guarda nada.** Si respiró, al salir Inicio muestra "Una menos.". Sigue el tema claro u oscuro. Inicio y Progreso ya no muestran ganas; las ganas viejas quedan en los datos pero no se usan.
@@ -352,9 +349,9 @@ Calma es solo respirar: la X para salir, el orbe grande en el medio ("Tocá para
 
 Código: `src/lib/logros.js`, `src/components/Medalla.jsx`, festejo en `Festejo.jsx` (`FestejoLogro`).
 
-- Medallas: "Primer paso" (armó su plan), una por cada meta de tiempo (24 h … 1 año, 2 y 5 años), **Ex fumador** a los 6 meses (criterio de Russell) y **No fumador** al año, constancia de "Hoy no fumo" (3, 7, 14, 30, 100 días seguidos, la mejor racha) y ahorro (5, 20, 50, 100, 365 atados no comprados en el intento actual).
+- Medallas: "Primer paso" (armó su plan), una por cada meta de tiempo (24 h … 1 año, 2 y 5 años), **Ex fumador** a los 6 meses (criterio de Russell) y **No fumador** al año y ahorro (5, 20, 50, 100, 365 atados no comprados en el intento actual).
 - Una medalla ganada se guarda en `logros` (id → fecha) y **no se pierde con un desliz**.
 - Al ganar una: pantalla de festejo con la medalla girando y "Contale a alguien". Si coincide con una etapa, las medallas se muestran dentro del festejo de la etapa.
-- Progreso: "Tus logros · N de 26" con barra, las ganadas y las 6 más cerca ("faltan …"), "Ver todas". Tocar una ganada la comparte.
-- Inicio: debajo de la próxima meta, "Te faltan X para ser ex fumador" (después "no fumador"; al año "Sos no fumador"). El cuadro de "ganas superadas" pasó a "medallas ganadas".
+- Progreso: "Tus logros · N de 21" con barra, las ganadas y las 6 más cerca ("faltan …"), "Ver todas". Tocar una ganada la comparte.
+- Inicio: el cuadro "medallas ganadas". Cuánto falta para Ex fumador y No fumador se ve en las medallas de Progreso.
 - Imagen para compartir: 1080 × 1350, tarjeta de vidrio con la medalla, número grande, unidad, píldoras opcionales (plata, no fumados) y la marca abajo. Sin nombre.

@@ -1,40 +1,30 @@
 import { useEffect, useState } from 'react';
 import BarraEtapa from '../components/BarraEtapa.jsx';
-import BarraSegmentada from '../components/BarraSegmentada.jsx';
 import Contador from '../components/Contador.jsx';
 import Glass from '../components/Glass.jsx';
-import { GuiaHoy, HoyNoFumo, ProximaMeta } from '../components/Guia.jsx';
 import Tile from '../components/Tile.jsx';
-import { CHECK_EVENTO, ENTORNO } from '../data/listas.js';
 import { useAhora } from '../hooks/useAhora.js';
 import { resumenActual } from '../lib/calculos.js';
-import { eventoCercano } from '../lib/eventos.js';
-import { comprometerHoy, estadoCompromiso } from '../lib/guia.js';
+import { formatoPlata, inicial } from '../lib/formato.js';
 import { listaLogros } from '../lib/logros.js';
-import { formatoPlata, inicial, textoMinutos } from '../lib/formato.js';
-import { fasesParaFestejar, marcarVistos, textoFases } from '../lib/festejos.js';
-import { ENTORNO_CERRADO, mostrarEntorno, razonDelDia } from '../lib/inicio.js';
-import { alternarItem } from '../lib/preparacion.js';
-import { estadoRazon } from '../lib/razones.js';
 import { formatoDuracion, formatoEn, formatoLibreDesde } from '../lib/tiempo.js';
+import { Simbolo } from '../icons/index.jsx';
 import './Inicio.css';
-import { Simbolo, simboloRazon } from '../icons/index.jsx';
 
 const MENSAJE_MS = 3500;
 const entero = new Intl.NumberFormat('es-AR');
 
 /**
- * Inicio (DISENO.md §7.2): contador, etapa, indicadores y tarjetas del día.
+ * Inicio (DISENO.md §7.2): limpio y corto. Contador, etapa (con la guía plegada), cuatro números
+ * y el próximo beneficio plegado. Lo demás vive en su sección (Nico, 13/12/2026).
  * @param {{
  *   datos: import('../lib/storage.js').Datos,
- *   mensaje: string | null,         // "Una menos." al volver de una gana superada
- *   onPreparar: () => void,        // abre razones, plan y entorno si todavía no se vieron
- *   onAbrirRazon: (id: string | null) => void, // abre el detalle de una razón (o la lista con null)
- *   onAjustes: () => void,         // el avatar abre Ajustes
- *   actualizar: (fn: (d: any) => any) => void,
+ *   mensaje: string | null,  // "Una menos." al volver de Calma
+ *   onPreparar: () => void,  // "Armá tu plan" si todavía no lo vio
+ *   onAjustes: () => void,   // el avatar abre Ajustes
  * }} props
  */
-export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAjustes, actualizar }) {
+export default function Inicio({ datos, mensaje, onPreparar, onAjustes }) {
   const ahora = useAhora(1000);
   const inicio = datos.intentoActual.inicio;
   const [verMensaje, setVerMensaje] = useState(Boolean(mensaje));
@@ -47,13 +37,7 @@ export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAju
   }, [mensaje]);
 
   const r = resumenActual(datos, ahora);
-  const evento = eventoCercano(datos.eventos, new Date(ahora));
-  const razon = razonDelDia(datos.razones, ahora);
-  const fases = fasesParaFestejar(datos, ahora);
-  const hito = textoFases(fases);
-  const compromiso = estadoCompromiso(datos, ahora);
   const medallas = listaLogros(datos, ahora).filter((l) => l.ganado).length;
-  const verHito = () => actualizar((d) => marcarVistos(d, fases.map((f) => f.clave)));
 
   return (
     <>
@@ -69,30 +53,10 @@ export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAju
         </header>
 
         <Contador ms={r.msSinFumar} />
-        <ProximaMeta ms={r.msSinFumar} />
 
         <p className={`inicio__mensaje${verMensaje && mensaje ? ' inicio__mensaje--ver' : ''}`} aria-live="polite">
           {verMensaje ? mensaje : ''}
         </p>
-
-        {hito && (
-          <Glass className="inicio__hito" role="status">
-            <span className="inicio__hito-emoji"><Simbolo nombre={hito.razonId ? simboloRazon(hito.razonId) : 'party-popper'} tamano={22} /></span>
-            <button
-              type="button"
-              className="inicio__hito-texto"
-              onClick={() => {
-                verHito();
-                if (hito.razonId) onAbrirRazon(hito.razonId);
-                else onAbrirRazon(null);
-              }}
-            >
-              <b>{hito.titulo}</b>
-              <span className="chico">{hito.detalle} · Ver ›</span>
-            </button>
-            <button type="button" className="inicio__hito-cerrar" aria-label="Cerrar" onClick={verHito}>×</button>
-          </Glass>
-        )}
 
         {!datos.preparacionVista && (
           <button type="button" className="glass inicio__preparar" onClick={onPreparar}>
@@ -105,11 +69,7 @@ export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAju
           </button>
         )}
 
-        <HoyNoFumo {...compromiso} onComprometer={() => actualizar((d) => comprometerHoy(d))} />
-
-        <GuiaHoy ms={r.msSinFumar} />
-
-        <BarraEtapa etapa={r.etapa} />
+        <BarraEtapa etapa={r.etapa} ms={r.msSinFumar} />
 
         <div className="inicio__grilla">
           <Tile icono={<Simbolo nombre="piggy-bank" tamano={18} />} tono="oro" valor={formatoPlata(r.plata)} etiqueta="ahorrados" />
@@ -118,128 +78,33 @@ export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAju
           <Tile icono={<Simbolo nombre="medal" tamano={18} />} tono="agua" valor={entero.format(medallas)} etiqueta={medallas === 1 ? 'medalla ganada' : 'medallas ganadas'} />
         </div>
 
-        {evento && (
-          <Checklist
-            titulo={evento.titulo}
-            subtitulo="Juntá un par de cosas a tu favor."
-            simbolo="party-popper"
-            items={CHECK_EVENTO}
-            tildados={datos.eventosChecks[evento.clave] ?? []}
-            onTildar={(id) =>
-              actualizar((d) => ({
-                ...d,
-                eventosChecks: { ...d.eventosChecks, [evento.clave]: alternarItem(d.eventosChecks[evento.clave] ?? [], id) },
-              }))
-            }
-          />
-        )}
-
-        {mostrarEntorno(datos, r.msSinFumar) && (
-          <Checklist
-            titulo="Sacá las tentaciones del camino"
-            subtitulo="Una sola vez, y te ahorra muchas ganas."
-            simbolo="brush-cleaning"
-            items={ENTORNO}
-            tildados={datos.entorno}
-            onTildar={(id) => actualizar((d) => ({ ...d, entorno: alternarItem(d.entorno, id) }))}
-            onCerrar={() => actualizar((d) => ({ ...d, hitosVistos: [...d.hitosVistos, ENTORNO_CERRADO] }))}
-          />
-        )}
-
-        {razon && <RazonDeHoy razon={razon} datos={datos} ahora={ahora} recuperado={r.recuperado} onAbrir={() => onAbrirRazon(razon.id)} />}
-
-        {r.beneficios.proximo && (
-          <Glass className="inicio__beneficio">
-            <span className="inicio__nodo" aria-hidden="true" />
-            <div>
-              <p className="eyebrow">Próximo beneficio · {formatoEn(r.beneficios.proximo.msFaltan)}</p>
-              <b>{r.beneficios.proximo.titulo}</b>
-              <p className="inicio__beneficio-texto">{r.beneficios.proximo.texto}</p>
-              <p className="inicio__fuente">Fuente: {r.beneficios.proximo.fuente}</p>
-            </div>
-          </Glass>
-        )}
+        {r.beneficios.proximo && <ProximoBeneficio proximo={r.beneficios.proximo} />}
       </main>
     </>
   );
 }
 
 /**
- * "Tu razón de hoy": una de sus razones, con su barra si tiene fases.
- * @param {{ razon: { id: string, emoji: string, texto: string }, datos: any, ahora: number, recuperado: number, onAbrir: () => void }} props
+ * Próximo beneficio, plegado: se ve el título y al tocar se abre el texto con la fuente.
+ * @param {{ proximo: { titulo: string, texto: string, fuente: string, msFaltan: number } }} props
  */
-function RazonDeHoy({ razon, datos, ahora, recuperado, onAbrir }) {
-  const estado = estadoRazon(razon.id, datos, ahora);
-  const { cigsPorDia, minutosPorCigarrillo } = datos.config;
-  let detalle = null;
-  if (estado) {
-    detalle = (
-      <>
-        <BarraSegmentada
-          segmentos={estado.segmentos}
-          dorada={estado.razon.tipo !== 'tiempo'}
-          etiqueta={`Avance de "${razon.texto}"`}
-        />
-        <p className="inicio__razon-ahora">
-          <strong>Ahora:</strong> {estado.texto}
-        </p>
-      </>
-    );
-  } else if (razon.id === 'r8') {
-    detalle = (
-      <p className="inicio__razon-ahora">
-        {minutosPorCigarrillo} min × {cigsPorDia} = <strong>{textoMinutos(cigsPorDia * minutosPorCigarrillo)} por día</strong> ·{' '}
-        {formatoDuracion(recuperado)} recuperadas hasta ahora
-      </p>
-    );
-  }
+function ProximoBeneficio({ proximo }) {
+  const [abierto, setAbierto] = useState(false);
   return (
-    <Glass as="button" type="button" className="inicio__razon" onClick={onAbrir}>
-      <span className="eyebrow inicio__razon-arriba">
-        Tu razón de hoy <span aria-hidden="true">Ver más ›</span>
-      </span>
-      <div className="inicio__razon-fila">
-        <span className="inicio__razon-emoji"><Simbolo nombre={simboloRazon(razon.id)} tamano={18} /></span>
-        <b>{razon.texto}</b>
-        {estado && <em>{Math.floor(estado.porcentaje * 100)}%</em>}
-      </div>
-      {detalle}
-    </Glass>
-  );
-}
-
-/**
- * Tarjeta con un checklist corto (evento cercano o preparar el entorno).
- * @param {{ titulo: string, subtitulo: string, simbolo: string, items: { id: string, texto: string }[],
- *   tildados: string[], onTildar: (id: string) => void, onCerrar?: () => void }} props
- */
-function Checklist({ titulo, subtitulo, simbolo, items, tildados, onTildar, onCerrar }) {
-  return (
-    <Glass className="inicio__check">
-      <div className="inicio__check-arriba">
-        <span className="inicio__check-emoji"><Simbolo nombre={simbolo} tamano={20} /></span>
-        <div>
-          <b>{titulo}</b>
-          <p className="chico">{subtitulo}</p>
+    <Glass className="inicio__beneficio">
+      <button type="button" className="inicio__beneficio-boton" aria-expanded={abierto} onClick={() => setAbierto(!abierto)}>
+        <span className="inicio__nodo" aria-hidden="true" />
+        <span className="inicio__beneficio-cabeza">
+          <span className="eyebrow">Próximo beneficio · {formatoEn(proximo.msFaltan)}</span>
+          <b>{proximo.titulo}</b>
+        </span>
+        <span className={`inicio__beneficio-flecha${abierto ? ' inicio__beneficio-flecha--abierta' : ''}`} aria-hidden="true">›</span>
+      </button>
+      {abierto && (
+        <div className="inicio__beneficio-detalle">
+          <p className="inicio__beneficio-texto">{proximo.texto}</p>
+          <p className="inicio__fuente">Fuente: {proximo.fuente}</p>
         </div>
-      </div>
-      <ul>
-        {items.map((item) => {
-          const on = tildados.includes(item.id);
-          return (
-            <li key={item.id}>
-              <button type="button" role="checkbox" aria-checked={on} className={on ? 'on' : ''} onClick={() => onTildar(item.id)}>
-                <span className="inicio__caja" aria-hidden="true">{on ? '✓' : ''}</span>
-                <span>{item.texto}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {onCerrar && (
-        <button type="button" className="inicio__check-cerrar" onClick={onCerrar}>
-          Listo por ahora
-        </button>
       )}
     </Glass>
   );

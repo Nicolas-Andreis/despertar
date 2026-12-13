@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { datosIniciales } from './storage.js';
 import { DIA, HORA } from './tiempo.js';
-import { LOGROS, caminoNoFumador, guardarLogros, listaLogros, logrosNuevos, mejorRachaCompromisos } from './logros.js';
+import { LOGROS, caminoNoFumador, guardarLogros, listaLogros, logrosNuevos } from './logros.js';
 
 const AHORA = new Date('2026-12-13T12:00:00-03:00').getTime();
 const datos = (msSinFumar, extra = {}) => ({
@@ -33,12 +33,6 @@ describe('logros', () => {
     expect(logrosNuevos(d, AHORA)).toEqual([]);
     const despues = { ...d, intentoActual: { inicio: new Date(AHORA).toISOString() } };
     expect(listaLogros(despues, AHORA).find((l) => l.id === 't-2880').ganado).toBe(true);
-  });
-  it('racha de "Hoy no fumo" y medalla de constancia', () => {
-    const c = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-05', '2026-12-06'];
-    expect(mejorRachaCompromisos(c)).toBe(3);
-    expect(mejorRachaCompromisos(['2026-12-31', '2027-01-01'])).toBe(2);
-    expect(listaLogros(datos(DIA, { compromisos: c }), AHORA).find((l) => l.id === 'c-3').ganado).toBe(true);
   });
   it('primer paso al armar el plan', () => {
     const d = datos(0, { preparacionVista: true, razones: [{ id: 'r1', emoji: '', texto: 'x' }] });

@@ -13,7 +13,6 @@
 .medalla svg { position: relative; }
 .medalla--tiempo { --m1: #A9CBB6; --m2: #4F7F66; }
 .medalla--especial { --m1: #F2D399; --m2: #B9853C; }
-.medalla--constancia { --m1: #B8D6E6; --m2: #5F8EAD; }
 .medalla--ahorro { --m1: #F1CDB3; --m2: #C28A62; }
 .medalla--plan { --m1: #CFCBF0; --m2: #7E78C2; }
 .medalla--bloqueada { --m1: rgba(127, 140, 133, .16); --m2: rgba(127, 140, 133, .26); --m-ink: var(--ink-faint); box-shadow: none; }

@@ -3,13 +3,12 @@
 
 import { METAS } from '../data/guia.js';
 import { noFumados } from './calculos.js';
-import { claveDia } from './guia.js';
 import { DIA, MINUTO, isoLocal } from './tiempo.js';
 
 /**
- * @typedef {'tiempo' | 'especial' | 'constancia' | 'ahorro' | 'plan'} Categoria
+ * @typedef {'tiempo' | 'especial' | 'ahorro' | 'plan'} Categoria
  * @typedef {{ id: string, categoria: Categoria, titulo: string, detalle: string, simbolo: string,
- *   meta: number, unidad: 'ms' | 'dias' | 'atados' | 'plan' }} Logro
+ *   meta: number, unidad: 'ms' | 'atados' | 'plan' }} Logro
  */
 
 /** Días para considerarse ex fumador (criterio de Russell, 6 meses) y no fumador (1 año). */
@@ -36,15 +35,6 @@ export const LOGROS = [
       unidad: /** @type {'ms'} */ ('ms'),
     };
   }),
-  ...[3, 7, 14, 30, 100].map((n) => ({
-    id: `c-${n}`,
-    categoria: /** @type {Categoria} */ ('constancia'),
-    titulo: `${n} días seguidos`,
-    detalle: `${n} días seguidos de "Hoy no fumo"`,
-    simbolo: 'shield-check',
-    meta: n,
-    unidad: /** @type {'dias'} */ ('dias'),
-  })),
   ...[5, 20, 50, 100, 365].map((n) => ({
     id: `a-${n}`,
     categoria: /** @type {Categoria} */ ('ahorro'),
@@ -57,28 +47,6 @@ export const LOGROS = [
 ];
 
 /**
- * La racha más larga de "Hoy no fumo" (días locales seguidos).
- * @param {string[]} compromisos
- */
-export function mejorRachaCompromisos(compromisos = []) {
-  const dias = new Set(compromisos);
-  let mejor = 0;
-  for (const k of dias) {
-    const [a, m, d] = k.split('-').map(Number);
-    const ayer = claveDia(new Date(a, m - 1, d - 1, 12).getTime());
-    if (dias.has(ayer)) continue; // no es el comienzo de una racha
-    let n = 1;
-    let f = new Date(a, m - 1, d + 1, 12);
-    while (dias.has(claveDia(f.getTime()))) {
-      n++;
-      f = new Date(f.getFullYear(), f.getMonth(), f.getDate() + 1, 12);
-    }
-    mejor = Math.max(mejor, n);
-  }
-  return mejor;
-}
-
-/**
  * Cuánto lleva hacia cada tipo de logro (intento actual).
  * @param {any} datos
  * @param {number} ahora
@@ -88,7 +56,6 @@ function avances(datos, ahora) {
   const cigsPorAtado = datos.config.cigsPorAtado || 20;
   return {
     ms,
-    dias: mejorRachaCompromisos(datos.compromisos),
     atados: datos.config.cigsPorDia ? noFumados(datos.config, ms) / cigsPorAtado : 0,
     plan: datos.preparacionVista && (datos.razones.length > 0 || Object.keys(datos.planes ?? {}).length > 0) ? 1 : 0,
   };

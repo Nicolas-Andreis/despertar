@@ -27,7 +27,6 @@ export function numeroLogro(msSinFumar) {
 export const COLORES_MEDALLA = {
   tiempo: ['#A9CBB6', '#4F7F66'],
   especial: ['#F2D399', '#B9853C'],
-  constancia: ['#B8D6E6', '#5F8EAD'],
   ahorro: ['#F1CDB3', '#C28A62'],
   plan: ['#CFCBF0', '#7E78C2'],
 };
@@ -41,7 +40,6 @@ export function numeroMedalla(m) {
     const [numero, ...resto] = m.detalle.split(' ');
     return { numero, unidad: resto.join(' ') };
   }
-  if (m.categoria === 'constancia') return { numero: String(m.meta), unidad: 'días seguidos sin fumar' };
   if (m.categoria === 'ahorro') return { numero: String(m.meta), unidad: 'atados que no compré' };
   return { numero: '', unidad: 'Armé mi plan para dejar de fumar' };
 }
