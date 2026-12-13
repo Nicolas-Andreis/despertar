@@ -3,7 +3,8 @@ import Glass from './Glass.jsx';
 import Hoja from './Hoja.jsx';
 import { Simbolo } from '../icons/index.jsx';
 import { NI_UNA_PITADA } from '../data/guia.js';
-import { guiaDelDia, horasDificiles, mapaDificultad, proximaMeta } from '../lib/guia.js';
+import { guiaDelDia, mapaDificultad, proximaMeta } from '../lib/guia.js';
+import { caminoNoFumador } from '../lib/logros.js';
 import { DIA, HORA, formatoEn } from '../lib/tiempo.js';
 
 /** "9 h 28 min", "1 día y 6 h", "2 semanas". */
@@ -47,12 +48,30 @@ export function ProximaMeta({ ms }) {
       <div className="meta__barra" role="progressbar" aria-label={`Hacia ${m.texto}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(m.progreso * 100)}>
         <span style={{ width: `${Math.max(2, m.progreso * 100)}%` }} />
       </div>
+      <CaminoNoFumador ms={ms} />
       {m.cumplida && (
         <p className="meta__cumplida" role="status">
           <Simbolo nombre="check" tamano={14} /> Cumpliste {m.cumplida}. Vamos por la próxima.
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * "Te faltan 5 meses para ser ex fumador" (6 meses, criterio de Russell) y después "no fumador" (1 año).
+ * @param {{ ms: number }} props
+ */
+function CaminoNoFumador({ ms }) {
+  const c = caminoNoFumador(ms);
+  return (
+    <p className="meta__camino">
+      {c ? (
+        <>Te faltan <b>{textoFalta(c.msFaltan)}</b> para ser {c.titulo}</>
+      ) : (
+        <>Sos <b>no fumador</b>. Más de un año libre.</>
+      )}
+    </p>
   );
 }
 
@@ -84,12 +103,11 @@ export function HoyNoFumo({ hecho, seguidos, onComprometer }) {
 
 /**
  * Guía "Hoy": en qué etapa estás, qué aguantar, que no es para siempre y qué hacer.
- * @param {{ ms: number, datos: any, ahora: number }} props
+ * @param {{ ms: number }} props
  */
-export function GuiaHoy({ ms, datos, ahora }) {
+export function GuiaHoy({ ms }) {
   const [verMapa, setVerMapa] = useState(false);
   const g = guiaDelDia(ms);
-  const horas = horasDificiles(datos, ahora);
   return (
     <Glass className="guia">
       <div className="guia__arriba">
@@ -106,17 +124,6 @@ export function GuiaHoy({ ms, datos, ahora }) {
 
       <p className="guia__seccion">Qué hacer hoy</p>
       <p>{g.consejo}</p>
-
-      {horas && (
-        <p className="guia__horas">
-          <Simbolo nombre="clock" tamano={16} />
-          <span>
-            Tus ganas suelen aparecer <b>{horas.franja}</b>
-            {horas.momento && <> y sobre todo cuando “{horas.momento.etiqueta.toLowerCase()}”</>}.
-            {horas.plan ? <> Tu plan: {horas.plan}</> : ' Tené tu plan a mano para ese momento.'}
-          </span>
-        </p>
-      )}
 
       {g.niUnaPitada && (
         <p className="guia__pitada">

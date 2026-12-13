@@ -1,5 +1,5 @@
 .compartir__vista {
-  width: min(100%, 300px); aspect-ratio: 1;
+  width: min(100%, 260px); aspect-ratio: 4 / 5;
   margin: 0 auto 12px;
   display: grid; place-items: center;
   border-radius: 22px; overflow: hidden;

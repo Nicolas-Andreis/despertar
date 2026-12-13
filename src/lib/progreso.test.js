@@ -69,13 +69,21 @@ describe('compartir un logro', () => {
   });
   const datos = { config, intentoActual: { inicio: INICIO } };
   it('sin casillas: solo el tiempo', () => {
-    expect(logroParaCompartir(datos, {}, AHORA)).toEqual({
-      numero: '2', unidad: 'días sin fumar', extra: '', texto: 'Llevo 2 días sin fumar. Un día a la vez.',
+    expect(logroParaCompartir(datos, {}, AHORA)).toMatchObject({
+      numero: '2', unidad: 'días sin fumar', extra: '', titulo: null, texto: 'Llevo 2 días sin fumar. Un día a la vez.',
     });
   });
   it('con plata y no fumados', () => {
     const l = logroParaCompartir(datos, { plata: true, noFumados: true }, AHORA);
     expect(l.extra).toBe('$5.211 ahorrados · 52 no fumados');
     expect(l.texto).toBe('Llevo 2 días sin fumar ($5.211 ahorrados · 52 no fumados). Un día a la vez.');
+  });
+  it('de una medalla', () => {
+    const m = { id: 't-4320', categoria: 'tiempo', titulo: '72 horas', detalle: '72 horas sin fumar', simbolo: 'medal', meta: 0 };
+    expect(logroParaCompartir(datos, {}, AHORA, m)).toMatchObject({
+      numero: '72', unidad: 'horas sin fumar', titulo: '72 horas', texto: 'Gané la medalla "72 horas": 72 horas sin fumar. Un día a la vez.',
+    });
+    const ex = { id: 't-259200', categoria: 'especial', titulo: 'Ex fumador', detalle: '6 meses sin fumar', simbolo: 'award', meta: 0 };
+    expect(logroParaCompartir(datos, {}, AHORA, ex)).toMatchObject({ numero: '6', unidad: 'meses sin fumar' });
   });
 });

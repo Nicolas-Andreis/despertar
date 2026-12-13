@@ -69,3 +69,18 @@
 @media (prefers-color-scheme: dark) { :root[data-tema="auto"] .progreso__barra { background: rgba(255, 255, 255, .08); } }
 
 .progreso__fume { margin: 28px 4px 0; font-size: 14px; color: var(--ink-soft); text-align: center; }
+
+/* Tus logros */
+.progreso__logros-arriba { display: flex; justify-content: space-between; align-items: baseline; }
+.progreso__logros { padding: 14px 12px 12px; margin-top: 6px; }
+.progreso__logros-barra { height: 5px; margin: 0 4px 12px; border-radius: 3px; background: rgba(94, 140, 115, .14); overflow: hidden; }
+.progreso__logros-barra b { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #F2D399, #B9853C); }
+.progreso__logros ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.logro { width: 100%; min-height: 118px; padding: 8px 2px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font: inherit; color: var(--ink); background: none; }
+.logro:active { background: rgba(94, 140, 115, .08); }
+.logro__titulo { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.logro__detalle { font-size: 11px; line-height: 1.25; color: var(--ink-soft); }
+.logro--bloqueado .logro__titulo { color: var(--ink-soft); }
+.logro--bloqueado .logro__detalle { color: var(--ink-faint); }
+.progreso__logros-ayuda { margin: 8px 4px 0; text-align: center; }
+.progreso__logros-todas { display: block; margin: 4px auto 0; }

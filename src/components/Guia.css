@@ -7,6 +7,8 @@
 .meta__falta { font-size: 13px; font-variant-numeric: tabular-nums; }
 .meta__barra { height: 6px; margin-top: 7px; border-radius: 3px; background: rgba(94, 140, 115, .16); overflow: hidden; }
 .meta__barra span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--sage-light), var(--sage)); transition: width 1s ease; }
+.meta__camino { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+.meta__camino b { color: var(--ink); font-weight: 600; }
 .meta__cumplida { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--gold); }
 
 /* Hoy no fumo */
@@ -40,12 +42,10 @@
 .guia__titulo { font-size: 18px; }
 .guia__dias { font-weight: 500; font-size: 14px; color: var(--ink-soft); }
 .guia__seccion { margin-top: 6px !important; font-size: 12px !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
-.guia__pasa, .guia__horas, .guia__pitada { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; }
-.guia__pasa svg, .guia__horas svg, .guia__pitada svg { flex: none; margin-top: 2px; }
+.guia__pasa, .guia__pitada { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; }
+.guia__pasa svg, .guia__pitada svg { flex: none; margin-top: 2px; }
 .guia__pasa { margin-top: 4px !important; background: rgba(214, 163, 92, .12); color: var(--ink); }
 .guia__pasa svg { color: var(--gold); }
-.guia__horas { margin-top: 6px !important; background: rgba(120, 160, 190, .12); }
-.guia__horas svg { color: #6F93B0; }
 .guia__pitada { margin-top: 6px !important; background: rgba(94, 140, 115, .12); }
 .guia__pitada svg { color: var(--sage); }
 .guia__pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }

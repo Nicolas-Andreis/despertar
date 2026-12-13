@@ -83,6 +83,7 @@ Después se completa el resto.
 13. ✅ **Ajustes** (se abre desde el avatar de Inicio; datos, actualizar precio con historial, razones, mis planes, eventos, tema, exportar/importar/borrar, acerca de con fuentes y aviso).
 14. ✅ **Festejos** de etapa al abrir la app (usar `hitosVistos` para no repetir), con el botón "Contale a alguien" que comparte una **imagen** del logro (FUNCIONAMIENTO.md §15, DISENO.md §7.9).
 14b. ✅ **Guía para dejar**: Calma en el dock (sin botones grandes en Inicio), próxima meta, "Hoy no fumo", guía "Hoy" con días difíciles, horas difíciles y "ni una pitada" (FUNCIONAMIENTO.md §16).
+14c. ✅ **Calma y logros**: Calma sin registrar ganas (con tema claro y consejo por momento), medallas (Ex fumador 6 meses, No fumador 1 año), imagen nueva para compartir (FUNCIONAMIENTO.md §17).
 15. **Pulido**: `prefers-reduced-motion`, accesibilidad (contraste AA, áreas táctiles 44px), probar en 360px de ancho.
 
 ## Reglas importantes

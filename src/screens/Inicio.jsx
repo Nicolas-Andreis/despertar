@@ -10,6 +10,7 @@ import { useAhora } from '../hooks/useAhora.js';
 import { resumenActual } from '../lib/calculos.js';
 import { eventoCercano } from '../lib/eventos.js';
 import { comprometerHoy, estadoCompromiso } from '../lib/guia.js';
+import { listaLogros } from '../lib/logros.js';
 import { formatoPlata, inicial, textoMinutos } from '../lib/formato.js';
 import { fasesParaFestejar, marcarVistos, textoFases } from '../lib/festejos.js';
 import { ENTORNO_CERRADO, mostrarEntorno, razonDelDia } from '../lib/inicio.js';
@@ -51,6 +52,7 @@ export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAju
   const fases = fasesParaFestejar(datos, ahora);
   const hito = textoFases(fases);
   const compromiso = estadoCompromiso(datos, ahora);
+  const medallas = listaLogros(datos, ahora).filter((l) => l.ganado).length;
   const verHito = () => actualizar((d) => marcarVistos(d, fases.map((f) => f.clave)));
 
   return (
@@ -105,7 +107,7 @@ export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAju
 
         <HoyNoFumo {...compromiso} onComprometer={() => actualizar((d) => comprometerHoy(d))} />
 
-        <GuiaHoy ms={r.msSinFumar} datos={datos} ahora={ahora} />
+        <GuiaHoy ms={r.msSinFumar} />
 
         <BarraEtapa etapa={r.etapa} />
 
@@ -113,7 +115,7 @@ export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAju
           <Tile icono={<Simbolo nombre="piggy-bank" tamano={18} />} tono="oro" valor={formatoPlata(r.plata)} etiqueta="ahorrados" />
           <Tile icono={<Simbolo nombre="hourglass" tamano={18} />} tono="cielo" valor={formatoDuracion(r.recuperado)} etiqueta="de vida recuperada" />
           <Tile icono={<Simbolo nombre="leaf" tamano={18} />} tono="salvia" valor={entero.format(r.noFumados)} etiqueta="no fumados" />
-          <Tile icono={<Simbolo nombre="waves" tamano={18} />} tono="agua" valor={entero.format(r.ganas)} etiqueta={r.ganas === 1 ? 'gana superada' : 'ganas superadas'} />
+          <Tile icono={<Simbolo nombre="medal" tamano={18} />} tono="agua" valor={entero.format(medallas)} etiqueta={medallas === 1 ? 'medalla ganada' : 'medallas ganadas'} />
         </div>
 
         {evento && (

@@ -1,0 +1,29 @@
+.medalla {
+  --m1: #A9CBB6; --m2: #5E8C73; --m-ink: #fff;
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--m-ink);
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 42%), linear-gradient(145deg, var(--m1), var(--m2));
+  box-shadow: 0 8px 18px -8px var(--m2), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+.medalla__aro { position: absolute; inset: 4px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, .55); }
+.medalla svg { position: relative; }
+.medalla--tiempo { --m1: #A9CBB6; --m2: #4F7F66; }
+.medalla--especial { --m1: #F2D399; --m2: #B9853C; }
+.medalla--constancia { --m1: #B8D6E6; --m2: #5F8EAD; }
+.medalla--ahorro { --m1: #F1CDB3; --m2: #C28A62; }
+.medalla--plan { --m1: #CFCBF0; --m2: #7E78C2; }
+.medalla--bloqueada { --m1: rgba(127, 140, 133, .16); --m2: rgba(127, 140, 133, .26); --m-ink: var(--ink-faint); box-shadow: none; }
+.medalla--bloqueada .medalla__aro { border-color: rgba(127, 140, 133, .25); border-style: dashed; }
+
+/* Medalla recién ganada: entra con un giro suave */
+.medalla--entra { animation: medalla-entra 1.1s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes medalla-entra {
+  0% { transform: scale(.4) rotateY(180deg); opacity: 0; }
+  60% { transform: scale(1.06) rotateY(0); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .medalla--entra { animation: none; } }

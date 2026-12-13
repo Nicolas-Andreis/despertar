@@ -133,11 +133,3 @@ export const NI_UNA_PITADA = {
     'Un desliz no borra lo que lograste. Desde ahora, ni una sola pitada: es lo que más ayuda a que este intento dure.',
   fuente: 'NCSCT',
 };
-
-/** Franjas del día para "tus horas difíciles". `desde`/`hasta` en horas (hasta no incluido). */
-export const FRANJAS = [
-  { id: 'madrugada', texto: 'de madrugada', desde: 0, hasta: 6 },
-  { id: 'manana', texto: 'a la mañana', desde: 6, hasta: 12 },
-  { id: 'tarde', texto: 'a la tarde', desde: 12, hasta: 19 },
-  { id: 'noche', texto: 'a la noche', desde: 19, hasta: 24 },
-];

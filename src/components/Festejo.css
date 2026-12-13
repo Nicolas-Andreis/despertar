@@ -52,3 +52,10 @@
   100% { transform: translateY(-110vh); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .festejo__burbujas { display: none; } }
+
+/* Medallas */
+.festejo__medalla { margin-bottom: 6px; }
+.festejo__titulo .festejo__subtitulo { margin-top: 6px; font-size: 17px; font-weight: 400; color: var(--ink-soft); }
+.festejo__medallas { width: 100%; margin-top: 20px; animation: festejo-fade 1s ease .8s both; }
+.festejo__medallas ul { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.festejo__medallas li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 76px; font-size: 12px; font-weight: 600; color: var(--ink); }

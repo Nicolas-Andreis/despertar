@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import Aurora from './components/Aurora.jsx';
 import Dock from './components/Dock.jsx';
-import Festejo from './components/Festejo.jsx';
+import Festejo, { FestejoLogro } from './components/Festejo.jsx';
 import { TEXTOS } from './data/textos.js';
 import { useAhora } from './hooks/useAhora.js';
 import { useDatos } from './hooks/useDatos.js';
 import { etapaParaFestejar, marcarVistos } from './lib/festejos.js';
-import { registrarGana } from './lib/ganas.js';
+import { guardarLogros, logrosNuevos } from './lib/logros.js';
 import { completarOnboarding } from './lib/onboarding.js';
 import { guardarPreparacion } from './lib/preparacion.js';
 import { registrarRecaida } from './lib/recaida.js';
@@ -109,8 +109,7 @@ export default function App() {
       <TengoGanas
         datos={datos}
         onCerrar={() => setPantalla(null)}
-        onYaPaso={(gana) => {
-          actualizar((d) => registrarGana(d, gana));
+        onListo={() => {
           setMensaje(alAzar(TEXTOS.alVolver));
           setPestana('inicio');
           setPantalla(null);
@@ -120,8 +119,20 @@ export default function App() {
   }
 
   const festejo = etapaParaFestejar(datos, ahora);
+  const nuevos = logrosNuevos(datos, ahora);
+  const guardarNuevos = (d) => guardarLogros(d, nuevos.map((l) => l.id), ahora);
   if (festejo) {
-    return <Festejo festejo={festejo} datos={datos} onSeguir={() => actualizar((d) => marcarVistos(d, festejo.claves))} />;
+    return (
+      <Festejo
+        festejo={festejo}
+        datos={datos}
+        logros={nuevos}
+        onSeguir={() => actualizar((d) => guardarNuevos(marcarVistos(d, festejo.claves)))}
+      />
+    );
+  }
+  if (nuevos.length) {
+    return <FestejoLogro logros={nuevos} datos={datos} onSeguir={() => actualizar(guardarNuevos)} />;
   }
 
   return (

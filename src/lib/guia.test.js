@@ -5,7 +5,6 @@ import {
   comprometerHoy,
   estadoCompromiso,
   guiaDelDia,
-  horasDificiles,
   mapaDificultad,
   proximaMeta,
   tramoActual,
@@ -73,33 +72,5 @@ describe('Hoy no fumo', () => {
   });
   it('claveDia usa el día local', () => {
     expect(claveDia(new Date(2026, 0, 5, 23, 59).getTime())).toBe('2026-01-05');
-  });
-});
-
-describe('horasDificiles', () => {
-  const ahora = new Date('2026-12-13T12:00:00-03:00').getTime();
-  const gana = (t, d) => ({ t, d });
-  it('pide al menos 3 ganas', () => {
-    const d = { ...datosIniciales(), ganas: [gana('2026-12-12T21:00:00-03:00', 'comida')] };
-    expect(horasDificiles(d, ahora)).toBeNull();
-  });
-  it('encuentra la franja y el momento con más ganas, con su plan', () => {
-    const d = {
-      ...datosIniciales(),
-      planes: { comida: 'Me lavo los dientes y salgo a caminar' },
-      ganas: [
-        gana('2026-12-11T21:10:00-03:00', 'comida'),
-        gana('2026-12-12T22:00:00-03:00', 'comida'),
-        gana('2026-12-12T10:00:00-03:00', 'otro'),
-        gana('2026-12-12T20:30:00-03:00', 'aburrido'),
-        gana('2026-10-01T09:00:00-03:00', 'manana'), // más de 30 días: no cuenta
-      ],
-    };
-    expect(horasDificiles(d, ahora)).toEqual({
-      franja: 'a la noche',
-      momento: { id: 'comida', etiqueta: 'Terminé de comer' },
-      plan: 'Me lavo los dientes y salgo a caminar',
-      total: 4,
-    });
   });
 });

@@ -4,6 +4,7 @@ import Glass from '../components/Glass.jsx';
 import { NiUnaPitada } from '../components/Guia.jsx';
 import { MOMENTOS } from '../data/momentos.js';
 import { MANTENER_MS, apoyoRecaida, duracionLarga, horaValida } from '../lib/recaida.js';
+import { listaLogros } from '../lib/logros.js';
 import { isoLocal } from '../lib/tiempo.js';
 import './Recaida.css';
 import { Simbolo, SIMBOLO_MOMENTO, simboloRazon } from '../icons/index.jsx';
@@ -137,6 +138,7 @@ function Confirmar({ onListo }) {
  */
 function Apoyo({ datos, disparador, ahora, otraHora, setOtraHora, onEmpezar }) {
   const a = apoyoRecaida(datos, disparador, ahora);
+  const medallas = listaLogros(datos, ahora).filter((l) => l.ganado).length;
   const momento = MOMENTOS.find((m) => m.id === disparador);
   const min = aInputFecha(new Date(datos.intentoActual.inicio).getTime());
   const max = aInputFecha(ahora);
@@ -163,8 +165,13 @@ function Apoyo({ datos, disparador, ahora, otraHora, setOtraHora, onEmpezar }) {
       <Glass className="recaida__card recaida__card--dorada">
         <p className="eyebrow recaida__eyebrow">En total, de por vida</p>
         <p>
-          Ya llevás <b>{duracionLarga(a.diasTotales)}</b> sin fumar y superaste{' '}
-          <b>{a.ganasTotales === 1 ? '1 gana' : `${a.ganasTotales} ganas`}</b>. Eso también es tuyo.
+          Ya llevás <b>{duracionLarga(a.diasTotales)}</b> sin fumar
+          {medallas > 0 && (
+            <>
+              {' '}y {medallas === 1 ? 'tu medalla sigue siendo tuya' : <>tus <b>{medallas} medallas</b> siguen siendo tuyas</>}
+            </>
+          )}
+          . Nada de eso se borra.
         </p>
       </Glass>
 

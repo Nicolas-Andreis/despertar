@@ -30,6 +30,7 @@ export const DIAS_DETALLE_GANAS = 60;
  *   onboardingHecho: boolean,
  *   preparacionVista: boolean,   // ya pasó (o salteó) razones, plan y entorno
  *   compromisos: string[],       // días con "Hoy no fumo" ("2026-12-13")
+ *   logros: Record<string, string>, // medallas ganadas → fecha (no se pierden con un desliz)
  * }} Datos
  */
 
@@ -62,6 +63,7 @@ export function datosIniciales() {
     onboardingHecho: false,
     preparacionVista: false,
     compromisos: [],
+    logros: {},
   };
 }
 

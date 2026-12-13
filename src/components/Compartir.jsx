@@ -7,9 +7,9 @@ import './Compartir.css';
 /**
  * "Contale a alguien" (FUNCIONAMIENTO.md §15): vista previa de la imagen, dos casillas y compartir.
  * La imagen se arma antes de tocar "Compartir" para que el menú del celular se abra en el mismo toque.
- * @param {{ datos: any, onCerrar: () => void }} props
+ * @param {{ datos: any, logro?: any, onCerrar: () => void }} props  `logro`: medalla para compartir (si no, el tiempo)
  */
-export default function Compartir({ datos, onCerrar }) {
+export default function Compartir({ datos, logro: medalla = null, onCerrar }) {
   const [opciones, setOpciones] = useState({ plata: false, noFumados: false });
   const [imagen, setImagen] = useState(/** @type {null | { url: string, blob: Blob, texto: string }} */ (null));
   const [estado, setEstado] = useState(/** @type {null | string} */ (null));
@@ -17,7 +17,7 @@ export default function Compartir({ datos, onCerrar }) {
   useEffect(() => {
     let vigente = true;
     setImagen(null);
-    const logro = logroParaCompartir(datos, opciones);
+    const logro = logroParaCompartir(datos, opciones, Date.now(), medalla);
     dibujarLogro(logro).then(async (canvas) => {
       const blob = await aBlob(canvas);
       if (vigente) setImagen({ url: canvas.toDataURL('image/png'), blob, texto: logro.texto });

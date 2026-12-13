@@ -1,8 +1,6 @@
-// Guía "Hoy", próxima meta, "Hoy no fumo" y tus horas difíciles (FUNCIONAMIENTO.md §16).
+// Guía "Hoy", próxima meta y "Hoy no fumo" (FUNCIONAMIENTO.md §16).
 
-import { FRANJAS, METAS, NI_UNA_PITADA, TRAMOS } from '../data/guia.js';
-import { MOMENTOS } from '../data/momentos.js';
-import { MOMENTO_SIN_ELEGIR } from './ganas.js';
+import { METAS, NI_UNA_PITADA, TRAMOS } from '../data/guia.js';
 import { DIA, MINUTO } from './tiempo.js';
 
 /** Las metas siguen año a año después de la lista. */
@@ -108,38 +106,4 @@ export function estadoCompromiso(datos, ahora = Date.now()) {
     f.setDate(f.getDate() - 1);
   }
   return { hecho, seguidos };
-}
-
-/** Hace falta este mínimo de ganas registradas para hablar de "tus horas difíciles". */
-export const MIN_GANAS_HORAS = 3;
-
-/**
- * Tus horas difíciles: la franja del día y el momento con más ganas en los últimos 30 días.
- * @param {any} datos
- * @param {number} [ahora]
- * @returns {null | { franja: string, momento: null | { id: string, etiqueta: string }, plan: string | null, total: number }}
- */
-export function horasDificiles(datos, ahora = Date.now()) {
-  const limite = ahora - 30 * DIA;
-  const ganas = datos.ganas.filter((g) => new Date(g.t).getTime() >= limite);
-  if (ganas.length < MIN_GANAS_HORAS) return null;
-
-  const porFranja = new Map();
-  const porMomento = new Map();
-  for (const g of ganas) {
-    const hora = Number(g.t.slice(11, 13)); // la hora local en que se guardó
-    const franja = FRANJAS.find((f) => hora >= f.desde && hora < f.hasta);
-    porFranja.set(franja.id, (porFranja.get(franja.id) ?? 0) + 1);
-    if (g.d && g.d !== MOMENTO_SIN_ELEGIR) porMomento.set(g.d, (porMomento.get(g.d) ?? 0) + 1);
-  }
-  const mayor = (m) => [...m.entries()].sort((a, b) => b[1] - a[1])[0];
-  const [franjaId] = mayor(porFranja);
-  const topMomento = porMomento.size ? mayor(porMomento) : null;
-  const momento = topMomento && topMomento[1] >= 2 ? MOMENTOS.find((m) => m.id === topMomento[0]) ?? null : null;
-  return {
-    franja: FRANJAS.find((f) => f.id === franjaId).texto,
-    momento: momento ? { id: momento.id, etiqueta: momento.etiqueta } : null,
-    plan: momento ? datos.planes?.[momento.id] || null : null,
-    total: ganas.length,
-  };
 }

@@ -343,5 +343,18 @@ Código: `src/lib/guia.js`, textos en `src/data/guia.js` (CONTENIDO.md §9), pan
 - **Próxima meta** (debajo del contador): 24 h, 48 h, 72 h, 5 días, 1 semana, 10 días, 2 y 3 semanas, 1, 2, 3 y 6 meses, 1 año y después año a año. Barra desde la meta anterior y "faltan …". Durante 6 h después de cumplir una meta se ve "Cumpliste …".
 - **Hoy no fumo**: un toque por día. Se guarda el día local en `compromisos` ("2026-12-13", hasta 400). La racha cuenta días seguidos desde el inicio del intento actual; si hoy todavía no se tocó, cuenta hasta ayer.
 - **Guía "Hoy"**: día N, tramo de dificultad (1 a 5 puntitos), qué podés sentir, "No es para siempre: …", un consejo que cambia cada día y, los primeros 14 días, "Ni una pitada". "Ver los días difíciles" abre una hoja con todos los tramos, marcando "Estás acá" y los superados.
-- **Tus horas difíciles**: con 3 o más ganas en los últimos 30 días, la franja del día con más ganas (madrugada, mañana, tarde, noche, según la hora local guardada en `t`) y el momento más repetido (si se repite 2 veces o más y no es "otro"), con su plan si lo tiene. Todo se calcula en el teléfono.
 - **Ni una pitada** también aparece al final de la preparación (entorno) y en el apoyo después de un desliz.
+
+### Calma (reemplaza el registro de "Tengo ganas", 13/12/2026)
+Calma abre directo en respirar (cronómetro de 5 min, orbe, carrusel, "Mi cabeza me está convenciendo"). **No guarda nada**: ni momento, ni intensidad, ni "Ya pasó". "Un consejo para este momento" son chips de momentos que solo cambian las tarjetas del carrusel (consejos + tu plan). Sigue el tema claro u oscuro. Inicio y Progreso ya no muestran ganas; las ganas viejas quedan en los datos pero no se usan.
+
+## 17. Logros y medallas
+
+Código: `src/lib/logros.js`, `src/components/Medalla.jsx`, festejo en `Festejo.jsx` (`FestejoLogro`).
+
+- Medallas: "Primer paso" (armó su plan), una por cada meta de tiempo (24 h … 1 año, 2 y 5 años), **Ex fumador** a los 6 meses (criterio de Russell) y **No fumador** al año, constancia de "Hoy no fumo" (3, 7, 14, 30, 100 días seguidos, la mejor racha) y ahorro (5, 20, 50, 100, 365 atados no comprados en el intento actual).
+- Una medalla ganada se guarda en `logros` (id → fecha) y **no se pierde con un desliz**.
+- Al ganar una: pantalla de festejo con la medalla girando y "Contale a alguien". Si coincide con una etapa, las medallas se muestran dentro del festejo de la etapa.
+- Progreso: "Tus logros · N de 26" con barra, las ganadas y las 6 más cerca ("faltan …"), "Ver todas". Tocar una ganada la comparte.
+- Inicio: debajo de la próxima meta, "Te faltan X para ser ex fumador" (después "no fumador"; al año "Sos no fumador"). El cuadro de "ganas superadas" pasó a "medallas ganadas".
+- Imagen para compartir: 1080 × 1350, tarjeta de vidrio con la medalla, número grande, unidad, píldoras opcionales (plata, no fumados) y la marca abajo. Sin nombre.

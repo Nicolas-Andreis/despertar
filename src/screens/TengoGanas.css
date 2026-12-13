@@ -1,14 +1,41 @@
-/* Pantalla de crisis: siempre de noche, a pantalla completa, sin dock. */
+/* Calma: a pantalla completa, sin dock. Sigue el tema (claro u oscuro). */
 .ganas {
+  --g-ink: var(--night-ink);
+  --g-soft: var(--night-ink-soft);
+  --g-glass: var(--night-glass);
+  --g-line: var(--night-glass-line);
+  --g-acento: var(--aqua);
+  --g-lila: #B9B4E8;
+  --g-suave: rgba(255, 255, 255, .08);
+  --g-borde: rgba(255, 255, 255, .16);
+  --g-crono: #CFE9E4;
+  --g-plan: var(--sage-light);
+  --g-oro: var(--gold);
   position: fixed;
   inset: 0;
   z-index: 20;
   max-width: var(--max-w);
   margin: 0 auto;
-  color: var(--night-ink);
+  color: var(--g-ink);
   overflow-y: auto;
 }
-.ganas--profunda .aurora { background: radial-gradient(120% 70% at 50% 0%, #2A2846 0%, var(--night) 60%); }
+/* Tema claro: mismos colores que el resto de la app */
+:root[data-tema="claro"] .ganas {
+  --night-ink: #22302B; --night-ink-soft: #5F6F67;
+  --night-glass: rgba(255, 255, 255, .62); --night-glass-line: rgba(255, 255, 255, .9);
+  --g-acento: #2F7F78; --g-lila: #5D57A8; --g-suave: rgba(47, 85, 67, .07); --g-borde: rgba(47, 85, 67, .18); --g-crono: #2F5543; --g-plan: #3E7A5C; --g-oro: #9A6A2A;
+}
+:root[data-tema="claro"] .ganas .aurora--noche { background: radial-gradient(120% 80% at 50% 25%, #E4F1EE 0%, #F3F1EA 70%); }
+:root[data-tema="claro"] .ganas .aurora__estrellas { display: none; }
+@media (prefers-color-scheme: light) {
+  :root[data-tema="auto"] .ganas {
+    --night-ink: #22302B; --night-ink-soft: #5F6F67;
+    --night-glass: rgba(255, 255, 255, .62); --night-glass-line: rgba(255, 255, 255, .9);
+    --g-acento: #2F7F78; --g-lila: #5D57A8; --g-suave: rgba(47, 85, 67, .07); --g-borde: rgba(47, 85, 67, .18); --g-crono: #2F5543; --g-plan: #3E7A5C; --g-oro: #9A6A2A;
+  }
+  :root[data-tema="auto"] .ganas .aurora--noche { background: radial-gradient(120% 80% at 50% 25%, #E4F1EE 0%, #F3F1EA 70%); }
+  :root[data-tema="auto"] .ganas .aurora__estrellas { display: none; }
+}
 
 .ganas__contenido {
   position: relative;
@@ -20,101 +47,62 @@
 }
 
 .ganas__barra { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ganas__barra-titulo { font-size: 15px; font-weight: 600; color: var(--g-soft); }
 .ganas__x {
   width: 44px; height: 44px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .08);
-  color: #B8CCC8;
+  background: var(--g-suave);
+  color: var(--g-soft);
   font-size: 16px;
   display: flex; align-items: center; justify-content: center;
 }
 
-.ganas__titulo { margin-top: 18px; font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--night-ink); }
-.ganas__titulo em { font-style: normal; font-weight: 300; color: var(--aqua); }
+.ganas__titulo { margin-top: 18px; font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--g-ink); }
+.ganas__titulo em { font-style: normal; font-weight: 300; color: var(--g-acento); }
 .ganas__titulo--lila { margin-top: 2px; }
-.ganas__titulo--lila em { color: #B9B4E8; }
-.ganas__sub { margin-top: 4px; font-size: 13px; color: var(--night-ink-soft); }
+.ganas__titulo--lila em { color: var(--g-lila); }
+.ganas__sub { margin-top: 4px; font-size: 13px; color: var(--g-soft); }
 .ganas__sub--arriba { margin-top: 22px; }
 
-/* Paso 1: momentos */
-.ganas__momentos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
-.ganas__momento {
-  position: relative;
-  min-height: 84px;
-  padding: 12px;
-  border-radius: 20px;
-  background: var(--night-glass);
-  border: 1px solid var(--night-glass-line);
-  color: var(--night-ink);
-  font-size: 13px;
-  font-weight: 500;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-  transition: background-color .2s ease, border-color .2s ease;
-}
-.ganas__momento--tocado { background: rgba(127, 209, 199, .3); border-color: var(--aqua); }
-.ganas__momento--otro { border-style: dashed; border-color: rgba(255, 255, 255, .22); color: var(--night-ink-soft); }
-.ganas__momento--abierto { border-color: var(--aqua); }
-.ganas__emoji { font-size: 24px; line-height: 1; }
-.ganas__ultimo { position: absolute; top: 12px; right: 12px; width: 7px; height: 7px; border-radius: 50%; background: var(--aqua); }
-
-.ganas__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+/* Un consejo para este momento (no se guarda nada) */
+.ganas__consejo { margin-top: 18px; }
+.ganas__consejo-titulo { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--g-soft); }
+.ganas__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .ganas__chip {
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 13px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, .07);
-  border: 1px solid rgba(255, 255, 255, .12);
-  color: #C9DCD8;
+  background: var(--g-suave);
+  border: 1px solid var(--g-borde);
+  color: var(--g-ink);
   font-size: 13px;
   font-weight: 500;
-  position: relative;
 }
-.ganas__chip--on { background: var(--aqua); border-color: var(--aqua); color: #0E2A2A; }
-.ganas__chip--ultimo::after { content: ""; position: absolute; top: 6px; right: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
-.ganas__chip--chico { min-height: 36px; font-size: 12px; font-weight: 600; max-width: 70%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ganas__chip--on { background: var(--g-acento); border-color: var(--g-acento); color: var(--bg, #fff); }
+:root[data-tema="oscuro"] .ganas__chip--on { color: #0E2A2A; }
+@media (prefers-color-scheme: dark) { :root[data-tema="auto"] .ganas__chip--on { color: #0E2A2A; } }
 
 .ganas__pie { margin-top: auto; padding-top: 16px; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
 .ganas__pie--dos { flex-direction: row; gap: 8px; }
 .ganas__pie--dos .boton { flex: 1; }
-.ganas__enlace { min-height: 44px; font-size: 13px; color: #7FA7A1; }
 
-/* Paso 2: respirar */
-.ganas__fuerza {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: 10px;
-  padding: 0 6px 0 14px;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .08);
-  font-size: 12px; color: var(--night-ink-soft);
-}
-.ganas__crono { text-align: center; font-weight: 300; font-size: 26px; color: #CFE9E4; font-variant-numeric: tabular-nums; }
-.ganas__guia { min-height: 38px; margin: 2px 10px 0; text-align: center; font-size: 12px; line-height: 1.45; color: var(--night-ink-soft); animation: ganas-fundido .8s ease both; }
-.ganas__mi-cabeza { display: block; margin: 6px auto 0; min-height: 44px; padding: 0 12px; font-size: 12px; font-weight: 600; color: #B9B4E8; }
+/* Respirar */
+.ganas__crono { text-align: center; font-weight: 300; font-size: 26px; color: var(--g-crono); font-variant-numeric: tabular-nums; }
+.ganas__guia { min-height: 38px; margin: 2px 10px 0; text-align: center; font-size: 13px; line-height: 1.45; color: var(--g-soft); animation: ganas-fundido .8s ease both; }
+.ganas__guia--fin { font-size: 18px; font-weight: 500; color: var(--g-ink); }
+.ganas__mi-cabeza { display: block; margin: 6px auto 0; min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 600; color: var(--g-lila); }
 
-/* Paso 3: no le contestes */
+/* No le contestes */
 .ganas__pasos { list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
 .ganas__pasos li { display: flex; gap: 12px; align-items: flex-start; }
-.ganas__pasos b { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(185, 180, 232, .5); color: #B9B4E8; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+.ganas__pasos b { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--g-lila); color: var(--g-lila); font-size: 12px; display: flex; align-items: center; justify-content: center; }
 .ganas__pasos strong { display: block; font-size: 15px; font-weight: 600; }
-.ganas__pasos span { font-size: 12px; color: var(--night-ink-soft); }
+.ganas__pasos span { font-size: 13px; color: var(--g-soft); }
 .ganas__ancla { margin-top: 36px; text-align: center; font-size: 20px; font-weight: 300; line-height: 1.4; animation: ganas-fundido 1s ease both; }
-
-/* Después: ¿Y ahora? */
-.ganas__centro { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-.ganas__ola { color: var(--aqua); }
-.ganas__centro .ganas__titulo { margin-top: 6px; }
-.ganas__intensidad-grande { margin-top: 16px; }
-.ganas__resultado { margin-top: 28px; padding: 14px 18px; width: 100%; animation: ganas-fundido .6s ease both; }
-.ganas__resultado-texto { font-size: 18px; font-weight: 300; }
 
 @keyframes ganas-fundido { from { opacity: 0; } to { opacity: 1; } }
 
-/* Botones de la noche */
+/* Botones */
 .boton {
   min-height: 52px;
   padding: 0 16px;
@@ -123,6 +111,5 @@
   font-weight: 700;
 }
 .boton--aqua { background: linear-gradient(135deg, #9BE3D9, var(--aqua)); color: #0E2A2A; box-shadow: 0 0 30px -6px rgba(127, 209, 199, .6); }
-.boton--contorno { border: 1px solid rgba(255, 255, 255, .2); color: #D7E8E4; }
-.boton--lila { border-color: rgba(185, 180, 232, .45); }
-.ganas__guia--fin { font-size: 18px; font-weight: 500; color: var(--night-ink); }
+.boton--contorno { border: 1px solid var(--g-borde); color: var(--g-ink); }
+.boton--lila { border-color: var(--g-lila); }
