@@ -187,7 +187,7 @@ function UltimoCigarrillo({ datos, actualizar }) {
           onChange={(e) => { setValor(e.target.value); setError(null); }}
         />
       </Campo>
-      <p className="chico ajustes__nota">Para registrar que fumaste, usá "Fumé un cigarrillo" en Inicio: así se guarda tu racha.</p>
+      <p className="chico ajustes__nota">Para registrar que fumaste, usá "Registrar un cigarrillo" (abajo, en Lo que te ayuda): así se guarda tu racha.</p>
       <div className="ajustes__acciones">
         {aviso && <span className="ajustes__ok" role="status">{aviso}</span>}
         <button type="button" className="ajustes__boton" onClick={guardar} disabled={!cambio}>Guardar</button>

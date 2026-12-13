@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--ink-soft);
 }
 .titulo { font-size: 24px; font-weight: 600; color: var(--sage-deep); line-height: 1.2; }
-.titulo span { display: block; font-weight: 300; color: var(--sage); }
+.titulo span { display: block; font-weight: 300; color: var(--sage-texto); }
 .chico { font-size: 12px; color: var(--ink-soft); }
 
 /* Accesibilidad: foco visible solo con teclado */

@@ -93,7 +93,7 @@
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
   font-size: 9px; font-weight: 700; color: #fff;
-  background: var(--sage);
+  background: var(--sage-boton);
   border: 3px solid var(--bg);
 }
 .razon__fase--futura .razon__nodo { background: #E2DED5; }
@@ -104,7 +104,7 @@
 .razon__fase--actual .razon__cuando { color: #3F7088; }
 .razon__fase p { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--ink); }
 .razon__fase--actual p:not(.razon__fuente) { font-weight: 500; }
-.razon__fase--futura > div { opacity: .55; }
+.razon__fase--futura > div p:not(.razon__fuente) { color: var(--ink-soft); }
 .razon__fuente { font-size: 10px !important; color: var(--ink-faint) !important; }
 
 .razon__propia { margin-top: 18px; padding: 14px 16px; font-size: 14px; line-height: 1.45; color: var(--ink); }

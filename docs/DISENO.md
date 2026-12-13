@@ -261,3 +261,10 @@ En los indicadores, el ícono va en un chip de color suave con el trazo en el to
 
 ### 7.10 Medallas
 Círculo con degradé de su categoría (tiempo: salvia; Ex/No fumador: oro; ahorro: durazno; primer paso: lila), brillo arriba a la izquierda, aro blanco fino e ícono de Lucide blanco. Bloqueada: gris con candado y aro punteado. Al ganarla entra girando (sin animación con movimiento reducido). La imagen para compartir (§7.9) pasó a 1080 × 1350 con la medalla arriba.
+
+### Accesibilidad (paso 15, revisado con axe-core a 360 px, tema claro y oscuro)
+- Contraste AA en todo el texto: `--ink-soft` #56655E y `--ink-faint` #5B6862 (claro), `--ink-faint` #7F9994 (oscuro). Texto en salvia: `--sage-texto`; botones con texto blanco: `--sage-boton` (#4A7660). "Borrar todo" en #9A563D.
+- Todo lo que se toca mide al menos 44 px de alto (el avatar, 36 px visibles con área de 44 px).
+- Los campos sin borde muestran el foco en su contenedor. `:focus-visible` con contorno salvia.
+- Con movimiento reducido no queda ninguna animación infinita (orbe, latidos, burbujas, placas del contador).
+- Nada se desborda a 360 px de ancho.

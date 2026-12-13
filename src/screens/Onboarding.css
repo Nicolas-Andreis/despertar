@@ -37,7 +37,7 @@
 .onboarding__campo label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-soft); }
 .onboarding__campo input {
   width: 100%;
-  min-height: 40px;
+  min-height: 44px;
   margin-top: 2px;
   border: 0;
   background: none;

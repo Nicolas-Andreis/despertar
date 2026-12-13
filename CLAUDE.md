@@ -85,7 +85,7 @@ Después se completa el resto.
 14b. ✅ **Guía para dejar**: Calma en el dock (sin botones grandes en Inicio), próxima meta, "Hoy no fumo", guía "Hoy" con días difíciles, horas difíciles y "ni una pitada" (FUNCIONAMIENTO.md §16).
 14c. ✅ **Calma y logros**: Calma sin registrar ganas (con tema claro y consejo por momento), medallas (Ex fumador 6 meses, No fumador 1 año), imagen nueva para compartir (FUNCIONAMIENTO.md §17).
 14d. ✅ **Inicio limpio**: contador, etapa (con la guía plegada), cuatro números y próximo beneficio plegado (FUNCIONAMIENTO.md §16).
-15. **Pulido**: `prefers-reduced-motion`, accesibilidad (contraste AA, áreas táctiles 44px), probar en 360px de ancho.
+15. ✅ **Pulido**: `prefers-reduced-motion`, accesibilidad (contraste AA, áreas táctiles 44px), probar en 360px de ancho.
 
 ## Reglas importantes
 - **Privacidad: la app no manda ningún dato a internet.** Nada de `fetch` a servidores, analytics, telemetría, servicios de errores (Sentry, etc.), CDNs ni fuentes externas: todo se sirve desde el propio origen.

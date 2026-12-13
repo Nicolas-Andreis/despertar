@@ -16,7 +16,7 @@
 @keyframes hoja-fondo { from { opacity: 0; } }
 .hoja__arriba { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
 .hoja__arriba b { font-size: 16px; font-weight: 600; color: var(--ink); }
-.hoja__cerrar { min-height: 40px; padding: 0 6px; font-size: 14px; font-weight: 600; color: var(--sage-deep); }
+.hoja__cerrar { min-height: 44px; padding: 0 6px; font-size: 14px; font-weight: 600; color: var(--sage-deep); }
 .hoja__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .hoja__opcion {
   width: 100%; min-height: 48px;
@@ -31,10 +31,11 @@
 .hoja__campo { margin-top: 12px; padding: 10px 14px; border-radius: var(--r-tile); background: var(--glass); border: 1px solid var(--glass-line); }
 .hoja__campo--error { border-color: var(--clay); }
 .hoja__campo label { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
-.hoja__fila { display: flex; align-items: center; gap: 8px; }
-.hoja__fila input { flex: 1; min-width: 0; min-height: 40px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); outline: none; }
+.hoja__fila { display: flex; align-items: center; gap: 8px; border-bottom: 1.5px solid transparent; }
+.hoja__fila:focus-within { border-bottom-color: var(--sage); }
+.hoja__fila input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); outline: none; }
 .hoja__boton {
-  min-height: 40px; padding: 0 14px; flex: none;
+  min-height: 44px; padding: 0 14px; flex: none;
   border-radius: var(--r-pill);
   font-size: 13px; font-weight: 600;
   color: var(--sage-deep); background: rgba(94, 140, 115, .16);

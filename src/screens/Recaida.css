@@ -107,8 +107,10 @@
 .recaida__enlace { min-height: 44px; font-size: 13px; color: var(--ink-soft); }
 .recaida__hora { padding: 10px 14px; border-radius: var(--r-tile); }
 .recaida__hora label { display: block; font-size: 12px; font-weight: 500; color: var(--ink-soft); }
-.recaida__hora input { width: 100%; min-height: 40px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--ink); outline: none; }
+.recaida__hora input { width: 100%; min-height: 44px; border: 0; background: none; font: inherit; font-size: 17px; font-weight: 600; color: var(--ink); outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .recaida__mantener--on .recaida__mantener-relleno { transition: none; width: 100%; opacity: .6; }
 }
+
+.recaida__hora:focus-within { outline: 2px solid var(--sage); outline-offset: 2px; }

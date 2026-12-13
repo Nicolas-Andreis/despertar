@@ -4,9 +4,11 @@
   /* Base (tema claro, "amanecer") */
   --bg: #F5F2EC;
   --ink: #22302B;
-  --ink-soft: #66756D;
-  --ink-faint: #9AA79F;
+  --ink-soft: #56655E;
+  --ink-faint: #5B6862;
   --sage: #5E8C73;
+  --sage-texto: #4A7660;  /* salvia para texto (AA) */
+  --sage-boton: #4A7660;  /* fondo con texto blanco (AA) */
   --sage-deep: #2F5543;
   --sage-light: #A9CBB6;
   --sky: #86B4C9;
@@ -54,8 +56,10 @@
   --bg: var(--night);
   --ink: var(--night-ink);
   --ink-soft: var(--night-ink-soft);
-  --ink-faint: #6F8A85;
+  --ink-faint: #7F9994;
   --sage-deep: #A9CBB6;
+  --sage-texto: #A9CBB6;
+  --clay-texto: #E3A58E;
   --glass: var(--night-glass);
   --glass-line: var(--night-glass-line);
   --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);
@@ -71,8 +75,10 @@
     --bg: var(--night);
     --ink: var(--night-ink);
     --ink-soft: var(--night-ink-soft);
-    --ink-faint: #6F8A85;
+    --ink-faint: #7F9994;
     --sage-deep: #A9CBB6;
+    --sage-texto: #A9CBB6;
+    --clay-texto: #E3A58E;
     --glass: var(--night-glass);
     --glass-line: var(--night-glass-line);
     --glass-shadow: 0 10px 30px -12px rgba(0, 0, 0, .5);

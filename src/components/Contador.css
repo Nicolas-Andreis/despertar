@@ -69,4 +69,4 @@
   .placa__baja { animation: none; }
 }
 
-.contador__unidad { margin-top: 10px; font-size: 15px; color: var(--sage); }
+.contador__unidad { margin-top: 10px; font-size: 15px; color: var(--sage-texto); }

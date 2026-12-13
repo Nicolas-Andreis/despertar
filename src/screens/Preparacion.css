@@ -36,7 +36,7 @@
 .preparacion__fila { display: flex; align-items: center; gap: 8px; }
 .preparacion__fila input { font-size: 15px; font-weight: 500; }
 .preparacion__agregar {
-  min-height: 40px; padding: 0 14px; flex: none;
+  min-height: 44px; padding: 0 14px; flex: none;
   border-radius: var(--r-pill);
   font-size: 13px; font-weight: 600;
   color: var(--sage-deep);
@@ -70,3 +70,4 @@
 .preparacion__idea::before { content: '+ '; font-weight: 700; }
 
 .preparacion__nota { margin-top: 14px; }
+.preparacion__plan:focus-within { border-color: var(--sage); }

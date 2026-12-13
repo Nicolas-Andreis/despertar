@@ -34,7 +34,7 @@
 .mapa__tramo--actual { border-color: rgba(94, 140, 115, .45); background: rgba(94, 140, 115, .13); }
 .mapa__tramo--pasado { opacity: .62; }
 .mapa__aca { font-size: 12px; padding: 2px 8px; border-radius: 10px; color: var(--sage-deep); background: rgba(94, 140, 115, .22); }
-.mapa__pasado { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--sage); }
+.mapa__pasado { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--sage-texto); }
 .mapa__fuente { margin-top: 12px; }
 
 

@@ -17,7 +17,7 @@
 .cuerpo__chips::-webkit-scrollbar { display: none; }
 .cuerpo__chip {
   flex: none;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: var(--r-pill);
   font-size: 13px; font-weight: 500;
@@ -26,7 +26,7 @@
   border: 1px solid var(--glass-line);
   white-space: nowrap;
 }
-.cuerpo__chip--on { color: #fff; background: var(--sage); border-color: var(--sage); }
+.cuerpo__chip--on { color: #fff; background: var(--sage-boton); border-color: var(--sage); }
 
 .cuerpo__nota { margin-top: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: var(--ink); }
 
@@ -44,7 +44,7 @@
   display: flex; align-items: center; justify-content: center;
   border-radius: 50%;
   font-size: 9px; font-weight: 700; color: #fff;
-  background: var(--sage);
+  background: var(--sage-boton);
   border: 3px solid var(--bg);
 }
 .cuerpo__item--futuro .cuerpo__nodo { background: #E2DED5; }
