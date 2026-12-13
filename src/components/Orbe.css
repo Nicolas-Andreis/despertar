@@ -46,3 +46,9 @@
   .orbe__bola { animation: none; transform: scale(.85); }
   .orbe__onda { display: none; }
 }
+
+/* Antes de empezar: quieto, con un latido muy suave que invita a tocar */
+.orbe--esperando .orbe__bola { animation: orbe-latido 3s ease-in-out infinite; transform: scale(.9); border: 0; font: inherit; cursor: pointer; }
+.orbe__bola--boton span { font-size: 15px; font-weight: 600; line-height: 1.25; }
+@keyframes orbe-latido { 50% { transform: scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .orbe--esperando .orbe__bola { animation: none; } }

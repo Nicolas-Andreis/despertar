@@ -346,7 +346,7 @@ Código: `src/lib/guia.js`, textos en `src/data/guia.js` (CONTENIDO.md §9), pan
 - **Ni una pitada** también aparece al final de la preparación (entorno) y en el apoyo después de un desliz.
 
 ### Calma (reemplaza el registro de "Tengo ganas", 13/12/2026)
-Calma abre directo en respirar (cronómetro de 5 min, orbe, carrusel, "Mi cabeza me está convenciendo"). **No guarda nada**: ni momento, ni intensidad, ni "Ya pasó". "Un consejo para este momento" son chips de momentos que solo cambian las tarjetas del carrusel (consejos + tu plan). Sigue el tema claro u oscuro. Inicio y Progreso ya no muestran ganas; las ganas viejas quedan en los datos pero no se usan.
+Calma abre con el orbe quieto y "Tocá para respirar"; al tocarlo (el orbe o el botón de abajo) arranca la respiración guiada (cronómetro de 5 min, orbe, carrusel, "Mi cabeza me está convenciendo"). **No guarda nada**: ni momento, ni intensidad, ni "Ya pasó". "Un consejo para este momento" son chips de momentos que solo cambian las tarjetas del carrusel (consejos + tu plan). Sigue el tema claro u oscuro. Inicio y Progreso ya no muestran ganas; las ganas viejas quedan en los datos pero no se usan.
 
 ## 17. Logros y medallas
 

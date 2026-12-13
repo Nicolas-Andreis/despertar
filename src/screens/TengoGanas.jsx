@@ -18,7 +18,7 @@ const ANCLA_CADA_MS = 8000;
 const T = TEXTOS.ganas;
 
 /**
- * Calma (FUNCIONAMIENTO.md §6). Abre directo en respirar y no guarda nada:
+ * Calma (FUNCIONAMIENTO.md §6). Espera a que toquen "Tocá para respirar" y no guarda nada:
  * ni el momento, ni la intensidad, ni si pasó (Nico, 13/12/2026: registrar las ganas daba culpa).
  * "Un consejo para este momento" cambia las tarjetas del carrusel según dónde estás.
  * @param {{
@@ -30,7 +30,7 @@ const T = TEXTOS.ganas;
 export default function TengoGanas({ datos, onCerrar, onListo }) {
   const [paso, setPaso] = useState(/** @type {'respirar' | 'mente'} */ ('respirar'));
   const [momento, setMomento] = useState(/** @type {string | null} */ (null));
-  const [inicioCrono, setInicioCrono] = useState(() => Date.now());
+  const [inicioCrono, setInicioCrono] = useState(/** @type {number | null} */ (null)); // arranca al tocar el orbe
   const [adelantar, setAdelantar] = useState(0);
   const [mente, setMente] = useState({ desde: 0, offset: 0 });
 
@@ -85,18 +85,19 @@ export default function TengoGanas({ datos, onCerrar, onListo }) {
   }
 
   // ---------- Respirar ----------
-  const pasado = ahora - inicioCrono;
+  const esperando = inicioCrono === null;
+  const pasado = esperando ? 0 : Math.max(0, ahora - inicioCrono);
   const terminado = pasado >= CRONO_MS;
-  const ola = Math.max(0, Math.floor(pasado / OLA_CADA_MS)) % GUIA_OLA.length;
+  const ola = Math.floor(pasado / OLA_CADA_MS) % GUIA_OLA.length;
 
   return (
     <Pantalla onCerrar={onCerrar} extra={<span className="ganas__barra-titulo">Calma</span>}>
-      <Orbe progreso={Math.max(0, pasado) / CRONO_MS} quieto={terminado} />
+      <Orbe progreso={pasado / CRONO_MS} quieto={terminado} onEmpezar={esperando ? () => setInicioCrono(Date.now()) : undefined} />
       <div className="ganas__crono" aria-label="Tiempo restante">
-        {formatoCrono(CRONO_MS - Math.max(0, pasado))}
+        {formatoCrono(CRONO_MS - pasado)}
       </div>
-      <p key={terminado ? 'fin' : ola} className={`ganas__guia${terminado ? ' ganas__guia--fin' : ''}`}>
-        {terminado ? T.comoEstas : GUIA_OLA[ola]}
+      <p key={esperando ? 'espera' : terminado ? 'fin' : ola} className={`ganas__guia${terminado ? ' ganas__guia--fin' : ''}`}>
+        {esperando ? 'Una respiración guiada de 5 minutos. Las ganas suben, llegan arriba y bajan solas.' : terminado ? T.comoEstas : GUIA_OLA[ola]}
       </p>
 
       <Carrusel key={momento ?? 'sin-momento'} tarjeta={tarjeta} adelantar={adelantar} />
@@ -127,6 +128,13 @@ export default function TengoGanas({ datos, onCerrar, onListo }) {
         </div>
       </section>
 
+      {esperando ? (
+        <div className="ganas__pie">
+          <button type="button" className="boton boton--aqua" onClick={() => setInicioCrono(Date.now())}>
+            Tocá para respirar
+          </button>
+        </div>
+      ) : (
       <div className="ganas__pie ganas__pie--dos">
         <button type="button" className="boton boton--aqua" onClick={onListo}>
           {T.yaPaso}
@@ -135,6 +143,7 @@ export default function TengoGanas({ datos, onCerrar, onListo }) {
           {T.sigueFuerte}
         </button>
       </div>
+      )}
     </Pantalla>
   );
 }
