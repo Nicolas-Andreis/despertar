@@ -39,15 +39,3 @@
   color: var(--sage-deep);
   background: rgba(94, 140, 115, .14);
 }
-
-/* "Calma": mismo tamaño que las pestañas, solo el ícono en un círculo suave */
-.dock__calma { color: var(--ink-soft, var(--ink-faint)); }
-.dock__calma-icono {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 20px;
-  border-radius: 10px;
-  color: var(--sage-deep);
-  background: rgba(94, 140, 115, .12);
-}

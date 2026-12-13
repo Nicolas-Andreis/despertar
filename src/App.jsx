@@ -107,11 +107,8 @@ export default function App() {
   if (pantalla === 'ganas') {
     return (
       <TengoGanas
-        datos={datos}
-        onCerrar={() => setPantalla(null)}
-        onListo={() => {
-          setMensaje(alAzar(TEXTOS.alVolver));
-          setPestana('inicio');
+        onCerrar={(respiro) => {
+          if (respiro) setMensaje(alAzar(TEXTOS.alVolver));
           setPantalla(null);
         }}
       />

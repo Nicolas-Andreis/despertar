@@ -113,3 +113,8 @@
 .boton--aqua { background: linear-gradient(135deg, #9BE3D9, var(--aqua)); color: #0E2A2A; box-shadow: 0 0 30px -6px rgba(127, 209, 199, .6); }
 .boton--contorno { border: 1px solid var(--g-borde); color: var(--g-ink); }
 .boton--lila { border-color: var(--g-lila); }
+
+/* Calma: solo X, orbe y contador */
+.ganas__contenido--calma { height: 100%; }
+.ganas__centro-calma { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding-bottom: 60px; }
+.ganas__crono--grande { font-size: 40px; }

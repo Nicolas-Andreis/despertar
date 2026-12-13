@@ -52,3 +52,10 @@
 .orbe__bola--boton span { font-size: 15px; font-weight: 600; line-height: 1.25; }
 @keyframes orbe-latido { 50% { transform: scale(.95); } }
 @media (prefers-reduced-motion: reduce) { .orbe--esperando .orbe__bola { animation: none; } }
+
+/* Calma: orbe grande en el medio de la pantalla */
+.orbe--grande { width: min(80vw, 320px); height: min(80vw, 320px); margin: 0 auto; }
+.orbe--grande .orbe__onda { inset: 40px; }
+.orbe--grande .orbe__bola { inset: 54px; }
+.orbe--grande .orbe__bola span { font-size: 22px; }
+.orbe--grande .orbe__bola--boton span { font-size: 20px; }

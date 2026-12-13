@@ -100,7 +100,7 @@ Para cuidar la legibilidad:
 `prefers-reduced-motion`: aurora quieta, sin halos ni partículas; el orbe cambia solo con texto y el anillo.
 
 ## 6. Navegación
-Dock flotante: **Inicio · Cuerpo · Calma · Razones · Progreso**. "Calma" (ícono de ola en un círculo suave, mismo tamaño que las pestañas) abre la ayuda para las ganas. No hay botones grandes de "Tengo ganas" ni "Fumé" en Inicio: ver un llamado a fumar todo el día despierta ganas (Betts y otros, 2021). "Registrar un cigarrillo" es un enlace de texto al final de Progreso y en Ajustes.
+Dock flotante: **Inicio · Cuerpo · Calma · Razones · Progreso**. "Calma" (ícono de viento, igual que las otras pestañas) abre la ayuda para las ganas. No hay botones grandes de "Tengo ganas" ni "Fumé" en Inicio: ver un llamado a fumar todo el día despierta ganas (Betts y otros, 2021). "Registrar un cigarrillo" es un enlace de texto al final de Progreso y en Ajustes.
 Ajustes se abre desde el avatar arriba a la derecha de Inicio (la inicial del nombre, o un ícono de persona si no cargó nombre).
 Calma ("Tengo ganas") y la recaída se abren a pantalla completa, sin dock.
 

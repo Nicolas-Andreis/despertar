@@ -33,7 +33,7 @@ export default function Dock({ activa, onCambiar, onCalma }) {
       <Glass as="nav" className="dock" aria-label="Secciones">
         {PESTANAS.slice(0, 2).map(boton)}
         <button type="button" className="dock__item dock__calma" onClick={onCalma}>
-          <span className="dock__calma-icono"><Simbolo nombre="waves" tamano={20} /></span>
+          <Simbolo nombre="wind" tamano={20} grosor={1.8} />
           <span>Calma</span>
         </button>
         {PESTANAS.slice(2).map(boton)}
