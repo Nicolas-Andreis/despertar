@@ -17,7 +17,7 @@ Si algo de estos documentos se contradice, preguntá antes de decidir.
 - **CSS plano con variables** (un `tokens.css` con los colores de DISENO.md). Sin Tailwind, sin librerías de UI.
 - **vite-plugin-pwa** para manifest + service worker (offline completo).
 - Fuente **Poppins** vía `@fontsource/poppins`, solo subset latin y pesos 300, 400, 500, 600 y 700 (~40 KB en total).
-  **Ojo:** Poppins no tiene números de ancho fijo (el "1" es mucho más angosto). En el contador, cada dígito va en su propia caja de ancho fijo (`<Digito>` con `display:inline-block; width:.62em; text-align:center`) para que no "baile".
+  **Ojo:** Poppins no tiene números de ancho fijo (el "1" es mucho más angosto). En el contador, cada dígito va en su propia placa de ancho fijo (`<Placa>` dentro de `Contador.jsx`, tablero tipo aeropuerto) para que no "baile".
 - Sin librerías de fechas: usar `Date` e `Intl`. Sin librerías de gráficos: barras en CSS.
 - Sin router externo: estado simple de pestaña activa + pantallas a pantalla completa.
 - Tests: **Vitest** para la lógica pura (`src/lib`).
@@ -41,7 +41,8 @@ src/
     eventos.js      ← qué evento mostrar y cuándo
   hooks/useAhora.js (tick cada 1 s, pausa con la pestaña oculta), useDatos.js
   screens/Onboarding, Inicio, TengoGanas, Cuerpo, Razones, RazonDetalle, Progreso, Recaida, Ajustes
-  components/Aurora, Glass, Dock, BarraEtapa, BarraSegmentada, Contador, Digito, Tile, LineaTiempo, Orbe, Chips
+  icons/index.jsx (Simbolo + qué ícono lleva cada cosa), icons/simbolos.js (generado con scripts/iconos.py)
+  components/Aurora, Glass, Dock, BarraEtapa, BarraSegmentada, Contador, Tile, Hoja, Compartir, Festejo, LineaTiempo, Orbe, Chips
   icons/ (solo los SVG que se usan)
 ```
 
@@ -80,7 +81,8 @@ Después se completa el resto.
 11b. ✅ **Mis razones** (lista con barra segmentada y "Ahora: …" por razón + pantalla de detalle con todas las fases).
 12. ✅ **Progreso** (mejor racha, intentos, etapas completadas, ganas por disparador, ganas por semana con su intensidad, números de por vida, botón "Contale a alguien").
 13. ✅ **Ajustes** (se abre desde el avatar de Inicio; datos, actualizar precio con historial, razones, mis planes, eventos, tema, exportar/importar/borrar, acerca de con fuentes y aviso).
-14. **Festejos** de etapa al abrir la app (usar `hitosVistos` para no repetir), con el botón "Contale a alguien" que comparte una **imagen** del logro (FUNCIONAMIENTO.md §15, DISENO.md §7.9).
+14. ✅ **Festejos** de etapa al abrir la app (usar `hitosVistos` para no repetir), con el botón "Contale a alguien" que comparte una **imagen** del logro (FUNCIONAMIENTO.md §15, DISENO.md §7.9).
+14b. ✅ **Guía para dejar**: Calma en el dock (sin botones grandes en Inicio), próxima meta, "Hoy no fumo", guía "Hoy" con días difíciles, horas difíciles y "ni una pitada" (FUNCIONAMIENTO.md §16).
 15. **Pulido**: `prefers-reduced-motion`, accesibilidad (contraste AA, áreas táctiles 44px), probar en 360px de ancho.
 
 ## Reglas importantes

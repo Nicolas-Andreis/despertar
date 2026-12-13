@@ -15,6 +15,7 @@ import { detalleRazon, listaRazones } from '../lib/razones.js';
 import { formatoDuracion, formatoEn, msDesde } from '../lib/tiempo.js';
 import { formatoPlata } from '../lib/formato.js';
 import './Razones.css';
+import { Simbolo, simboloRazon } from '../icons/index.jsx';
 
 /**
  * Mis razones (DISENO.md §7.5 y §7.5b, FUNCIONAMIENTO.md §8).
@@ -137,7 +138,7 @@ function Tarjeta({ razon, datos, ahora, onAbrir, onAcciones }) {
       {...handlers}
     >
       <span className="razones__fila">
-        <span className="razones__emoji" aria-hidden="true">{razon.emoji}</span>
+        <span className="razones__emoji"><Simbolo nombre={simboloRazon(razon.id)} tamano={18} /></span>
         <b>{razon.texto}</b>
         {estado && <em>{Math.floor(estado.porcentaje * 100)}%</em>}
       </span>
@@ -168,7 +169,7 @@ function Detalle({ razon, datos, ahora, onVolver, onAcciones }) {
       </button>
 
       <div className="razon__arriba">
-        <span className="razon__emoji" aria-hidden="true">{razon.emoji}</span>
+        <span className="razon__emoji"><Simbolo nombre={simboloRazon(razon.id)} tamano={26} grosor={1.6} /></span>
         <h1 className="razon__titulo">{razon.texto}</h1>
         {d && <p className="razon__pct">{Math.floor(d.porcentaje * 100)}%</p>}
       </div>
@@ -268,7 +269,7 @@ function Agregar({ razones, onAgregar }) {
           {faltan.map((s) => (
             <li key={s.id}>
               <button type="button" className="hoja__opcion" onClick={() => onAgregar(alternarRazon(razones, s))}>
-                <span aria-hidden="true">{s.emoji}</span>
+                <Simbolo nombre={simboloRazon(s.id)} tamano={18} />
                 <span>{s.texto}</span>
                 <span className="hoja__mas" aria-hidden="true">+</span>
               </button>
@@ -318,7 +319,7 @@ function Acciones({ razon, razones, onGuardar, onQuitar }) {
   return (
     <>
       <p className="hoja__razon">
-        <span aria-hidden="true">{razon.emoji}</span> {razon.texto}
+        <Simbolo nombre={simboloRazon(razon.id)} tamano={16} className="simbolo-en-linea" /> {razon.texto}
       </p>
       {propia && (
         <div className={`hoja__campo${error ? ' hoja__campo--error' : ''}`}>

@@ -1,4 +1,5 @@
 // Íconos de línea estilo Lucide (trazo 1,8, puntas redondeadas). Solo los que se usan.
+import { SIMBOLOS } from './simbolos.js';
 
 /** @param {{ children: React.ReactNode }} props */
 function Icono({ children }) {
@@ -37,3 +38,44 @@ export const IconoRazones = () => (
 export const IconoProgreso = () => (
   <Icono><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></Icono>
 );
+
+/**
+ * Ícono de línea por nombre (de `simbolos.js`). Mismo estilo que los del dock.
+ * @param {{ nombre: string, tamano?: number, grosor?: number, className?: string }} props
+ */
+export function Simbolo({ nombre, tamano = 20, grosor = 1.8, className }) {
+  const partes = SIMBOLOS[nombre] ?? SIMBOLOS.sparkles;
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width={tamano}
+      height={tamano}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={grosor}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {partes.map(([Etiqueta, attrs], i) => (
+        <Etiqueta key={i} {...attrs} />
+      ))}
+    </svg>
+  );
+}
+
+/** Qué ícono lleva cada momento, razón y tema (los emojis quedan solo en CONTENIDO.md). */
+export const SIMBOLO_MOMENTO = {
+  aburrido: 'meh', comida: 'utensils', manana: 'sunrise', trabajo: 'briefcase', irritado: 'frown',
+  cafe: 'coffee', alcohol: 'wine', social: 'users', estres: 'activity', otro: 'ellipsis',
+};
+export const SIMBOLO_RAZON = {
+  r1: 'target', r2: 'waves', r3: 'heart-pulse', r4: 'piggy-bank', r5: 'flower-2', r6: 'battery-charging', r7: 'leaf', r8: 'hourglass',
+};
+export const SIMBOLO_TEMA = {
+  piel: 'sparkles', resistencia: 'footprints', boca: 'smile', sentidos: 'wind', sueno: 'moon', sexual: 'flame', mente: 'brain',
+};
+
+/** Ícono de una razón (las propias llevan destellos). @param {string} id */
+export const simboloRazon = (id) => SIMBOLO_RAZON[id] ?? 'sparkles';

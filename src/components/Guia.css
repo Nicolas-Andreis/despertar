@@ -1,0 +1,76 @@
+/* Próxima meta (debajo del contador) */
+.meta { margin: 10px 2px 4px; }
+.meta__fila { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; color: var(--ink-soft); }
+.meta__texto { display: inline-flex; align-items: center; gap: 6px; }
+.meta__texto b { color: var(--ink); }
+.meta__icono { color: var(--sage); }
+.meta__falta { font-size: 13px; font-variant-numeric: tabular-nums; }
+.meta__barra { height: 6px; margin-top: 7px; border-radius: 3px; background: rgba(94, 140, 115, .16); overflow: hidden; }
+.meta__barra span { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--sage-light), var(--sage)); transition: width 1s ease; }
+.meta__cumplida { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--gold); }
+
+/* Hoy no fumo */
+.hoynofumo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-top: 14px; }
+.hoynofumo .chico { margin-top: 2px; }
+.hoynofumo__boton {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--sage-deep);
+  background: rgba(94, 140, 115, .14);
+  border: 1px solid rgba(94, 140, 115, .28);
+}
+.hoynofumo__hecho { display: flex; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: 13px; font-weight: 600; color: var(--sage-deep); }
+.hoynofumo__hecho span { font-weight: 500; color: var(--ink-soft); }
+
+/* Dificultad 1 a 5 */
+.nivel { display: inline-flex; gap: 4px; }
+.nivel__punto { width: 8px; height: 8px; border-radius: 50%; background: rgba(94, 140, 115, .18); }
+.nivel__punto--on { background: var(--sage); }
+.nivel__punto--on.nivel--4 { background: #C9A15E; }
+.nivel__punto--on.nivel--5 { background: #C98A5E; }
+
+/* Guía "Hoy" */
+.guia { padding: 16px 18px; margin-top: 14px; display: grid; gap: 6px; }
+.guia p { margin: 0; font-size: 14px; line-height: 1.45; }
+.guia__arriba { display: flex; justify-content: space-between; align-items: center; }
+.guia__titulo { font-size: 18px; }
+.guia__dias { font-weight: 500; font-size: 14px; color: var(--ink-soft); }
+.guia__seccion { margin-top: 6px !important; font-size: 12px !important; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+.guia__pasa, .guia__horas, .guia__pitada { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; }
+.guia__pasa svg, .guia__horas svg, .guia__pitada svg { flex: none; margin-top: 2px; }
+.guia__pasa { margin-top: 4px !important; background: rgba(214, 163, 92, .12); color: var(--ink); }
+.guia__pasa svg { color: var(--gold); }
+.guia__horas { margin-top: 6px !important; background: rgba(120, 160, 190, .12); }
+.guia__horas svg { color: #6F93B0; }
+.guia__pitada { margin-top: 6px !important; background: rgba(94, 140, 115, .12); }
+.guia__pitada svg { color: var(--sage); }
+.guia__pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+.guia__fuente { font-size: 12px; color: var(--ink-faint); }
+
+
+/* Mapa de los días difíciles (en la hoja) */
+.mapa__intro { margin: 0 0 12px; }
+.mapa ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mapa__tramo { padding: 12px 14px; border-radius: 16px; background: rgba(94, 140, 115, .07); border: 1px solid transparent; }
+.mapa__tramo p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; }
+.mapa__tramo b { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mapa__fila { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+.mapa__dias { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+.mapa__pasa { color: var(--ink-soft); }
+.mapa__tramo--actual { border-color: rgba(94, 140, 115, .45); background: rgba(94, 140, 115, .13); }
+.mapa__tramo--pasado { opacity: .62; }
+.mapa__aca { font-size: 12px; padding: 2px 8px; border-radius: 10px; color: var(--sage-deep); background: rgba(94, 140, 115, .22); }
+.mapa__pasado { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 600; color: var(--sage); }
+.mapa__fuente { margin-top: 12px; }
+
+
+/* Recuadro "Ni una pitada" */
+.pitada { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-top: 14px; text-align: left; }
+.pitada > svg { flex: none; margin-top: 2px; color: var(--sage); }
+.pitada b { font-size: 15px; }
+.pitada p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
+.pitada .pitada__fuente { font-size: 12px; color: var(--ink-faint); }

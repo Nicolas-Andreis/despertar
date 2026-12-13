@@ -1,4 +1,4 @@
-.inicio { padding-bottom: 236px; } /* lugar para el botón y el dock */
+.inicio { padding-bottom: 128px; } /* lugar para el dock */
 
 .inicio__arriba { display: flex; justify-content: space-between; align-items: center; }
 .inicio__fecha { font-size: 13px; font-weight: 600; color: var(--ink); }
@@ -24,49 +24,6 @@
   transition: opacity .8s ease;
 }
 .inicio__mensaje--ver { opacity: 1; }
-
-/* Botón fijo abajo, arriba del dock */
-.inicio__cta {
-  position: fixed;
-  left: 0; right: 0;
-  bottom: calc(84px + env(safe-area-inset-bottom));
-  z-index: 9;
-  max-width: var(--max-w);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
-}
-.inicio__boton {
-  position: relative;
-  width: 100%;
-  min-height: 58px;
-  border-radius: var(--r-pill);
-  font-size: 17px;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, #3C6B55, var(--sage-deep));
-  box-shadow: 0 14px 28px -10px rgba(47, 85, 67, .6), inset 0 1px 0 rgba(255, 255, 255, .25);
-}
-:root[data-tema="oscuro"] .inicio__boton { color: #0E1C1E; background: linear-gradient(135deg, #C4DECD, #A9CBB6); }
-@media (prefers-color-scheme: dark) {
-  :root[data-tema="auto"] .inicio__boton { color: #0E1C1E; background: linear-gradient(135deg, #C4DECD, #A9CBB6); }
-}
-
-/* Halo que late cada 4 s, como una respiración tranquila */
-.inicio__boton::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: var(--r-pill);
-  border: 2px solid rgba(94, 140, 115, .35);
-  animation: inicio-halo 4s ease-in-out infinite;
-}
-@keyframes inicio-halo {
-  0%, 100% { opacity: 0; transform: scale(.96); }
-  50% { opacity: 1; transform: scale(1.02); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .inicio__boton::before { animation: none; opacity: 0; }
-}
 
 /* Tarjeta para completar razones, plan y entorno (si se salteó) */
 .inicio__preparar {
@@ -156,21 +113,21 @@
 }
 @keyframes inicio-nodo { 50% { box-shadow: 0 0 0 10px rgba(134, 180, 201, .08); } }
 
-/* Enlace discreto para la recaída (texto, no botón grande) */
-.inicio__fume {
-  display: block;
-  margin: 6px auto 0;
-  min-height: 32px;
-  padding: 0 14px;
-  border-radius: var(--r-pill);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink-soft);
-  background: var(--glass-fallback);
-  border: 1px solid var(--glass-line);
-}
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .inicio__fume { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-}
 /* El avatar mide 36px pero se puede tocar en 44px */
 .inicio__avatar::after { content: ""; position: absolute; inset: -4px; }
+
+/* Hito chico: se completó una fase de una razón */
+.inicio__hito {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 12px; padding: 8px 6px 8px 14px;
+  border-color: rgba(214, 163, 92, .55);
+  background: linear-gradient(135deg, rgba(246, 217, 160, .45), rgba(255, 255, 255, .6));
+  animation: inicio-hito .6s ease both;
+}
+:root[data-tema="oscuro"] .inicio__hito { background: linear-gradient(135deg, rgba(214, 163, 92, .2), rgba(255, 255, 255, .05)); }
+@media (prefers-color-scheme: dark) { :root[data-tema="auto"] .inicio__hito { background: linear-gradient(135deg, rgba(214, 163, 92, .2), rgba(255, 255, 255, .05)); } }
+@keyframes inicio-hito { from { opacity: 0; transform: translateY(-6px); } }
+.inicio__hito-emoji { font-size: 22px; }
+.inicio__hito-texto { flex: 1; min-height: 44px; display: flex; flex-direction: column; justify-content: center; text-align: left; font: inherit; color: var(--ink); }
+.inicio__hito-texto b { font-size: 14px; font-weight: 600; }
+.inicio__hito-cerrar { width: 40px; height: 40px; flex: none; border-radius: 50%; font-size: 20px; color: var(--ink-soft); }

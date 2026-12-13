@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TEXTOS } from '../data/textos.js';
 import Glass from './Glass.jsx';
 import './Carrusel.css';
+import { Simbolo, simboloRazon } from '../icons/index.jsx';
 
 export const DURACION_TARJETA_MS = 12000;
 const PASO_MS = 100;
@@ -83,7 +84,7 @@ export default function Carrusel({ tarjeta: tarjetaEn, adelantar }) {
           {pausado && <span className="carrusel__pausa" aria-label="En pausa">❚❚</span>}
         </div>
         <p className="carrusel__texto" aria-live="polite">
-          {tarjeta.emoji && <span aria-hidden="true">{tarjeta.emoji} </span>}
+          {tarjeta.tipo === 'razon' && <Simbolo nombre={simboloRazon(tarjeta.id)} tamano={18} className="simbolo-en-linea" />}
           {tarjeta.texto}
         </p>
       </div>

@@ -33,7 +33,7 @@ const MOMENTOS_PLAN = MOMENTOS.filter((m) => m.id !== 'otro');
  *   onRazones: () => void,
  * }} props
  */
-export default function Ajustes({ datos, actualizar, onVolver, onRazones }) {
+export default function Ajustes({ datos, actualizar, onVolver, onRazones, onFume }) {
   // Al importar un respaldo, los formularios se vuelven a armar con los datos nuevos.
   const [version, setVersion] = useState(0);
   return (
@@ -57,6 +57,10 @@ export default function Ajustes({ datos, actualizar, onVolver, onRazones }) {
           </button>
           <Planes datos={datos} actualizar={actualizar} />
           <Eventos datos={datos} actualizar={actualizar} />
+          <button type="button" className="ajustes__fila ajustes__fila--boton" onClick={onFume}>
+            <span>Registrar un cigarrillo</span>
+            <span className="chico">›</span>
+          </button>
         </Seccion>
 
         <Apariencia datos={datos} actualizar={actualizar} />
@@ -266,7 +270,7 @@ function Planes({ datos, actualizar }) {
         <div className="ajustes__planes">
           <p className="chico">Qué vas a hacer cuando aparezcan las ganas en cada momento. Se guarda solo.</p>
           {MOMENTOS_PLAN.map((m) => (
-            <Campo key={m.id} id={`aj-plan-${m.id}`} etiqueta={`${m.emoji} ${m.etiqueta}`}>
+            <Campo key={m.id} id={`aj-plan-${m.id}`} etiqueta={m.etiqueta}>
               <textarea
                 id={`aj-plan-${m.id}`}
                 rows={2}

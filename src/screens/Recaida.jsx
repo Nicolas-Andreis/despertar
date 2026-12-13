@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Aurora from '../components/Aurora.jsx';
 import Glass from '../components/Glass.jsx';
+import { NiUnaPitada } from '../components/Guia.jsx';
 import { MOMENTOS } from '../data/momentos.js';
 import { MANTENER_MS, apoyoRecaida, duracionLarga, horaValida } from '../lib/recaida.js';
 import { isoLocal } from '../lib/tiempo.js';
 import './Recaida.css';
+import { Simbolo, SIMBOLO_MOMENTO, simboloRazon } from '../icons/index.jsx';
 
 /** Valor para <input type="datetime-local"> en hora del dispositivo. */
 const aInputFecha = (ms) => isoLocal(new Date(ms)).slice(0, 16);
@@ -56,7 +58,7 @@ export default function Recaida({ datos, onCancelar, onEmpezar }) {
                     setPaso('apoyo');
                   }}
                 >
-                  <span aria-hidden="true">{m.emoji}</span> {m.etiqueta}
+                  <Simbolo nombre={SIMBOLO_MOMENTO[m.id]} tamano={15} className="simbolo-en-linea" /> {m.etiqueta}
                 </button>
               ))}
             </div>
@@ -156,6 +158,8 @@ function Apoyo({ datos, disparador, ahora, otraHora, setOtraHora, onEmpezar }) {
         <p className="recaida__chico">Tu mejor racha: <b>{duracionLarga(a.mejorRacha)}</b>.</p>
       </Glass>
 
+      <NiUnaPitada desliz className="recaida__card" />
+
       <Glass className="recaida__card recaida__card--dorada">
         <p className="eyebrow recaida__eyebrow">En total, de por vida</p>
         <p>
@@ -170,7 +174,7 @@ function Apoyo({ datos, disparador, ahora, otraHora, setOtraHora, onEmpezar }) {
           <ul className="recaida__lista">
             {a.recuperando.map((r) => (
               <li key={r.id}>
-                <span aria-hidden="true">{r.emoji}</span> {r.texto}
+                <Simbolo nombre={simboloRazon(r.id)} tamano={15} className="simbolo-en-linea" /> {r.texto}
               </li>
             ))}
           </ul>

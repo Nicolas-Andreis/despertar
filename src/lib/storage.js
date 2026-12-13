@@ -29,6 +29,7 @@ export const DIAS_DETALLE_GANAS = 60;
  *   eventosChecks: Record<string, string[]>,
  *   onboardingHecho: boolean,
  *   preparacionVista: boolean,   // ya pasó (o salteó) razones, plan y entorno
+ *   compromisos: string[],       // días con "Hoy no fumo" ("2026-12-13")
  * }} Datos
  */
 
@@ -60,6 +61,7 @@ export function datosIniciales() {
     eventosChecks: {},
     onboardingHecho: false,
     preparacionVista: false,
+    compromisos: [],
   };
 }
 

@@ -1,24 +1,72 @@
+/* Tablero de aeropuerto (split-flap): placas oscuras que se dan vuelta al cambiar. */
 .contador { text-align: center; margin-top: 18px; }
 
-.contador__grande {
-  font-size: 80px;
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -.03em;
-  color: var(--sage-deep);
+.tablero {
+  --w: 33px; --h: 54px; --fs: 37px; --gap-col: 8px;
+  display: flex; justify-content: center; gap: var(--gap-col);
 }
-.digito { display: inline-block; width: .62em; text-align: center; }
-
-.contador__unidad { margin-top: 2px; font-size: 15px; color: var(--sage); }
-
-.contador__reloj { display: inline-flex; gap: 6px; margin-top: 10px; }
-.contador__reloj span {
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  padding: 5px 9px;
-  border-radius: 10px;
+.tablero[data-columnas="5"] { --w: 25px; --h: 42px; --fs: 28px; --gap-col: 6px; }
+.tablero[data-columnas="6"] { --w: 20px; --h: 36px; --fs: 23px; --gap-col: 5px; }
+@media (min-width: 420px) {
+  .tablero { --w: 37px; --h: 60px; --fs: 41px; }
+  .tablero[data-columnas="5"] { --w: 28px; --h: 46px; --fs: 31px; }
+  .tablero[data-columnas="6"] { --w: 23px; --h: 40px; --fs: 26px; }
+}
+.tablero__col {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 6px 6px 7px;
+  border-radius: 14px;
   background: var(--glass);
   border: 1px solid var(--glass-line);
-  color: var(--ink);
+  box-shadow: var(--glass-shadow);
 }
+.tablero[data-columnas="6"] .tablero__col { padding: 5px 4px 6px; border-radius: 12px; }
+.tablero__placas { display: flex; gap: 3px; }
+.tablero__etiqueta { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+
+.placa {
+  /* Tema claro: placas de la paleta (blanco cálido y salvia), no negras */
+  --placa: #E2EBE4; --placa-luz: #F4F8F3; --numero: var(--sage-deep);
+  position: relative;
+  width: var(--w); height: var(--h);
+  perspective: 260px;
+  font-size: var(--fs); font-weight: 500; font-variant-numeric: tabular-nums;
+  color: var(--numero);
+  border-radius: 7px;
+  box-shadow: 0 4px 10px -6px rgba(47, 85, 67, .45), inset 0 0 0 1px rgba(47, 85, 67, .08);
+}
+:root[data-tema="oscuro"] .placa { --placa: #2A4446; --placa-luz: #355456; --numero: #EEF6F3; }
+:root[data-tema="oscuro"] .placa::after { background: rgba(0, 0, 0, .45); }
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] .placa { --placa: #2A4446; --placa-luz: #355456; --numero: #EEF6F3; }
+  :root[data-tema="auto"] .placa::after { background: rgba(0, 0, 0, .45); }
+}
+
+/* Raya del medio, como en los carteles reales */
+.placa::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; z-index: 5;
+  height: 1px; transform: translateY(-.5px);
+  background: rgba(47, 85, 67, .22);
+}
+
+.placa__mitad {
+  position: absolute; left: 0; right: 0; height: 50%;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.placa__mitad span { display: block; height: var(--h); line-height: var(--h); text-align: center; }
+.placa__mitad--arriba { top: 0; border-radius: 7px 7px 0 0; background: linear-gradient(var(--placa-luz), var(--placa)); transform-origin: bottom; }
+.placa__mitad--abajo { bottom: 0; border-radius: 0 0 7px 7px; background: var(--placa); transform-origin: top; }
+.placa__mitad--abajo span { margin-top: calc(var(--h) / -2); }
+
+.placa__cae { z-index: 3; animation: placa-cae .28s ease-in both; }
+.placa__baja { z-index: 4; animation: placa-baja .28s ease-out .28s both; }
+@keyframes placa-cae { from { transform: rotateX(0); } to { transform: rotateX(-90deg); } }
+@keyframes placa-baja { from { transform: rotateX(90deg); } to { transform: rotateX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .placa__cae { display: none; }
+  .placa__baja { animation: none; }
+}
+
+.contador__unidad { margin-top: 10px; font-size: 15px; color: var(--sage); }

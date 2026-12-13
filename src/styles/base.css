@@ -74,6 +74,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: flex; align-items: center; justify-content: center;
   font-size: 16px;
 }
+.tile__icono--oro { color: #A9762F; background: rgba(214, 163, 92, .18); }
+.tile__icono--cielo { color: #3F7088; background: rgba(134, 180, 201, .22); }
+.tile__icono--salvia { color: var(--sage-deep); background: rgba(94, 140, 115, .16); }
+.tile__icono--agua { color: #2F7F76; background: rgba(127, 209, 199, .22); }
+:root[data-tema="oscuro"] .tile__icono--oro { color: var(--gold); }
+:root[data-tema="oscuro"] .tile__icono--cielo { color: var(--sky); }
+:root[data-tema="oscuro"] .tile__icono--agua { color: var(--aqua); }
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] .tile__icono--oro { color: var(--gold); }
+  :root[data-tema="auto"] .tile__icono--cielo { color: var(--sky); }
+  :root[data-tema="auto"] .tile__icono--agua { color: var(--aqua); }
+}
+
+/* Ícono de línea dentro de un texto (chips, listas) */
+.simbolo-en-linea { display: inline-block; vertical-align: -3px; margin-right: 4px; opacity: .85; }
 .tile__valor { font-size: 16px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 .tile__etiqueta { font-size: 11px; color: var(--ink-soft); }
 
@@ -84,3 +99,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :root[data-tema="oscuro"] .segmentos span { background: rgba(255, 255, 255, .1); }
 @media (prefers-color-scheme: dark) { :root[data-tema="auto"] .segmentos span { background: rgba(255, 255, 255, .1); } }
 .segmentos--dorada b { background: linear-gradient(90deg, #EBC78F, var(--gold)); }
+
+/* Íconos de línea en sus chips (antes eran emojis) */
+.razones__emoji, .razon__emoji, .inicio__razon-emoji, .preparacion__emoji, .inicio__check-emoji,
+.inicio__preparar-emoji, .progreso__contar-emoji, .inicio__hito-emoji {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--sage-deep);
+}
+.progreso__contar-emoji, .inicio__hito-emoji { color: #A9762F; }
+:root[data-tema="oscuro"] .progreso__contar-emoji, :root[data-tema="oscuro"] .inicio__hito-emoji { color: var(--gold); }
+@media (prefers-color-scheme: dark) {
+  :root[data-tema="auto"] .progreso__contar-emoji, :root[data-tema="auto"] .inicio__hito-emoji { color: var(--gold); }
+}
+
+/* Enlace de texto discreto (acciones secundarias) */
+.enlace { min-height: 44px; padding: 0 2px; font-size: 14px; font-weight: 600; color: var(--sage-deep); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(94, 140, 115, .4); background: none; border: 0; }

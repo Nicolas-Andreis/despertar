@@ -30,7 +30,7 @@ Hasta que el onboarding mínimo esté completo (`onboardingHecho: true`) la app 
 ## 2. Contador
 
 - Cuenta el tiempo desde `fechaInicio` del intento actual.
-- Lo grande es la unidad mayor que no es cero: minutos (primera hora), horas (primer día), días (después). Debajo, el resto en chips (DISENO.md §7.2). Se actualiza cada segundo.
+- Tablero tipo aeropuerto con días, horas, minutos y segundos; desde el mes se agregan los meses y desde el año, los años (1 mes = 30 días, 1 año = 365 días, igual que las etapas). Ver DISENO.md §7.2. Se actualiza cada segundo.
 - Se calcula siempre como `Date.now() - fechaInicio`. **Nunca** se guarda un contador
   que se incremente (así no se desincroniza si la app estuvo cerrada).
 - Las fechas se guardan en ISO con zona (`2026-03-01T08:00:00-03:00`).
@@ -230,6 +230,15 @@ Una app web **sin servidor** no puede mandar notificaciones confiables con la ap
 Para mantenerla liviana y sin servidor:
 - **No hay notificaciones push** en la v1.
 - Los hitos logrados se **festejan al abrir la app** ("¡Mientras no estabas completaste la primera semana!").
+  - **Etapas**: pantalla completa de festejo una sola vez (también si se completa con la app abierta).
+    Si se completaron varias mientras la app estaba cerrada, se festeja solo la última y se marcan todas.
+    Muestra el mensaje de la etapa (CONTENIDO.md §4), "Lo que viene" con el texto de la etapa siguiente (§6),
+    "Contale a alguien" y "Seguir" (al tocarlo se guarda como visto).
+  - **Fases de las razones**: tarjeta dorada chica arriba en Inicio ("Completaste la fase 2" o "Completaste 3 fases de tus razones");
+    "Ver" abre la razón, × la cierra.
+  - Se guardan en `hitosVistos` atados al intento: `etapa-2@{inicio}` y `razon-r3-fase-2@{inicio}`
+    (`{inicio}` = milisegundos del inicio del intento en base 36). Después de una recaída se vuelven a festejar,
+    y las marcas de intentos anteriores se borran solas.
 - Se puede evaluar en una v2 (requeriría un servidor de push).
 
 ---
@@ -260,7 +269,7 @@ Todo en **un solo key de `localStorage`**: `despertar:v1`, JSON con versión de 
     { "t": "2026-12-11T15:02:00-03:00", "d": "cafe", "i0": 4, "i1": 2 }
   ],
   "ganasResumen": { "2026-10": { "total": 42, "cafe": 20, "estres": 22 } },
-  "hitosVistos": ["etapa-1", "beneficio-48h"],
+  "hitosVistos": ["entorno-cerrado", "etapa-1@mxab9qpm", "razon-r5-fase-1@mxab9qpm"],
   "planes": { "comida": "Me levanto y me lavo los dientes." },
   "entorno": ["cigarrillos", "encendedores"],
   "eventos": [{ "id": "e1", "nombre": "Cumple de Juan", "fecha": "2027-03-14" }],
@@ -326,3 +335,13 @@ Botón **"Contale a alguien"** en el festejo de etapa y en Progreso.
 - Antes de compartir se ve una vista previa con las opciones (dos casillas: "Mostrar la plata ahorrada", "Mostrar los no fumados", las dos destildadas).
 - Si el navegador no puede compartir archivos: descarga la imagen (`despertar-logro.png`) y muestra "Guardada. Mandala desde WhatsApp."
 - No pasa nada por internet: la imagen se arma y se comparte desde el teléfono.
+
+## 16. Guía "Hoy", próxima meta y "Hoy no fumo"
+
+Código: `src/lib/guia.js`, textos en `src/data/guia.js` (CONTENIDO.md §9), pantalla en `src/components/Guia.jsx`.
+
+- **Próxima meta** (debajo del contador): 24 h, 48 h, 72 h, 5 días, 1 semana, 10 días, 2 y 3 semanas, 1, 2, 3 y 6 meses, 1 año y después año a año. Barra desde la meta anterior y "faltan …". Durante 6 h después de cumplir una meta se ve "Cumpliste …".
+- **Hoy no fumo**: un toque por día. Se guarda el día local en `compromisos` ("2026-12-13", hasta 400). La racha cuenta días seguidos desde el inicio del intento actual; si hoy todavía no se tocó, cuenta hasta ayer.
+- **Guía "Hoy"**: día N, tramo de dificultad (1 a 5 puntitos), qué podés sentir, "No es para siempre: …", un consejo que cambia cada día y, los primeros 14 días, "Ni una pitada". "Ver los días difíciles" abre una hoja con todos los tramos, marcando "Estás acá" y los superados.
+- **Tus horas difíciles**: con 3 o más ganas en los últimos 30 días, la franja del día con más ganas (madrugada, mañana, tarde, noche, según la hora local guardada en `t`) y el momento más repetido (si se repite 2 veces o más y no es "otro"), con su plan si lo tiene. Todo se calcula en el teléfono.
+- **Ni una pitada** también aparece al final de la preparación (entorno) y en el apoyo después de un desliz.

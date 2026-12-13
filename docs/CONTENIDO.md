@@ -297,7 +297,7 @@ Rotar: "Una menos." · "Ganaste esta." · "Cada vez más fuerte." · "Bien ahí.
 
 ### Mi plan para cada momento
 - Título en el onboarding: "¿Qué vas a hacer cuando aparezcan?"
-- Subtítulo: "Un plan corto para cada momento. Lo vas a ver primero cuando toques Tengo ganas."
+- Subtítulo: "Un plan corto para cada momento. Lo vas a ver primero cuando toques Calma."
 - Ejemplo (placeholder): "Cuando termino de comer, me levanto y me lavo los dientes."
 - Etiqueta en el carrusel: "TU PLAN"
 
@@ -444,6 +444,29 @@ Checklist (igual para todos los eventos):
 | agua | Voy a intercalar un vaso sin alcohol entre cada trago. |
 | manos | Llevo algo para las manos o la boca (chicle, caramelos, agua). |
 | salida | Sé adónde ir si se juntan a fumar. |
-| app | Si aparecen ganas, abro "Tengo ganas" (en el baño también sirve). |
+| app | Si aparecen ganas, abro "Calma" (en el baño también sirve). |
 
 Fuente: NSW Health — Getting ready to quit smoking (alcohol, intercalar tragos, planear situaciones sociales): https://www.health.nsw.gov.au/tobacco/Pages/getting-ready-to-quit-smoking.aspx
+
+---
+
+## 9. Guía "Hoy": días difíciles y ni una pitada
+
+Cada tramo dice qué se puede sentir y aclara que **no es para siempre**. Los textos exactos están en `src/data/guia.js`.
+
+| Tramo | Dificultad | Qué podés sentir | Cuándo afloja | Fuente |
+|---|---|---|---|---|
+| Días 1 a 3 | 5 de 5 | Ganas fuertes y seguidas, irritabilidad, ansiedad, cansancio, algo de mareo. | Las ganas fuertes y seguidas suelen durar 2 o 3 días. Cada gana dura pocos minutos. | NHS; Manual MSD |
+| Días 4 a 7 | 4 de 5 | La primera semana sigue siendo la más intensa. Cuesta dormir, irritabilidad. | Dormir mal suele durar alrededor de una semana. | NHS; Manual MSD; Drugs.com |
+| Semana 2 | 3 de 5 | Ganas más espaciadas, ánimo bajo, más hambre, estómago lento. | El ánimo bajo suele durar 1 o 2 semanas. | Manual MSD; NHS |
+| Semanas 3 y 4 | 2 de 5 | Ganas puntuales en situaciones, cuesta concentrarse. | En promedio la abstinencia dura de 3 a 4 semanas. | NHS; Manual MSD |
+| Meses 2 y 3 | 1 de 5 | Ganas raras pero de sorpresa, el hambre puede seguir. | Cada vez menos seguido y con menos fuerza. | Quit (Australia); Manual MSD |
+| Desde el mes 3 | 1 de 5 | Ganas raras; el "por uno no pasa nada" es la adicción hablando. | — | NCSCT |
+
+**Ni una pitada:** "Desde que dejás, ni una sola pitada. Fumar aunque sea un poco en las primeras semanas es lo que más hace volver a fumar. No es para siempre: es para que la abstinencia termine de pasar."
+Después de un desliz: "Un desliz no borra lo que lograste. Desde ahora, ni una sola pitada: es lo que más ayuda a que este intento dure."
+
+**Fuentes:**
+- NHS, síntomas de abstinencia ("más fuertes la primera semana, sobre todo los primeros 3 días"; en promedio 3 a 4 semanas): https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/managing-nicotine-withdrawal-symptoms
+- Manual MSD, tabla de síntomas de abstinencia y su duración: https://msdmanuals.com/home/multimedia/table/symptoms-of-nicotine-withdrawal
+- NCSCT, regla de "ni una pitada": https://www.ncsct.co.uk/publications/not_a_puff_rule

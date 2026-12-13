@@ -11,6 +11,7 @@ import { useAhora } from '../hooks/useAhora.js';
 import { crearCarrusel } from '../lib/carrusel.js';
 import { formatoCrono, textoIntensidad, ultimoMomento } from '../lib/ganas.js';
 import './TengoGanas.css';
+import { Simbolo, SIMBOLO_MOMENTO } from '../icons/index.jsx';
 
 const CRONO_MS = 5 * 60 * 1000;
 const OLA_CADA_MS = 10000;
@@ -90,7 +91,7 @@ export default function TengoGanas({ datos, onCerrar, onYaPaso }) {
             aria-expanded={verOtros}
             onClick={() => setVerOtros((v) => !v)}
           >
-            <span className="ganas__emoji" aria-hidden="true">＋</span>
+            <Simbolo nombre="plus" tamano={24} grosor={1.6} className="ganas__emoji" />
             Otro momento
           </button>
         </div>
@@ -104,7 +105,7 @@ export default function TengoGanas({ datos, onCerrar, onYaPaso }) {
                 className={`ganas__chip${tocado === m.id ? ' ganas__chip--on' : ''}${ultimo === m.id ? ' ganas__chip--ultimo' : ''}`}
                 onClick={() => elegir(m.id)}
               >
-                {m.emoji !== '·' && <span aria-hidden="true">{m.emoji} </span>}
+                <Simbolo nombre={SIMBOLO_MOMENTO[m.id]} tamano={16} className="simbolo-en-linea" />
                 {m.etiqueta}
               </button>
             ))}
@@ -159,7 +160,7 @@ export default function TengoGanas({ datos, onCerrar, onYaPaso }) {
     return (
       <Pantalla>
         <div className="ganas__centro">
-          <div className="ganas__ola" aria-hidden="true">🌊</div>
+          <div className="ganas__ola"><Simbolo nombre="waves" tamano={40} grosor={1.4} /></div>
           <h1 className="ganas__titulo">
             ¿Y <em>ahora?</em>
           </h1>
@@ -195,7 +196,7 @@ export default function TengoGanas({ datos, onCerrar, onYaPaso }) {
     <Pantalla onCerrar={onCerrar}
       extra={
         <button type="button" className="ganas__chip ganas__chip--on ganas__chip--chico" onClick={() => setPaso('momento')}>
-          {m && m.emoji !== '·' && <span aria-hidden="true">{m.emoji} </span>}
+          {m && <Simbolo nombre={SIMBOLO_MOMENTO[m.id]} tamano={15} className="simbolo-en-linea" />}
           {m ? m.etiqueta : 'Elegir momento'}
         </button>
       }
@@ -216,7 +217,8 @@ export default function TengoGanas({ datos, onCerrar, onYaPaso }) {
       <Carrusel key={momento ?? 'sin-momento'} tarjeta={tarjeta} adelantar={adelantar} />
 
       <button type="button" className="ganas__mi-cabeza" onClick={irAMente}>
-        {T.miCabeza}
+        <Simbolo nombre="brain" tamano={17} className="simbolo-en-linea" />
+        {T.miCabeza.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '')}
       </button>
 
       <div className="ganas__pie ganas__pie--dos">
@@ -265,7 +267,7 @@ function TarjetaMomento({ m, tocado, ultimo, onElegir }) {
       className={`ganas__momento${tocado ? ' ganas__momento--tocado' : ''}`}
       onClick={() => onElegir(m.id)}
     >
-      <span className="ganas__emoji" aria-hidden="true">{m.emoji}</span>
+      <Simbolo nombre={SIMBOLO_MOMENTO[m.id]} tamano={24} grosor={1.6} className="ganas__emoji" />
       {m.etiqueta}
       {ultimo && <i className="ganas__ultimo" aria-label="(el último que elegiste)" />}
     </button>

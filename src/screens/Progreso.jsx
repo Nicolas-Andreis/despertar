@@ -8,6 +8,7 @@ import { formatoPlata } from '../lib/formato.js';
 import { etapasCompletadas, ganasPorMomento, ganasPorSemana, historialIntentos } from '../lib/progreso.js';
 import { formatoDuracion, formatoEn, msDesde } from '../lib/tiempo.js';
 import './Progreso.css';
+import { Simbolo, SIMBOLO_MOMENTO } from '../icons/index.jsx';
 
 /** Alto máximo de una columna de "Ganas por semana", en px. */
 const ALTO_COLUMNA = 90;
@@ -18,9 +19,9 @@ const fechaAnio = (t) => new Intl.DateTimeFormat('es-AR', { day: 'numeric', mont
 
 /**
  * Progreso (DISENO.md §7.6, FUNCIONAMIENTO.md §3b, §6b y §15).
- * @param {{ datos: import('../lib/storage.js').Datos }} props
+ * @param {{ datos: import('../lib/storage.js').Datos, onFume: () => void }} props
  */
-export default function Progreso({ datos }) {
+export default function Progreso({ datos, onFume }) {
   const ahora = useAhora(30 * 1000);
   const [compartir, setCompartir] = useState(false);
   const vida = numerosDePorVida(datos, ahora);
@@ -39,7 +40,7 @@ export default function Progreso({ datos }) {
       </h1>
 
       <button type="button" className="glass progreso__contar" onClick={() => setCompartir(true)}>
-        <span className="progreso__contar-emoji" aria-hidden="true">📣</span>
+        <span className="progreso__contar-emoji"><Simbolo nombre="share-2" tamano={20} /></span>
         <span>
           <b>Contale a alguien</b>
           <span className="chico">Armá una imagen con tu logro para mandar por WhatsApp.</span>
@@ -48,8 +49,8 @@ export default function Progreso({ datos }) {
       </button>
 
       <div className="inicio__grilla progreso__grilla">
-        <Tile icono="🏆" fondo="rgba(214,163,92,.2)" valor={formatoDuracion(mejorRacha(datos, ahora))} etiqueta="mejor racha" />
-        <Tile icono="🔁" fondo="rgba(134,180,201,.25)" valor={entero.format(intentos)} etiqueta={intentos === 1 ? 'intento' : 'intentos'} />
+        <Tile icono={<Simbolo nombre="trophy" tamano={18} />} tono="oro" valor={formatoDuracion(mejorRacha(datos, ahora))} etiqueta="mejor racha" />
+        <Tile icono={<Simbolo nombre="repeat" tamano={18} />} tono="cielo" valor={entero.format(intentos)} etiqueta={intentos === 1 ? 'intento' : 'intentos'} />
       </div>
 
       <Glass className="progreso__vida">
@@ -93,13 +94,13 @@ export default function Progreso({ datos }) {
       <h2 className="eyebrow progreso__subtitulo">¿Cuándo te dan más ganas?</h2>
       <Glass className="progreso__momentos">
         {momentos.length === 0 ? (
-          <p className="chico">Cuando uses "Tengo ganas" y elijas el momento, acá vas a ver cuáles te cuestan más.</p>
+          <p className="chico">Cuando uses Calma y elijas el momento, acá vas a ver cuáles te cuestan más.</p>
         ) : (
           <ul>
             {momentos.map((m) => (
               <li key={m.id}>
                 <span className="progreso__momento">
-                  <span aria-hidden="true">{m.emoji}</span> {m.etiqueta}
+                  <Simbolo nombre={SIMBOLO_MOMENTO[m.id] ?? 'ellipsis'} tamano={15} className="simbolo-en-linea" /> {m.etiqueta}
                 </span>
                 <span className="progreso__barra" aria-hidden="true">
                   <b style={{ width: `${(m.total / momentos[0].total) * 100}%` }} />
@@ -133,6 +134,10 @@ export default function Progreso({ datos }) {
       </ol>
 
       {compartir && <Compartir datos={datos} onCerrar={() => setCompartir(false)} />}
+      <p className="progreso__fume">
+        ¿Fumaste? Sin culpa, lo registramos y seguís.{' '}
+        <button type="button" className="enlace" onClick={onFume}>Registrar un cigarrillo</button>
+      </p>
     </main>
   );
 }

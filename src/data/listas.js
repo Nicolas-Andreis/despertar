@@ -68,6 +68,6 @@ export const CHECK_EVENTO = [
   },
   {
     "id": "app",
-    "texto": "Si aparecen ganas, abro \"Tengo ganas\" (en el baño también sirve)."
+    "texto": "Si aparecen ganas, abro \"Calma\" (en el baño también sirve)."
   }
 ];

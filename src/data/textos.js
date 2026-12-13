@@ -49,7 +49,7 @@ export const TEXTOS = {
   },
   "plan": {
     "tituloOnboarding": "¿Qué vas a hacer cuando aparezcan?",
-    "subtitulo": "Un plan corto para cada momento. Lo vas a ver primero cuando toques Tengo ganas.",
+    "subtitulo": "Un plan corto para cada momento. Lo vas a ver primero cuando toques Calma.",
     "placeholder": "Cuando termino de comer, me levanto y me lavo los dientes.",
     "etiqueta": "TU PLAN"
   },

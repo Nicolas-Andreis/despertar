@@ -3,17 +3,21 @@ import BarraEtapa from '../components/BarraEtapa.jsx';
 import BarraSegmentada from '../components/BarraSegmentada.jsx';
 import Contador from '../components/Contador.jsx';
 import Glass from '../components/Glass.jsx';
+import { GuiaHoy, HoyNoFumo, ProximaMeta } from '../components/Guia.jsx';
 import Tile from '../components/Tile.jsx';
 import { CHECK_EVENTO, ENTORNO } from '../data/listas.js';
 import { useAhora } from '../hooks/useAhora.js';
 import { resumenActual } from '../lib/calculos.js';
 import { eventoCercano } from '../lib/eventos.js';
+import { comprometerHoy, estadoCompromiso } from '../lib/guia.js';
 import { formatoPlata, inicial, textoMinutos } from '../lib/formato.js';
+import { fasesParaFestejar, marcarVistos, textoFases } from '../lib/festejos.js';
 import { ENTORNO_CERRADO, mostrarEntorno, razonDelDia } from '../lib/inicio.js';
 import { alternarItem } from '../lib/preparacion.js';
 import { estadoRazon } from '../lib/razones.js';
 import { formatoDuracion, formatoEn, formatoLibreDesde } from '../lib/tiempo.js';
 import './Inicio.css';
+import { Simbolo, simboloRazon } from '../icons/index.jsx';
 
 const MENSAJE_MS = 3500;
 const entero = new Intl.NumberFormat('es-AR');
@@ -23,15 +27,13 @@ const entero = new Intl.NumberFormat('es-AR');
  * @param {{
  *   datos: import('../lib/storage.js').Datos,
  *   mensaje: string | null,         // "Una menos." al volver de una gana superada
- *   onTengoGanas: () => void,
  *   onPreparar: () => void,        // abre razones, plan y entorno si todavía no se vieron
- *   onFume: () => void,            // abre la recaída
- *   onAbrirRazon: (id: string) => void, // abre el detalle de una razón
+ *   onAbrirRazon: (id: string | null) => void, // abre el detalle de una razón (o la lista con null)
  *   onAjustes: () => void,         // el avatar abre Ajustes
  *   actualizar: (fn: (d: any) => any) => void,
  * }} props
  */
-export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFume, onAbrirRazon, onAjustes, actualizar }) {
+export default function Inicio({ datos, mensaje, onPreparar, onAbrirRazon, onAjustes, actualizar }) {
   const ahora = useAhora(1000);
   const inicio = datos.intentoActual.inicio;
   const [verMensaje, setVerMensaje] = useState(Boolean(mensaje));
@@ -46,6 +48,10 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
   const r = resumenActual(datos, ahora);
   const evento = eventoCercano(datos.eventos, new Date(ahora));
   const razon = razonDelDia(datos.razones, ahora);
+  const fases = fasesParaFestejar(datos, ahora);
+  const hito = textoFases(fases);
+  const compromiso = estadoCompromiso(datos, ahora);
+  const verHito = () => actualizar((d) => marcarVistos(d, fases.map((f) => f.clave)));
 
   return (
     <>
@@ -61,14 +67,34 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
         </header>
 
         <Contador ms={r.msSinFumar} />
+        <ProximaMeta ms={r.msSinFumar} />
 
         <p className={`inicio__mensaje${verMensaje && mensaje ? ' inicio__mensaje--ver' : ''}`} aria-live="polite">
           {verMensaje ? mensaje : ''}
         </p>
 
+        {hito && (
+          <Glass className="inicio__hito" role="status">
+            <span className="inicio__hito-emoji"><Simbolo nombre={hito.razonId ? simboloRazon(hito.razonId) : 'party-popper'} tamano={22} /></span>
+            <button
+              type="button"
+              className="inicio__hito-texto"
+              onClick={() => {
+                verHito();
+                if (hito.razonId) onAbrirRazon(hito.razonId);
+                else onAbrirRazon(null);
+              }}
+            >
+              <b>{hito.titulo}</b>
+              <span className="chico">{hito.detalle} · Ver ›</span>
+            </button>
+            <button type="button" className="inicio__hito-cerrar" aria-label="Cerrar" onClick={verHito}>×</button>
+          </Glass>
+        )}
+
         {!datos.preparacionVista && (
           <button type="button" className="glass inicio__preparar" onClick={onPreparar}>
-            <span className="inicio__preparar-emoji" aria-hidden="true">🧭</span>
+            <span className="inicio__preparar-emoji"><Simbolo nombre="compass" tamano={20} /></span>
             <span>
               <b>Armá tu plan</b>
               <span className="chico">Tus razones, qué hacer cuando aparezcan las ganas y cómo preparar tu casa.</span>
@@ -77,20 +103,24 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
           </button>
         )}
 
+        <HoyNoFumo {...compromiso} onComprometer={() => actualizar((d) => comprometerHoy(d))} />
+
+        <GuiaHoy ms={r.msSinFumar} datos={datos} ahora={ahora} />
+
         <BarraEtapa etapa={r.etapa} />
 
         <div className="inicio__grilla">
-          <Tile icono="💰" fondo="rgba(214,163,92,.2)" valor={formatoPlata(r.plata)} etiqueta="ahorrados" />
-          <Tile icono="⏳" fondo="rgba(134,180,201,.25)" valor={formatoDuracion(r.recuperado)} etiqueta="de vida recuperada" />
-          <Tile icono="🚭" fondo="rgba(94,140,115,.18)" valor={entero.format(r.noFumados)} etiqueta="no fumados" />
-          <Tile icono="🌊" fondo="rgba(127,209,199,.25)" valor={entero.format(r.ganas)} etiqueta={r.ganas === 1 ? 'gana superada' : 'ganas superadas'} />
+          <Tile icono={<Simbolo nombre="piggy-bank" tamano={18} />} tono="oro" valor={formatoPlata(r.plata)} etiqueta="ahorrados" />
+          <Tile icono={<Simbolo nombre="hourglass" tamano={18} />} tono="cielo" valor={formatoDuracion(r.recuperado)} etiqueta="de vida recuperada" />
+          <Tile icono={<Simbolo nombre="leaf" tamano={18} />} tono="salvia" valor={entero.format(r.noFumados)} etiqueta="no fumados" />
+          <Tile icono={<Simbolo nombre="waves" tamano={18} />} tono="agua" valor={entero.format(r.ganas)} etiqueta={r.ganas === 1 ? 'gana superada' : 'ganas superadas'} />
         </div>
 
         {evento && (
           <Checklist
             titulo={evento.titulo}
             subtitulo="Juntá un par de cosas a tu favor."
-            emoji="🎉"
+            simbolo="party-popper"
             items={CHECK_EVENTO}
             tildados={datos.eventosChecks[evento.clave] ?? []}
             onTildar={(id) =>
@@ -106,7 +136,7 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
           <Checklist
             titulo="Sacá las tentaciones del camino"
             subtitulo="Una sola vez, y te ahorra muchas ganas."
-            emoji="🧹"
+            simbolo="brush-cleaning"
             items={ENTORNO}
             tildados={datos.entorno}
             onTildar={(id) => actualizar((d) => ({ ...d, entorno: alternarItem(d.entorno, id) }))}
@@ -128,15 +158,6 @@ export default function Inicio({ datos, mensaje, onTengoGanas, onPreparar, onFum
           </Glass>
         )}
       </main>
-
-      <div className="inicio__cta">
-        <button type="button" className="inicio__boton" onClick={onTengoGanas}>
-          Tengo ganas
-        </button>
-        <button type="button" className="inicio__fume" onClick={onFume}>
-          Fumé un cigarrillo
-        </button>
-      </div>
     </>
   );
 }
@@ -176,7 +197,7 @@ function RazonDeHoy({ razon, datos, ahora, recuperado, onAbrir }) {
         Tu razón de hoy <span aria-hidden="true">Ver más ›</span>
       </span>
       <div className="inicio__razon-fila">
-        <span className="inicio__razon-emoji" aria-hidden="true">{razon.emoji}</span>
+        <span className="inicio__razon-emoji"><Simbolo nombre={simboloRazon(razon.id)} tamano={18} /></span>
         <b>{razon.texto}</b>
         {estado && <em>{Math.floor(estado.porcentaje * 100)}%</em>}
       </div>
@@ -187,14 +208,14 @@ function RazonDeHoy({ razon, datos, ahora, recuperado, onAbrir }) {
 
 /**
  * Tarjeta con un checklist corto (evento cercano o preparar el entorno).
- * @param {{ titulo: string, subtitulo: string, emoji: string, items: { id: string, texto: string }[],
+ * @param {{ titulo: string, subtitulo: string, simbolo: string, items: { id: string, texto: string }[],
  *   tildados: string[], onTildar: (id: string) => void, onCerrar?: () => void }} props
  */
-function Checklist({ titulo, subtitulo, emoji, items, tildados, onTildar, onCerrar }) {
+function Checklist({ titulo, subtitulo, simbolo, items, tildados, onTildar, onCerrar }) {
   return (
     <Glass className="inicio__check">
       <div className="inicio__check-arriba">
-        <span className="inicio__check-emoji" aria-hidden="true">{emoji}</span>
+        <span className="inicio__check-emoji"><Simbolo nombre={simbolo} tamano={20} /></span>
         <div>
           <b>{titulo}</b>
           <p className="chico">{subtitulo}</p>

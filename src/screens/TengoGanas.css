@@ -106,7 +106,7 @@
 
 /* Después: ¿Y ahora? */
 .ganas__centro { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
-.ganas__ola { font-size: 32px; }
+.ganas__ola { color: var(--aqua); }
 .ganas__centro .ganas__titulo { margin-top: 6px; }
 .ganas__intensidad-grande { margin-top: 16px; }
 .ganas__resultado { margin-top: 28px; padding: 14px 18px; width: 100%; animation: ganas-fundido .6s ease both; }

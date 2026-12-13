@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import Aurora from './components/Aurora.jsx';
 import Dock from './components/Dock.jsx';
+import Festejo from './components/Festejo.jsx';
 import { TEXTOS } from './data/textos.js';
+import { useAhora } from './hooks/useAhora.js';
 import { useDatos } from './hooks/useDatos.js';
+import { etapaParaFestejar, marcarVistos } from './lib/festejos.js';
 import { registrarGana } from './lib/ganas.js';
 import { completarOnboarding } from './lib/onboarding.js';
 import { guardarPreparacion } from './lib/preparacion.js';
@@ -36,6 +39,8 @@ export default function App() {
   const [razonAbierta, setRazonAbierta] = useState(/** @type {string | null} */ (null));
   const [mensaje, setMensaje] = useState(/** @type {string | null} */ (null));
   useTema(datos.config.tema);
+  // Para ver si se completó una etapa (al abrir la app o mientras está abierta).
+  const ahora = useAhora(60 * 1000);
 
   // El mensaje de "Una menos." se muestra una sola vez.
   useEffect(() => {
@@ -75,6 +80,7 @@ export default function App() {
         datos={datos}
         actualizar={actualizar}
         onVolver={() => setPantalla(null)}
+        onFume={() => setPantalla('recaida')}
         onRazones={() => {
           setRazonAbierta(null);
           setPestana('razones');
@@ -113,22 +119,25 @@ export default function App() {
     );
   }
 
+  const festejo = etapaParaFestejar(datos, ahora);
+  if (festejo) {
+    return <Festejo festejo={festejo} datos={datos} onSeguir={() => actualizar((d) => marcarVistos(d, festejo.claves))} />;
+  }
+
   return (
     <div className="app">
       <Aurora />
       {pestana === 'cuerpo' ? (
         <Cuerpo datos={datos} />
       ) : pestana === 'progreso' ? (
-        <Progreso datos={datos} />
+        <Progreso datos={datos} onFume={() => setPantalla('recaida')} />
       ) : pestana === 'razones' ? (
         <Razones datos={datos} actualizar={actualizar} abierta={razonAbierta} onAbrir={setRazonAbierta} />
       ) : (
         <Inicio
           datos={datos}
           mensaje={mensaje}
-          onTengoGanas={() => setPantalla('ganas')}
           onPreparar={() => setPantalla('preparacion')}
-          onFume={() => setPantalla('recaida')}
           onAjustes={() => setPantalla('ajustes')}
           onAbrirRazon={(id) => {
             setRazonAbierta(id);
@@ -139,6 +148,7 @@ export default function App() {
       )}
       <Dock
         activa={pestana}
+        onCalma={() => setPantalla('ganas')}
         onCambiar={(id) => {
           setRazonAbierta(null);
           setPestana(id);

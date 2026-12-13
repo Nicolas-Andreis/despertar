@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Aurora from '../components/Aurora.jsx';
+import { NiUnaPitada } from '../components/Guia.jsx';
 import Glass from '../components/Glass.jsx';
 import { CONSEJOS_POR_MOMENTO } from '../data/consejos.js';
 import { ENTORNO } from '../data/listas.js';
@@ -11,6 +12,7 @@ import {
 } from '../lib/preparacion.js';
 import './Onboarding.css';
 import './Preparacion.css';
+import { Simbolo, SIMBOLO_MOMENTO, simboloRazon } from '../icons/index.jsx';
 
 const PASOS = ['razones', 'plan', 'entorno'];
 const PRINCIPALES = MOMENTOS.filter((m) => m.grupo === 'principal');
@@ -89,7 +91,7 @@ export default function Preparacion({ datos, onTerminar }) {
                         aria-pressed={on}
                         onClick={() => setRazones(alternarRazon(razones, r))}
                       >
-                        <span className="preparacion__emoji" aria-hidden="true">{r.emoji}</span>
+                        <span className="preparacion__emoji"><Simbolo nombre={simboloRazon(r.id)} tamano={20} /></span>
                         <span className="preparacion__texto">{r.texto}</span>
                         <span className="preparacion__tilde" aria-hidden="true">{on ? '✓' : ''}</span>
                       </button>
@@ -99,7 +101,7 @@ export default function Preparacion({ datos, onTerminar }) {
                 {propias.map((r) => (
                   <li key={r.id}>
                     <div className="glass preparacion__opcion preparacion__opcion--on">
-                      <span className="preparacion__emoji" aria-hidden="true">{r.emoji}</span>
+                      <span className="preparacion__emoji"><Simbolo nombre={simboloRazon(r.id)} tamano={20} /></span>
                       <span className="preparacion__texto">{r.texto}</span>
                       <button
                         type="button"
@@ -144,7 +146,7 @@ export default function Preparacion({ datos, onTerminar }) {
               {PRINCIPALES.map((m) => (
                 <Glass key={m.id} className="onboarding__campo preparacion__plan">
                   <label htmlFor={`prep-plan-${m.id}`}>
-                    <span aria-hidden="true">{m.emoji}</span> {m.etiqueta}
+                    <Simbolo nombre={SIMBOLO_MOMENTO[m.id]} tamano={15} className="simbolo-en-linea" /> {m.etiqueta}
                   </label>
                   <textarea
                     id={`prep-plan-${m.id}`}
@@ -195,6 +197,7 @@ export default function Preparacion({ datos, onTerminar }) {
                 })}
               </ul>
               <p className="chico preparacion__nota">Lo que te falte lo vas a ver en Inicio durante los primeros días.</p>
+              <NiUnaPitada />
             </>
           )}
         </section>

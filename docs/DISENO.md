@@ -67,11 +67,11 @@ Para cuidar la legibilidad:
 - Texto mínimo **12px** (Poppins es ancha y en tamaños muy chicos se cierra un poco).
 - Interlineado generoso: 1,45 en párrafos.
 - Letras anchas = más espacio horizontal: textos cortos, nada de párrafos largos.
-- **Números**: Poppins no tiene dígitos de ancho fijo, así que el contador usa una caja fija por dígito (ver CLAUDE.md).
+- **Números**: Poppins no tiene dígitos de ancho fijo, así que el contador usa una placa de ancho fijo por dígito (ver CLAUDE.md).
 
 | Estilo | Tamaño / peso |
 |---|---|
-| Días del contador | 80px / 300, `letter-spacing:-.03em` |
+| Placas del contador | 37px / 500 en placas de 33 × 54 px (25 y 20 px de ancho con 5 y 6 columnas), cada columna en marco de vidrio |
 | "días sin fumar" | 15px / 400, color `--sage` |
 | Título de pantalla | 24px / 600, segunda línea en peso 300 color `--sage` |
 | Título de tarjeta | 15px / 600 |
@@ -100,9 +100,9 @@ Para cuidar la legibilidad:
 `prefers-reduced-motion`: aurora quieta, sin halos ni partículas; el orbe cambia solo con texto y el anillo.
 
 ## 6. Navegación
-Dock flotante con 4 pestañas: **Inicio · Cuerpo · Razones · Progreso**.
+Dock flotante: **Inicio · Cuerpo · Calma · Razones · Progreso**. "Calma" (ícono de ola en un círculo suave, mismo tamaño que las pestañas) abre la ayuda para las ganas. No hay botones grandes de "Tengo ganas" ni "Fumé" en Inicio: ver un llamado a fumar todo el día despierta ganas (Betts y otros, 2021). "Registrar un cigarrillo" es un enlace de texto al final de Progreso y en Ajustes.
 Ajustes se abre desde el avatar arriba a la derecha de Inicio (la inicial del nombre, o un ícono de persona si no cargó nombre).
-"Tengo ganas" y la recaída se abren a pantalla completa, sin dock.
+Calma ("Tengo ganas") y la recaída se abren a pantalla completa, sin dock.
 
 ---
 
@@ -126,10 +126,12 @@ Los pasos 5 a 7 siguen solos después de "Empezar", con "Saltar" en cada uno y "
 
 ### 7.2 Inicio
 - Arriba: eyebrow "LIBRE DESDE" + la fecha ("1 mar · 08:00") a la izquierda; avatar a la derecha (abre Ajustes).
-- **Contador**: número gigante (Poppins 300) con su unidad debajo, y chips de vidrio con el resto. Nunca muestra un "0" en grande:
-  - menos de 1 hora: minutos en grande ("12" / "minutos sin fumar") + chip `05 s`;
-  - el primer día: horas en grande ("15" / "horas sin fumar") + chips `53 m` `08 s`;
-  - desde las 24 h: días en grande ("1" / "día sin fumar") + chips `14 h` `32 m` `08 s`.
+- **Contador**: tablero en línea como los carteles de aeropuerto (split-flap): **Días · Horas · Min · Seg**. Cada columna va en su propio marco de vidrio
+  y cada número en dos placas: en claro, placas verde muy suave (`#E2EBE4`) con el número en `--sage-deep`; en oscuro, placas `#2A4446` con número claro
+  (raya fina en el medio) con su etiqueta en eyebrow debajo y "sin fumar" en `--sage` abajo de todo.
+  Al cumplir 1 mes (30 días) aparece adelante **Meses**, y al cumplir 1 año (365 días) **Años**. Los días que sobran van de 0 a 29
+  (los últimos días del año, hasta 34: nunca se muestra "12 meses"). Las placas se achican con 5 y 6 columnas para entrar en una línea.
+  Al cambiar, la mitad de arriba del número viejo cae y la de abajo del nuevo baja (0,28 s cada una). Con `prefers-reduced-motion` cambian sin girar.
 - **Tarjeta de etapa**: eyebrow "ETAPA 1 DE 7", nombre (600) + % a la derecha,
   barra gruesa con degradé celeste→salvia y punta luminosa, "Faltan … para completar esta etapa"
   y el enlace "¿Qué es normal sentir ahora? ›" que despliega el texto de la etapa.
@@ -241,6 +243,10 @@ Tarjetas de vidrio con título en eyebrow:
 
 ## 8. Íconos
 Línea, trazo 1,8px, puntas redondeadas (estilo Lucide). Copiar solo los SVG que se usan.
+**Sin emojis en la interfaz** (para que se vea premium y tranquila): momentos, razones, temas, indicadores y botones usan íconos de
+[Lucide](https://lucide.dev) (licencia ISC) generados en `src/icons/simbolos.js` con `scripts/iconos.py`. Qué ícono lleva cada uno: `src/icons/index.jsx`
+(`SIMBOLO_MOMENTO`, `SIMBOLO_RAZON`, `SIMBOLO_TEMA`). Los emojis de CONTENIDO.md quedan solo como referencia.
+En los indicadores, el ícono va en un chip de color suave con el trazo en el tono oscuro de ese color (oro, cielo, salvia, agua).
 Ícono de la app: **un sol saliendo detrás del horizonte** (archivo `docs/icono.svg`).
 - Fondo cuadrado redondeado con degradé de amanecer: celeste `#CFE3EC` arriba → durazno `#F1CDB3` abajo.
 - Sol: medio círculo con degradé dorado `#F6D9A0 → #D6A35C`, con un halo suave alrededor.

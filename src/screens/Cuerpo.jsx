@@ -5,6 +5,7 @@ import { useAhora } from '../hooks/useAhora.js';
 import { cuandoDesdeMinutos, estadoBeneficios } from '../lib/calculos.js';
 import { DIA, formatoEn, msDesde } from '../lib/tiempo.js';
 import './Cuerpo.css';
+import { Simbolo, SIMBOLO_TEMA } from '../icons/index.jsx';
 
 /**
  * Cuerpo (DISENO.md §7.4, FUNCIONAMIENTO.md §5): beneficios en línea de tiempo, con filtro por tema.
@@ -56,7 +57,7 @@ export default function Cuerpo({ datos }) {
         <Chip on={tema === null} onClick={() => setTema(null)}>Todos</Chip>
         {TEMAS.map((t) => (
           <Chip key={t.id} on={tema === t.id} onClick={() => setTema(t.id)}>
-            <span aria-hidden="true">{t.emoji}</span> {t.nombre}
+            <Simbolo nombre={SIMBOLO_TEMA[t.id]} tamano={15} className="simbolo-en-linea" /> {t.nombre}
           </Chip>
         ))}
       </div>
